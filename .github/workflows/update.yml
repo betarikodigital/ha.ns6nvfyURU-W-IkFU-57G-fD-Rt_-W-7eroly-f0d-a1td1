@@ -33,6 +33,9 @@ jobs:
       - if: github.event_name != 'push'
         run: python fetch_bbm.py || true   # ← taruh di sini
 
+      - if: github.event_name != 'push'
+        run: python fetch_kurs.py || true  
+
       - run: python update.py
 
       - run: |
