@@ -198,5 +198,1033 @@
     "validated": true,
     "jumlah_komoditas": 16
   },
-  "tanggal_sembako": "2026-12-16"
+  "tanggal_sembako": "2026-12-16",
+  "iphone": {
+    "tanggal": "2026-12-16",
+    "sumber": "Manual / pricelist toko + pantauan pasar",
+    "sumber_url": "",
+    "validated": true,
+    "models": [
+      {
+        "gen": "iPhone 18",
+        "name": "iPhone Duo",
+        "variants": [
+          {
+            "storage": "256 GB",
+            "low": 46,
+            "mid": 50,
+            "high": 54
+          }
+        ]
+      },
+      {
+        "gen": "iPhone 18",
+        "name": "iPhone 18 Pro Max",
+        "variants": [
+          {
+            "storage": "256 GB",
+            "low": 25,
+            "mid": 26.5,
+            "high": 28
+          },
+          {
+            "storage": "512 GB",
+            "low": 29,
+            "mid": 30.8,
+            "high": 32.5
+          },
+          {
+            "storage": "1 TB",
+            "low": 34,
+            "mid": 36,
+            "high": 38
+          }
+        ]
+      },
+      {
+        "gen": "iPhone 18",
+        "name": "iPhone 18 Pro",
+        "variants": [
+          {
+            "storage": "256 GB",
+            "low": 23,
+            "mid": 24.5,
+            "high": 26
+          },
+          {
+            "storage": "512 GB",
+            "low": 27,
+            "mid": 28.8,
+            "high": 30.5
+          },
+          {
+            "storage": "1 TB",
+            "low": 32,
+            "mid": 34,
+            "high": 36
+          }
+        ]
+      },
+      {
+        "gen": "iPhone 17",
+        "name": "iPhone 17 Pro Max",
+        "variants": [
+          {
+            "storage": "256 GB",
+            "low": 20.5,
+            "mid": 22,
+            "high": 23.5
+          },
+          {
+            "storage": "512 GB",
+            "low": 24,
+            "mid": 25.5,
+            "high": 27
+          },
+          {
+            "storage": "1 TB",
+            "low": 28,
+            "mid": 30,
+            "high": 32
+          },
+          {
+            "storage": "2 TB",
+            "low": 34,
+            "mid": 36.5,
+            "high": 39
+          }
+        ]
+      },
+      {
+        "gen": "iPhone 17",
+        "name": "iPhone 17 Pro",
+        "variants": [
+          {
+            "storage": "256 GB",
+            "low": 18.5,
+            "mid": 20,
+            "high": 21.5
+          },
+          {
+            "storage": "512 GB",
+            "low": 22,
+            "mid": 23.5,
+            "high": 25
+          },
+          {
+            "storage": "1 TB",
+            "low": 26,
+            "mid": 28,
+            "high": 30
+          }
+        ]
+      },
+      {
+        "gen": "iPhone 17",
+        "name": "iPhone Air",
+        "variants": [
+          {
+            "storage": "256 GB",
+            "low": 12.5,
+            "mid": 13.8,
+            "high": 15
+          },
+          {
+            "storage": "512 GB",
+            "low": 15.5,
+            "mid": 17,
+            "high": 18.5
+          },
+          {
+            "storage": "1 TB",
+            "low": 19,
+            "mid": 21,
+            "high": 23
+          }
+        ]
+      },
+      {
+        "gen": "iPhone 17",
+        "name": "iPhone 17",
+        "variants": [
+          {
+            "storage": "256 GB",
+            "low": 13.5,
+            "mid": 14.8,
+            "high": 16
+          },
+          {
+            "storage": "512 GB",
+            "low": 17,
+            "mid": 18.5,
+            "high": 20
+          }
+        ]
+      },
+      {
+        "gen": "iPhone 17",
+        "name": "iPhone 17e",
+        "variants": [
+          {
+            "storage": "256 GB",
+            "low": 10.5,
+            "mid": 11.5,
+            "high": 12.5
+          },
+          {
+            "storage": "512 GB",
+            "low": 14,
+            "mid": 15,
+            "high": 16
+          }
+        ]
+      },
+      {
+        "gen": "iPhone 16",
+        "name": "iPhone 16 Pro Max",
+        "variants": [
+          {
+            "storage": "256 GB",
+            "low": 14.5,
+            "mid": 16,
+            "high": 17.5
+          },
+          {
+            "storage": "512 GB",
+            "low": 17.5,
+            "mid": 19,
+            "high": 20.5
+          },
+          {
+            "storage": "1 TB",
+            "low": 20.5,
+            "mid": 22.5,
+            "high": 24.5
+          }
+        ]
+      },
+      {
+        "gen": "iPhone 16",
+        "name": "iPhone 16 Pro",
+        "variants": [
+          {
+            "storage": "128 GB",
+            "low": 11.5,
+            "mid": 12.8,
+            "high": 14
+          },
+          {
+            "storage": "256 GB",
+            "low": 13,
+            "mid": 14.5,
+            "high": 16
+          },
+          {
+            "storage": "512 GB",
+            "low": 15.5,
+            "mid": 17,
+            "high": 18.5
+          },
+          {
+            "storage": "1 TB",
+            "low": 18,
+            "mid": 20,
+            "high": 22
+          }
+        ]
+      },
+      {
+        "gen": "iPhone 16",
+        "name": "iPhone 16 Plus",
+        "variants": [
+          {
+            "storage": "128 GB",
+            "low": 9.5,
+            "mid": 10.5,
+            "high": 11.5
+          },
+          {
+            "storage": "256 GB",
+            "low": 11,
+            "mid": 12.2,
+            "high": 13.5
+          },
+          {
+            "storage": "512 GB",
+            "low": 13.5,
+            "mid": 15,
+            "high": 16.5
+          }
+        ]
+      },
+      {
+        "gen": "iPhone 16",
+        "name": "iPhone 16",
+        "variants": [
+          {
+            "storage": "128 GB",
+            "low": 8.8,
+            "mid": 9.8,
+            "high": 10.8
+          },
+          {
+            "storage": "256 GB",
+            "low": 10.3,
+            "mid": 11.5,
+            "high": 12.7
+          },
+          {
+            "storage": "512 GB",
+            "low": 12.5,
+            "mid": 14,
+            "high": 15.5
+          }
+        ]
+      },
+      {
+        "gen": "iPhone 16",
+        "name": "iPhone 16e",
+        "variants": [
+          {
+            "storage": "128 GB",
+            "low": 6.8,
+            "mid": 7.6,
+            "high": 8.4
+          },
+          {
+            "storage": "256 GB",
+            "low": 8,
+            "mid": 9,
+            "high": 10
+          },
+          {
+            "storage": "512 GB",
+            "low": 10,
+            "mid": 11,
+            "high": 12
+          }
+        ]
+      },
+      {
+        "gen": "iPhone 15",
+        "name": "iPhone 15 Pro Max",
+        "variants": [
+          {
+            "storage": "256 GB",
+            "low": 12.5,
+            "mid": 14,
+            "high": 15.5
+          },
+          {
+            "storage": "512 GB",
+            "low": 15,
+            "mid": 16.5,
+            "high": 18
+          },
+          {
+            "storage": "1 TB",
+            "low": 17.5,
+            "mid": 19.5,
+            "high": 21.5
+          }
+        ]
+      },
+      {
+        "gen": "iPhone 15",
+        "name": "iPhone 15 Pro",
+        "variants": [
+          {
+            "storage": "128 GB",
+            "low": 9.5,
+            "mid": 10.6,
+            "high": 11.8
+          },
+          {
+            "storage": "256 GB",
+            "low": 11,
+            "mid": 12.3,
+            "high": 13.6
+          },
+          {
+            "storage": "512 GB",
+            "low": 13,
+            "mid": 14.5,
+            "high": 16
+          },
+          {
+            "storage": "1 TB",
+            "low": 15.5,
+            "mid": 17,
+            "high": 18.5
+          }
+        ]
+      },
+      {
+        "gen": "iPhone 15",
+        "name": "iPhone 15 Plus",
+        "variants": [
+          {
+            "storage": "128 GB",
+            "low": 8,
+            "mid": 8.9,
+            "high": 9.8
+          },
+          {
+            "storage": "256 GB",
+            "low": 9.3,
+            "mid": 10.3,
+            "high": 11.3
+          },
+          {
+            "storage": "512 GB",
+            "low": 11,
+            "mid": 12,
+            "high": 13
+          }
+        ]
+      },
+      {
+        "gen": "iPhone 15",
+        "name": "iPhone 15",
+        "variants": [
+          {
+            "storage": "128 GB",
+            "low": 7.3,
+            "mid": 8.2,
+            "high": 9
+          },
+          {
+            "storage": "256 GB",
+            "low": 8.5,
+            "mid": 9.5,
+            "high": 10.5
+          },
+          {
+            "storage": "512 GB",
+            "low": 10,
+            "mid": 11,
+            "high": 12
+          }
+        ]
+      },
+      {
+        "gen": "iPhone 14",
+        "name": "iPhone 14 Pro Max",
+        "variants": [
+          {
+            "storage": "128 GB",
+            "low": 9.5,
+            "mid": 10.5,
+            "high": 11.5
+          },
+          {
+            "storage": "256 GB",
+            "low": 10.8,
+            "mid": 11.9,
+            "high": 13
+          },
+          {
+            "storage": "512 GB",
+            "low": 12.5,
+            "mid": 13.7,
+            "high": 15
+          },
+          {
+            "storage": "1 TB",
+            "low": 14,
+            "mid": 15.5,
+            "high": 17
+          }
+        ]
+      },
+      {
+        "gen": "iPhone 14",
+        "name": "iPhone 14 Pro",
+        "variants": [
+          {
+            "storage": "128 GB",
+            "low": 7.8,
+            "mid": 8.7,
+            "high": 9.6
+          },
+          {
+            "storage": "256 GB",
+            "low": 9,
+            "mid": 10,
+            "high": 11
+          },
+          {
+            "storage": "512 GB",
+            "low": 10.5,
+            "mid": 11.6,
+            "high": 12.8
+          },
+          {
+            "storage": "1 TB",
+            "low": 12,
+            "mid": 13.3,
+            "high": 14.6
+          }
+        ]
+      },
+      {
+        "gen": "iPhone 14",
+        "name": "iPhone 14 Plus",
+        "variants": [
+          {
+            "storage": "128 GB",
+            "low": 6,
+            "mid": 6.8,
+            "high": 7.5
+          },
+          {
+            "storage": "256 GB",
+            "low": 7,
+            "mid": 7.8,
+            "high": 8.6
+          },
+          {
+            "storage": "512 GB",
+            "low": 8.5,
+            "mid": 9.4,
+            "high": 10.3
+          }
+        ]
+      },
+      {
+        "gen": "iPhone 14",
+        "name": "iPhone 14",
+        "variants": [
+          {
+            "storage": "128 GB",
+            "low": 5.8,
+            "mid": 6.5,
+            "high": 7.2
+          },
+          {
+            "storage": "256 GB",
+            "low": 6.8,
+            "mid": 7.6,
+            "high": 8.4
+          },
+          {
+            "storage": "512 GB",
+            "low": 8.2,
+            "mid": 9,
+            "high": 9.9
+          }
+        ]
+      },
+      {
+        "gen": "iPhone 13",
+        "name": "iPhone 13 Pro Max",
+        "variants": [
+          {
+            "storage": "128 GB",
+            "low": 7.6,
+            "mid": 8.4,
+            "high": 9.2
+          },
+          {
+            "storage": "256 GB",
+            "low": 8.5,
+            "mid": 9.4,
+            "high": 10.3
+          },
+          {
+            "storage": "512 GB",
+            "low": 10,
+            "mid": 11,
+            "high": 12
+          },
+          {
+            "storage": "1 TB",
+            "low": 11.5,
+            "mid": 12.7,
+            "high": 13.9
+          }
+        ]
+      },
+      {
+        "gen": "iPhone 13",
+        "name": "iPhone 13 Pro",
+        "variants": [
+          {
+            "storage": "128 GB",
+            "low": 6.2,
+            "mid": 6.9,
+            "high": 7.6
+          },
+          {
+            "storage": "256 GB",
+            "low": 7,
+            "mid": 7.8,
+            "high": 8.6
+          },
+          {
+            "storage": "512 GB",
+            "low": 8.3,
+            "mid": 9.2,
+            "high": 10.1
+          },
+          {
+            "storage": "1 TB",
+            "low": 9.5,
+            "mid": 10.5,
+            "high": 11.5
+          }
+        ]
+      },
+      {
+        "gen": "iPhone 13",
+        "name": "iPhone 13",
+        "variants": [
+          {
+            "storage": "128 GB",
+            "low": 4.9,
+            "mid": 5.5,
+            "high": 6.1
+          },
+          {
+            "storage": "256 GB",
+            "low": 5.7,
+            "mid": 6.4,
+            "high": 7
+          },
+          {
+            "storage": "512 GB",
+            "low": 7,
+            "mid": 7.8,
+            "high": 8.6
+          }
+        ]
+      },
+      {
+        "gen": "iPhone 13",
+        "name": "iPhone 13 mini",
+        "variants": [
+          {
+            "storage": "128 GB",
+            "low": 4,
+            "mid": 4.5,
+            "high": 5
+          },
+          {
+            "storage": "256 GB",
+            "low": 4.8,
+            "mid": 5.3,
+            "high": 5.9
+          },
+          {
+            "storage": "512 GB",
+            "low": 5.8,
+            "mid": 6.4,
+            "high": 7
+          }
+        ]
+      },
+      {
+        "gen": "iPhone 12",
+        "name": "iPhone 12 Pro Max",
+        "variants": [
+          {
+            "storage": "128 GB",
+            "low": 5.6,
+            "mid": 6.3,
+            "high": 7
+          },
+          {
+            "storage": "256 GB",
+            "low": 6.3,
+            "mid": 7,
+            "high": 7.8
+          },
+          {
+            "storage": "512 GB",
+            "low": 7.3,
+            "mid": 8.1,
+            "high": 8.9
+          }
+        ]
+      },
+      {
+        "gen": "iPhone 12",
+        "name": "iPhone 12 Pro",
+        "variants": [
+          {
+            "storage": "128 GB",
+            "low": 4.6,
+            "mid": 5.2,
+            "high": 5.8
+          },
+          {
+            "storage": "256 GB",
+            "low": 5.2,
+            "mid": 5.9,
+            "high": 6.5
+          },
+          {
+            "storage": "512 GB",
+            "low": 6.2,
+            "mid": 6.9,
+            "high": 7.6
+          }
+        ]
+      },
+      {
+        "gen": "iPhone 12",
+        "name": "iPhone 12",
+        "variants": [
+          {
+            "storage": "64 GB",
+            "low": 3.1,
+            "mid": 3.6,
+            "high": 4.1
+          },
+          {
+            "storage": "128 GB",
+            "low": 3.5,
+            "mid": 4,
+            "high": 4.5
+          },
+          {
+            "storage": "256 GB",
+            "low": 4.1,
+            "mid": 4.7,
+            "high": 5.2
+          }
+        ]
+      },
+      {
+        "gen": "iPhone 12",
+        "name": "iPhone 12 mini",
+        "variants": [
+          {
+            "storage": "64 GB",
+            "low": 2.5,
+            "mid": 2.9,
+            "high": 3.3
+          },
+          {
+            "storage": "128 GB",
+            "low": 2.9,
+            "mid": 3.3,
+            "high": 3.7
+          },
+          {
+            "storage": "256 GB",
+            "low": 3.4,
+            "mid": 3.8,
+            "high": 4.3
+          }
+        ]
+      },
+      {
+        "gen": "iPhone 11",
+        "name": "iPhone 11 Pro Max",
+        "variants": [
+          {
+            "storage": "64 GB",
+            "low": 3.7,
+            "mid": 4.2,
+            "high": 4.7
+          },
+          {
+            "storage": "256 GB",
+            "low": 4.4,
+            "mid": 4.9,
+            "high": 5.5
+          },
+          {
+            "storage": "512 GB",
+            "low": 5.2,
+            "mid": 5.8,
+            "high": 6.4
+          }
+        ]
+      },
+      {
+        "gen": "iPhone 11",
+        "name": "iPhone 11 Pro",
+        "variants": [
+          {
+            "storage": "64 GB",
+            "low": 3.2,
+            "mid": 3.6,
+            "high": 4.1
+          },
+          {
+            "storage": "256 GB",
+            "low": 3.8,
+            "mid": 4.3,
+            "high": 4.8
+          },
+          {
+            "storage": "512 GB",
+            "low": 4.5,
+            "mid": 5,
+            "high": 5.6
+          }
+        ]
+      },
+      {
+        "gen": "iPhone 11",
+        "name": "iPhone 11",
+        "variants": [
+          {
+            "storage": "64 GB",
+            "low": 2.4,
+            "mid": 2.8,
+            "high": 3.2
+          },
+          {
+            "storage": "128 GB",
+            "low": 2.8,
+            "mid": 3.2,
+            "high": 3.7
+          },
+          {
+            "storage": "256 GB",
+            "low": 3.3,
+            "mid": 3.8,
+            "high": 4.3
+          }
+        ]
+      },
+      {
+        "gen": "iPhone X / XS / XR",
+        "name": "iPhone XS Max",
+        "variants": [
+          {
+            "storage": "64 GB",
+            "low": 2.6,
+            "mid": 3,
+            "high": 3.5
+          },
+          {
+            "storage": "256 GB",
+            "low": 3.1,
+            "mid": 3.6,
+            "high": 4.1
+          },
+          {
+            "storage": "512 GB",
+            "low": 3.8,
+            "mid": 4.3,
+            "high": 4.9
+          }
+        ]
+      },
+      {
+        "gen": "iPhone X / XS / XR",
+        "name": "iPhone XS",
+        "variants": [
+          {
+            "storage": "64 GB",
+            "low": 2.1,
+            "mid": 2.5,
+            "high": 2.9
+          },
+          {
+            "storage": "256 GB",
+            "low": 2.6,
+            "mid": 3,
+            "high": 3.5
+          },
+          {
+            "storage": "512 GB",
+            "low": 3.2,
+            "mid": 3.7,
+            "high": 4.2
+          }
+        ]
+      },
+      {
+        "gen": "iPhone X / XS / XR",
+        "name": "iPhone XR",
+        "variants": [
+          {
+            "storage": "64 GB",
+            "low": 1.9,
+            "mid": 2.3,
+            "high": 2.7
+          },
+          {
+            "storage": "128 GB",
+            "low": 2.2,
+            "mid": 2.6,
+            "high": 3
+          },
+          {
+            "storage": "256 GB",
+            "low": 2.6,
+            "mid": 3,
+            "high": 3.5
+          }
+        ]
+      },
+      {
+        "gen": "iPhone X / XS / XR",
+        "name": "iPhone X",
+        "variants": [
+          {
+            "storage": "64 GB",
+            "low": 1.8,
+            "mid": 2.2,
+            "high": 2.6
+          },
+          {
+            "storage": "256 GB",
+            "low": 2.2,
+            "mid": 2.6,
+            "high": 3.1
+          }
+        ]
+      },
+      {
+        "gen": "iPhone 8",
+        "name": "iPhone 8 Plus",
+        "variants": [
+          {
+            "storage": "64 GB",
+            "low": 1.6,
+            "mid": 2,
+            "high": 2.4
+          },
+          {
+            "storage": "128 GB",
+            "low": 1.9,
+            "mid": 2.3,
+            "high": 2.7
+          },
+          {
+            "storage": "256 GB",
+            "low": 2.2,
+            "mid": 2.6,
+            "high": 3
+          }
+        ]
+      },
+      {
+        "gen": "iPhone 8",
+        "name": "iPhone 8",
+        "variants": [
+          {
+            "storage": "64 GB",
+            "low": 1.2,
+            "mid": 1.5,
+            "high": 1.8
+          },
+          {
+            "storage": "128 GB",
+            "low": 1.4,
+            "mid": 1.7,
+            "high": 2.1
+          },
+          {
+            "storage": "256 GB",
+            "low": 1.7,
+            "mid": 2,
+            "high": 2.4
+          }
+        ]
+      },
+      {
+        "gen": "iPhone 7",
+        "name": "iPhone 7 Plus",
+        "variants": [
+          {
+            "storage": "32 GB",
+            "low": 1,
+            "mid": 1.3,
+            "high": 1.6
+          },
+          {
+            "storage": "128 GB",
+            "low": 1.3,
+            "mid": 1.6,
+            "high": 1.9
+          },
+          {
+            "storage": "256 GB",
+            "low": 1.5,
+            "mid": 1.8,
+            "high": 2.2
+          }
+        ]
+      },
+      {
+        "gen": "iPhone 7",
+        "name": "iPhone 7",
+        "variants": [
+          {
+            "storage": "32 GB",
+            "low": 0.8,
+            "mid": 1,
+            "high": 1.3
+          },
+          {
+            "storage": "128 GB",
+            "low": 1,
+            "mid": 1.3,
+            "high": 1.6
+          },
+          {
+            "storage": "256 GB",
+            "low": 1.2,
+            "mid": 1.5,
+            "high": 1.8
+          }
+        ]
+      },
+      {
+        "gen": "iPhone SE",
+        "name": "iPhone SE 2022",
+        "variants": [
+          {
+            "storage": "64 GB",
+            "low": 2.4,
+            "mid": 2.8,
+            "high": 3.2
+          },
+          {
+            "storage": "128 GB",
+            "low": 2.8,
+            "mid": 3.2,
+            "high": 3.7
+          },
+          {
+            "storage": "256 GB",
+            "low": 3.3,
+            "mid": 3.8,
+            "high": 4.3
+          }
+        ]
+      },
+      {
+        "gen": "iPhone SE",
+        "name": "iPhone SE 2020",
+        "variants": [
+          {
+            "storage": "64 GB",
+            "low": 1.5,
+            "mid": 1.8,
+            "high": 2.2
+          },
+          {
+            "storage": "128 GB",
+            "low": 1.8,
+            "mid": 2.1,
+            "high": 2.5
+          },
+          {
+            "storage": "256 GB",
+            "low": 2.1,
+            "mid": 2.5,
+            "high": 2.9
+          }
+        ]
+      }
+    ]
+  }
 }
