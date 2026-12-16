@@ -27,17 +27,31 @@ jobs:
         with:
           python-version: "3.12"
 
+      # === Fetch data ===
       - if: github.event_name != 'push'
         run: python fetch_emas.py
 
       - if: github.event_name != 'push'
-        run: python fetch_bbm.py || true    
+        run: python fetch_bbm.py || true
 
       - if: github.event_name != 'push'
-        run: python fetch_kurs.py || true  
+        run: python fetch_kurs.py || true
 
       - if: github.event_name != 'push'
-        run: python fetch_sembako.py || true  
+        run: python fetch_sembako.py || true
+
+      - if: github.event_name != 'push'
+        run: python fetch_listrik.py || true
+
+      - if: github.event_name != 'push'
+        run: python fetch_lpg.py || true
+
+      - if: github.event_name != 'push'
+        run: python fetch_tol.py || true
+
+      # Optional (kalau mau ikut diupdate otomatis)
+      # - if: github.event_name != 'push'
+      #   run: python fetch_iphone.py || true
 
       - run: python update.py
 
