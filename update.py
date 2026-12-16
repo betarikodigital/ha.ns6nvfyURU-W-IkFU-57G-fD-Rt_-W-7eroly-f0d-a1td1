@@ -51,9 +51,6 @@ def main():
         print("Baseline saved")
         return
     old = json.loads(state.read_text(encoding="utf-8"))
-    if old == new:
-        print("No changes")
-        return
     date_pairs = dict(zip(dates(old["tanggal"]), dates(new["tanggal"])))
     old_gold = old.get("tanggal_emas", old["tanggal"])
     new_gold = new.get("tanggal_emas", new["tanggal"])
@@ -88,6 +85,9 @@ def main():
                 prev = old["harga"][key]
                 result = result.replace(f'"p":{prev},', f'"p":{value},')
         result = swap(result, common if gold_page else {**common, **date_pairs})
+        if path.name == "index.html" and path.parent == ROOT:
+            latest = max(new["tanggal"], new_gold)
+            result = re.sub(r'(<time class="(?:date )?num" datetime=")[\d-]+(">)[^<]*(</time>)', lambda m: m[1] + latest + m[2] + dates(latest)[1] + m[3], result)
         if result != text:
             path.write_text(result, encoding="utf-8")
             print("Updated", path.relative_to(ROOT))
