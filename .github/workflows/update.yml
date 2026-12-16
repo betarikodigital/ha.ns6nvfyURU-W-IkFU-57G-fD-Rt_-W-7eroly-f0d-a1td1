@@ -22,12 +22,19 @@ jobs:
           git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
           git fetch origin "${{ github.ref_name }}"
           git checkout -B "${{ github.ref_name }}" "origin/${{ github.ref_name }}"
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
       - if: github.event_name != 'push'
         run: python fetch_emas.py
+
+      - if: github.event_name != 'push'
+        run: python fetch_bbm.py || true   # ← taruh di sini
+
       - run: python update.py
+
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
