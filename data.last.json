@@ -34,7 +34,13 @@
     "minyak_goreng_curah": 20133,
     "minyak_goreng_kemasan": 24198,
     "gula_premium": 20697,
-    "gula_lokal": 19772
+    "gula_lokal": 19772,
+    "listrik_900": 1352,
+    "listrik_1300": 1445,
+    "listrik_2200": 1445,
+    "lpg_3kg": 19000,
+    "lpg_12kg": 230000,
+    "lpg_5_5kg": 107000
   },
   "tanggal_emas": "2026-12-16",
   "bbm_sumber": "CNBC Indonesia",
@@ -1225,6 +1231,98 @@
           }
         ]
       }
-    ]
-  }
+    ],
+    "diperbarui": "2026-12-16",
+    "note": "Update otomatis nonaktif (mode aman). Ubah models secara manual bila ada perubahan harga."
+  },
+  "listrik": {
+    "harga": {
+      "r1_1300": 1445,
+      "r1_2200": 1445,
+      "r1_900_rtm": 1352,
+      "r2_3500": 1700,
+      "r3_6600": 1700
+    },
+    "detail": {
+      "r1_900_rtm": {
+        "harga": 1352,
+        "label": "R-1 / 900 VA (RTM nonsubsidi)",
+        "satuan": "per kWh",
+        "golongan": "r1_900_rtm"
+      },
+      "r1_1300": {
+        "harga": 1445,
+        "label": "R-1 / 1.300 VA",
+        "satuan": "per kWh",
+        "golongan": "r1_1300"
+      },
+      "r1_2200": {
+        "harga": 1445,
+        "label": "R-1 / 2.200 VA",
+        "satuan": "per kWh",
+        "golongan": "r1_2200"
+      },
+      "r2_3500": {
+        "harga": 1700,
+        "label": "R-2 / 3.500\u20135.500 VA",
+        "satuan": "per kWh",
+        "golongan": "r2_3500"
+      },
+      "r3_6600": {
+        "harga": 1700,
+        "label": "R-3 / 6.600 VA ke atas",
+        "satuan": "per kWh",
+        "golongan": "r3_6600"
+      }
+    },
+    "highlight": {
+      "r1_900_rtm": 1352,
+      "r1_1300": 1445,
+      "r1_2200": 1445
+    },
+    "tanggal": "2026-12-16",
+    "diperbarui": "2026-12-16",
+    "sumber": "CNBC Indonesia",
+    "sumber_url": "https://www.cnbcindonesia.com/news/20261214085312-4-793818/tarif-listrik-resmi-pelanggan-pln-per-kwh-berlaku-14-desember-2026",
+    "validated": true,
+    "jumlah_golongan": 5,
+    "catatan": "Tarif nonsubsidi Triwulan IV 2026. Belum termasuk PPJ/PBJT dan biaya admin token."
+  },
+  "tanggal_listrik": "2026-12-16",
+  "lpg": {
+    "harga": {
+      "lpg_12kg": 230000,
+      "lpg_3kg": 19000,
+      "lpg_5_5kg": 107000
+    },
+    "detail": {
+      "lpg_3kg": {
+        "harga": 19000,
+        "label": "LPG 3 kg (HET pangkalan)",
+        "satuan": "per tabung"
+      },
+      "lpg_5_5kg": {
+        "harga": 107000,
+        "label": "Bright Gas 5,5 kg (agen Jawa)",
+        "satuan": "per tabung"
+      },
+      "lpg_12kg": {
+        "harga": 230000,
+        "label": "Bright Gas 12 kg (agen Jawa)",
+        "satuan": "per tabung"
+      }
+    },
+    "highlight": {
+      "lpg_3kg": 19000,
+      "lpg_12kg": 230000
+    },
+    "tanggal": "2026-12-16",
+    "diperbarui": "2026-12-16",
+    "sumber": "Industry.co.id",
+    "sumber_url": "https://www.industry.co.id/read/160822/harga-lpg-dan-gas-alam-dunia-hari-ini-16-desember-2026-lpg-3-kg-tetap-rp19000",
+    "validated": true,
+    "jumlah_produk": 3,
+    "catatan": "LPG 3 kg = HET pangkalan (harga pengecer bisa lebih tinggi). Bright Gas 5,5 kg & 12 kg = harga agen wilayah Jawa/Bali/NTB."
+  },
+  "tanggal_lpg": "2026-12-16"
 }
