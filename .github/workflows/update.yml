@@ -49,6 +49,9 @@ jobs:
       - if: github.event_name != 'push'
         run: python fetch_tol.py || true
 
+      - if: github.event_name != 'push'
+        run: python fetch_iphone.py || true  
+
       # Optional (kalau mau ikut diupdate otomatis)
       # - if: github.event_name != 'push'
       #   run: python fetch_iphone.py || true
