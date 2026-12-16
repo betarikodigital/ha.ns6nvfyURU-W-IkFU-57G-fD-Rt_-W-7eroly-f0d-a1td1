@@ -1,14 +1,63 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://www.tarifharga.com/</loc><lastmod>2026-12-15</lastmod></url>
-<url><loc>https://www.tarifharga.com/harga-bbm/</loc><lastmod>2026-12-15</lastmod></url>
-<url><loc>https://www.tarifharga.com/harga-emas/</loc><lastmod>2026-12-15</lastmod></url>
-<url><loc>https://www.tarifharga.com/kurs-dolar/</loc><lastmod>2026-12-15</lastmod></url>
-<url><loc>https://www.tarifharga.com/tarif-listrik/</loc><lastmod>2026-12-15</lastmod></url>
-<url><loc>https://www.tarifharga.com/harga-lpg/</loc><lastmod>2026-12-15</lastmod></url>
-<url><loc>https://www.tarifharga.com/harga-sembako/</loc><lastmod>2026-12-15</lastmod></url>
-<url><loc>https://www.tarifharga.com/tarif-tol/</loc><lastmod>2026-12-15</lastmod></url>
-<url><loc>https://www.tarifharga.com/tentang/</loc><lastmod>2026-12-15</lastmod></url>
-<url><loc>https://www.tarifharga.com/privasi/</loc><lastmod>2026-12-15</lastmod></url>
-<url><loc>https://www.tarifharga.com/kontak/</loc><lastmod>2026-12-15</lastmod></url>
+  <url>
+    <loc>https://betarikodigital.github.io/</loc>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://betarikodigital.github.io/harga-emas/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://betarikodigital.github.io/harga-bbm/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://betarikodigital.github.io/kurs-dolar/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://betarikodigital.github.io/tarif-listrik/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://betarikodigital.github.io/tarif-tol/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://betarikodigital.github.io/harga-lpg/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://betarikodigital.github.io/harga-sembako/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://betarikodigital.github.io/harga-iphone-bekas/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://betarikodigital.github.io/tentang/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://betarikodigital.github.io/kontak/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://betarikodigital.github.io/privasi/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
 </urlset>
