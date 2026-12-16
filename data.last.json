@@ -1,13 +1,23 @@
 {
   "tanggal": "2026-12-15",
   "harga": {
-    "antam": { "jual": 2509000, "buyback": 2175000 },
-    "ubs": { "jual": 2358000, "buyback": 2175000 },
-    "galeri24": { "jual": 2335000, "buyback": 2199000 },
+    "antam": {
+      "jual": 2521000,
+      "buyback": 2185000
+    },
+    "ubs": {
+      "jual": 2368000,
+      "buyback": 2185000
+    },
+    "galeri24": {
+      "jual": 2346000,
+      "buyback": 2209000
+    },
     "pertalite": 10000,
     "pertamax": 15950,
     "pertamax_turbo": 19600,
     "dexlite": 23700,
     "pertamina_dex": 25200
-  }
+  },
+  "tanggal_emas": "2026-12-16"
 }
