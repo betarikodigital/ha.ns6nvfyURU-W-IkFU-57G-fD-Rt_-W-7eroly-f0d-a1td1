@@ -31,10 +31,13 @@ jobs:
         run: python fetch_emas.py
 
       - if: github.event_name != 'push'
-        run: python fetch_bbm.py || true   # ← taruh di sini
+        run: python fetch_bbm.py || true    
 
       - if: github.event_name != 'push'
         run: python fetch_kurs.py || true  
+
+      - if: github.event_name != 'push'
+        run: python fetch_sembako.py || true  
 
       - run: python update.py
 
