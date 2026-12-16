@@ -55,6 +55,9 @@ def main():
         print("No changes")
         return
     date_pairs = dict(zip(dates(old["tanggal"]), dates(new["tanggal"])))
+    old_gold = old.get("tanggal_emas", old["tanggal"])
+    new_gold = new.get("tanggal_emas", new["tanggal"])
+    gold_dates = dict(zip(dates(old_gold), dates(new_gold)))
     common = {}
     for key, value in new["harga"].items():
         prev = old["harga"][key]
@@ -67,11 +70,12 @@ def main():
             continue
         text = path.read_text(encoding="utf-8")
         result = text
+        gold_page = path.parent.name == "harga-emas"
+        if gold_page:
+            result = swap(result, gold_dates)
         for key, brand in IDS.items():
             prev, value = old["harga"][key], new["harga"][key]
-            if prev == value:
-                continue
-            pairs = gold_pairs(prev, value)
+            pairs = {**gold_pairs(prev, value), **gold_dates}
             regions = [
                 rf'<details class="it" id="{brand}".*?</details>',
                 rf'"id":"{brand}"[^}}]*\}}',
@@ -83,7 +87,7 @@ def main():
             if key not in IDS:
                 prev = old["harga"][key]
                 result = result.replace(f'"p":{prev},', f'"p":{value},')
-        result = swap(result, {**common, **date_pairs})
+        result = swap(result, common if gold_page else {**common, **date_pairs})
         if result != text:
             path.write_text(result, encoding="utf-8")
             print("Updated", path.relative_to(ROOT))
