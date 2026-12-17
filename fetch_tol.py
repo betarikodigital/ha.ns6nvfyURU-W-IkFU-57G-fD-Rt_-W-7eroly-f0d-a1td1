@@ -1,289 +1,521 @@
 #!/usr/bin/env python3
 """
-fetch_tol.py
-Mengambil tarif tol populer (Golongan I) dari sumber yang merujuk data BPJT.
-Update data.json dengan validasi.
+update.py — sinkronkan semua HTML + sitemap dari data.json (tetap 1 template). 
 """
-
-from __future__ import annotations
 
 import json
 import re
-import sys
-from datetime import datetime
+from datetime import date, timedelta
 from pathlib import Path
-from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
-from html.parser import HTMLParser
 
-# ====================== KONFIGURASI ======================
-DATA_FILE = Path("data.json")
-TODAY = datetime.now().strftime("%Y-%m-%d")
+ROOT = Path(__file__).resolve().parent
 
-USER_AGENT = (
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-    "AppleWebKit/537.36 (KHTML, like Gecko) "
-    "Chrome/120.0.0.0 Safari/537.36"
-)
+# ----------------------------- Konfigurasi ---------------------------------
+# Folder halaman yang TIDAK ingin disentuh tanggalnya (kosong = semua segar).
+SKIP = set()
 
-# Tarif populer yang ingin dilacak (key internal → label + rentang wajar)
-# Harga dalam Rupiah untuk Golongan I
-ROUTES = {
-    "jakarta_cikampek": {
-        "label": "Jakarta – Cikampek (Gol. I)",
-        "range": (20_000, 40_000),
-        "aliases": ["cikampek – jakarta", "jakarta – cikampek", "cikampek-jakarta"],
-    },
-    "bogor_jakarta": {
-        "label": "Bogor – Jakarta (Gol. I)",
-        "range": (5_000, 15_000),
-        "aliases": ["bogor – jakarta", "jakarta – bogor", "bogor-jakarta"],
-    },
-    "bekasi_jakarta": {
-        "label": "Bekasi – Jakarta (Gol. I)",
-        "range": (6_000, 18_000),
-        "aliases": ["bekasi – jakarta", "jakarta – bekasi"],
-    },
-    "bekasi_bogor": {
-        "label": "Bekasi – Bogor (Gol. I)",
-        "range": (12_000, 25_000),
-        "aliases": ["bekasi – bogor", "bogor – bekasi"],
-    },
-    "cikampek_purwakarta": {
-        "label": "Cikampek – Purwakarta (Gol. I)",
-        "range": (5_000, 15_000),
-        "aliases": ["cikampek – purwakarta", "purwakarta – cikampek"],
-    },
-    "semarang_solo": {
-        "label": "Semarang – Solo (Gol. I)",
-        "range": (70_000, 120_000),
-        "aliases": ["semarang – solo", "solo – semarang", "semarang-solo"],
-    },
-    "bandung_jakarta": {
-        "label": "Bandung – Jakarta (Gol. I)",
-        "range": (60_000, 100_000),
-        "aliases": ["bandung – jakarta", "jakarta – bandung"],
-    },
-    "cikampek_cirebon": {
-        "label": "Cikampek – Cirebon / Cipali (Gol. I)",
-        "range": (100_000, 160_000),
-        "aliases": ["cikampek – cirebon", "cirebon – cikampek", "cipali"],
-    },
+# Tanggal sejauh ini dari target masih dianggap basi dan ikut dibersihkan.
+# Tanggal lebih tua dari ini dianggap tanggal historis (dibiarkan).
+STALE_WINDOW_DAYS = 120
+
+# Koreksi tampilan harga yang sudah mentok di HTML — terjadi kalau nilai di
+# halaman berbeda dari nilai lama di data.last.json, sehingga chain-replace
+# biasa tidak pernah menangkapnya (kasus nyata: kurs USD mentok di Rp18.421
+# padahal data.json sudah 18.432,53, karena baseline lama belum punya kunci
+# "usd").
+# Format: {"Rp<nilai lama yang tampil di halaman>": "<kunci di harga>"}
+# Nilai barunya dihitung otomatis dari data.json saat dijalankan.
+# Setelah tampilan beres, dict ini boleh dikosongkan.
+DISPLAY_FIXES = {
+    "Rp18.421": "usd",  # kurs USD — halaman telat, data sudah 18.432,53
 }
 
-MAX_CHANGE_PCT = 25  # toleransi perubahan vs data lama
+IDS = {"antam": "antam1", "ubs": "ubs1", "galeri24": "g24"}
+LABELS = {"antam": "Antam", "ubs": "UBS", "galeri24": "Galeri24"}
 
-# ====================== HELPER ======================
-class TextExtractor(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.text = []
-        self._skip = False
+MONTHS = [
+    "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+    "Juli", "Agustus", "September", "Oktober", "November", "Desember",
+]
+SHORTS = [m[:3] for m in MONTHS]  # Jan Feb ... Agu ... Des
 
-    def handle_starttag(self, tag, attrs):
-        if tag in ("script", "style", "noscript"):
-            self._skip = True
+# Halaman kategori -> nama tanggalnya di data.json (lihat category_dates)
+PAGE_CATEGORY = {
+    "harga-bbm": "bbm",
+    "harga-emas": "emas",
+    "kurs-dolar": "kurs",
+    "harga-sembako": "sembako",
+    "tarif-listrik": "listrik",
+    "harga-lpg": "lpg",
+    "tarif-tol": "tol",
+    "harga-iphone-bekas": "iphone",
+}
+# Halaman lain (index.html, kontak, tentang, privasi) -> tanggal terbaru.
 
-    def handle_endtag(self, tag):
-        if tag in ("script", "style", "noscript"):
-            self._skip = False
+SEMBAKO_KEYS = (
+    "beras_premium",
+    "cabai_rawit_merah",
+    "bawang_merah",
+    "beras_medium",
+    "beras_bawah",
+    "cabai_merah_keriting",
+    "cabai_merah_besar",
+    "cabai_rawit_hijau",
+    "bawang_putih",
+    "telur_ayam",
+    "daging_ayam",
+    "daging_sapi",
+    "minyak_goreng_curah",
+    "minyak_goreng_kemasan",
+    "gula_premium",
+    "gula_lokal",
+)
 
-    def handle_data(self, data):
-        if not self._skip:
-            self.text.append(data)
-
-    def get_text(self):
-        return " ".join(self.text)
+# --------------------------- Helper harga (lama) ----------------------------
 
 
-def download(url: str, timeout: int = 20) -> str | None:
-    try:
-        req = Request(url, headers={"User-Agent": USER_AGENT})
-        with urlopen(req, timeout=timeout) as resp:
-            return resp.read().decode("utf-8", errors="ignore")
-    except (URLError, HTTPError, TimeoutError, Exception) as e:
-        print(f"  [GAGAL] {url} → {e}")
+def rupiah(n) -> str:
+    return "Rp" + f"{int(round(float(n))):,}".replace(",", ".")
+
+
+def percent(part, whole) -> str:
+    return f"{part / whole * 100:.1f}".replace(".", ",") + "%"
+
+
+def swap(text: str, pairs: dict) -> str:
+    """Safe whole-token replace (longest keys first)."""
+    pairs = {a: b for a, b in pairs.items() if a and b and a != b}
+    if not pairs:
+        return text
+    keys = "|".join(re.escape(a) for a in sorted(pairs, key=len, reverse=True))
+    pattern = re.compile(r"(?<![\d.,])(?:" + keys + r")(?!\d|[.,]\d)")
+    return pattern.sub(lambda m: pairs[m.group(0)], text)
+
+
+def gold_pairs(old: dict, new: dict) -> dict:
+    result = {}
+    values = []
+    for g in (old, new):
+        jual, back = g["jual"], g["buyback"]
+        values.append([
+            rupiah(jual),
+            rupiah(back),
+            rupiah(jual - back),
+            percent(jual - back, jual),
+            percent(back, jual),
+            str(jual),
+            str(back),
+            f"width:{back / jual * 100:.1f}%",
+        ])
+    for a, b in zip(*values):
+        result[a] = b
+    return result
+
+
+def scalar_price(value):
+    if isinstance(value, dict):
+        for k in ("harga", "jual", "tengah", "p"):
+            if k in value and isinstance(value[k], (int, float)):
+                return int(round(float(value[k])))
         return None
+    if isinstance(value, (int, float)):
+        return int(round(float(value)))
+    return None
 
 
-def clean_price(text: str) -> int | None:
-    if not text:
-        return None
-    cleaned = re.sub(r"[^\d]", "", text.replace(".", "").replace(",", ""))
-    try:
-        val = int(cleaned)
-        return val if 1000 < val < 1_000_000 else None
-    except ValueError:
-        return None
-
-
-def extract_from_tariftol(html: str) -> dict[str, int]:
-    """Ekstrak tarif dari halaman utama tariftol.com (daftar rute populer)."""
-    parser = TextExtractor()
-    parser.feed(html)
-    text = re.sub(r"\s+", " ", parser.get_text()).lower()
-
-    found: dict[str, int] = {}
-
-    # Pola: "tarif tol X – Y Rp 27.000" atau "tarif tol X - Y Rp27.000"
-    pattern = re.compile(
-        r"tarif tol\s+([a-z0-9\s\-/]+?)\s+rp\s*([\d.]+)",
-        re.IGNORECASE,
-    )
-
-    for m in pattern.finditer(text):
-        route_raw = m.group(1).strip()
-        price = clean_price(m.group(2))
-        if not price:
+def build_common(old_harga: dict, new_harga: dict) -> dict:
+    """Map old display strings -> new display strings for every price key."""
+    common = {}
+    for key, value in new_harga.items():
+        if key not in old_harga:
             continue
+        prev = old_harga[key]
+        if key in IDS:
+            if not isinstance(prev, dict) or not isinstance(value, dict):
+                continue
+            if "jual" not in prev or "jual" not in value:
+                continue
+            common[rupiah(prev["jual"])] = rupiah(value["jual"])
+            if "buyback" in prev and "buyback" in value:
+                common[rupiah(prev["buyback"])] = rupiah(value["buyback"])
+        else:
+            op = scalar_price(prev)
+            np_ = scalar_price(value)
+            if op is None or np_ is None:
+                continue
+            common[rupiah(op)] = rupiah(np_)
+            common[str(op)] = str(np_)
+            # Also without thousand-separator for raw numbers in schema
+            common[f"{op:,}".replace(",", ".")] = f"{np_:,}".replace(",", ".")
+    return common
 
-        for key, meta in ROUTES.items():
-            for alias in meta["aliases"]:
-                if alias in route_raw or route_raw in alias:
-                    if key not in found:  # ambil yang pertama
-                        found[key] = price
-                    break
 
-    return found
+# --------------------------- Helper tanggal (baru) ---------------------------
 
 
-# ====================== SUMBER ======================
-def fetch_tariftol() -> dict | None:
-    print("→ Mencoba sumber: TarifTol.com")
-    html = download("https://tariftol.com/")
-    if not html:
-        return None
+def valid_iso(x) -> str:
+    """Kembalikan string tanggal ISO valid, atau '' jika rusak/kosong."""
+    s = str(x or "").strip()[:10]
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", s):
+        try:
+            date.fromisoformat(s)
+            return s
+        except ValueError:
+            return ""
+    return ""
 
-    prices = extract_from_tariftol(html)
-    if len(prices) < 3:
-        print(f"  [INFO] Hanya menemukan {len(prices)} tarif, dilewati")
-        return None
+
+def long_label(iso: str) -> str:
+    y, m, d = (int(p) for p in iso.split("-"))
+    return f"{d} {MONTHS[m - 1]} {y}"
+
+
+def short_label(iso: str) -> str:
+    y, m, d = (int(p) for p in iso.split("-"))
+    return f"{d} {SHORTS[m - 1]} {y}"
+
+
+M2N_LONG = {name: i + 1 for i, name in enumerate(MONTHS)}
+M2N_SHORT = {name: i + 1 for i, name in enumerate(SHORTS)}
+
+# Pola tanggal: panjang, pendek, ISO. Lookaround mencegah salah sambung
+# (mis. "2026-12-16" di dalam URL tidak tersentuh).
+RE_DATE_LONG = re.compile(
+    r"\b(\d{1,2}) (" + "|".join(MONTHS) + r") (\d{4})\b")
+RE_DATE_SHORT = re.compile(
+    r"\b(\d{1,2}) (" + "|".join(SHORTS) + r") (\d{4})\b")
+RE_DATE_ISO = re.compile(
+    r"(?<![\w/-])(\d{4})-(\d{2})-(\d{2})(?![\w/-])")
+
+
+def _sweep_kind(target: date, lo: date, hi: date, kind: str, counter: list):
+    """Buat fungsi pengganti untuk satu format tanggal."""
+    t_long = f"{target.day} {MONTHS[target.month - 1]} {target.year}"
+    t_short = f"{target.day} {SHORTS[target.month - 1]} {target.year}"
+    t_iso = target.isoformat()
+
+    def repl(m):
+        if kind == "iso":
+            y, mo, dd = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        else:
+            dd, mo, y = int(m.group(1)), M2N_LONG.get(m.group(2)) or M2N_SHORT[m.group(2)], int(m.group(3))
+        try:
+            d0 = date(y, mo, dd)
+        except ValueError:
+            return m.group(0)  # tanggal tidak valid (mis. "32 Desember") -> biarkan
+        if lo <= d0 <= hi and d0 != target:
+            counter[0] += 1
+            if kind == "long":
+                return t_long
+            if kind == "short":
+                return t_short
+            return t_iso
+        return m.group(0)  # di luar jendela (tanggal historis) -> biarkan
+
+    return repl
+
+
+def sweep_dates(text: str, target_iso: str, window_days: int = STALE_WINDOW_DAYS):
+    """Ganti SEMUA tanggal basi (dalam jendela) menjadi target,
+    dengan format yang sama. Mengembalikan (teks_baru, jumlah_bersih)."""
+    y, m, d = (int(p) for p in target_iso.split("-"))
+    target = date(y, m, d)
+    lo = target - timedelta(days=window_days)
+    hi = target + timedelta(days=2)
+    counter = [0]
+    text = RE_DATE_LONG.sub(_sweep_kind(target, lo, hi, "long", counter), text)
+    text = RE_DATE_SHORT.sub(_sweep_kind(target, lo, hi, "short", counter), text)
+    text = RE_DATE_ISO.sub(_sweep_kind(target, lo, hi, "iso", counter), text)
+    return text, counter[0]
+
+
+def category_dates(d: dict) -> dict:
+    """Tanggal per kategori dari data.json (dengan fallback berjenjang)."""
+    def first(*vals):
+        for v in vals:
+            v = valid_iso(v)
+            if v:
+                return v
+        return ""
+
+    kurs = d.get("kurs") or {}
+    sem = d.get("sembako") or {}
+    lis = d.get("listrik") or {}
+    lpg = d.get("lpg") or {}
+    tol = d.get("tol") or {}
+    ip = d.get("iphone") or {}
+    umum = valid_iso(d.get("tanggal"))
 
     return {
-        "prices": prices,
-        "source_name": "TarifTol.com (data BPJT)",
-        "source_url": "https://tariftol.com/",
-        "updated": TODAY,
+        "umum": umum,
+        "bbm": first(d.get("bbm_update")),
+        "emas": first(d.get("tanggal_emas")),
+        "kurs": first(kurs.get("diperbarui"), kurs.get("tanggal_kurs"),
+                      d.get("tanggal_kurs")),
+        "sembako": first(d.get("tanggal_sembako"), sem.get("tanggal"),
+                         sem.get("diperbarui")),
+        "listrik": first(d.get("tanggal_listrik"), lis.get("tanggal"),
+                         lis.get("diperbarui")),
+        "lpg": first(d.get("tanggal_lpg"), lpg.get("tanggal"),
+                     lpg.get("diperbarui")),
+        "tol": first(d.get("tanggal_tol"), tol.get("tanggal"),
+                    tol.get("diperbarui"), tol.get("updated")),
+        "iphone": first(ip.get("tanggal")),
     }
 
 
-SOURCES = [fetch_tariftol]
+def page_target(cdates: dict, page: str, latest: str) -> str:
+    """Tanggal target sebuah halaman (folder)."""
+    if page in PAGE_CATEGORY:
+        return cdates.get(PAGE_CATEGORY[page]) or latest
+    return latest  # index.html, kontak, tentang, privasi
 
 
-# ====================== VALIDASI ======================
-def validate(new_prices: dict[str, int], old_prices: dict | None) -> tuple[bool, list[str]]:
-    errors = []
+# ------------------------- Patch meta homepage (lama) ------------------------
 
-    for key, val in new_prices.items():
-        meta = ROUTES.get(key)
-        if not meta:
+
+def patch_meta_description(text: str, new: dict, latest_iso: str) -> str:
+    """Bangun ulang meta description homepage dari harga terbaru."""
+    short = short_label(latest_iso)
+    h = new.get("harga") or {}
+    antam = h.get("antam") or {}
+    usd = scalar_price(h.get("usd") or (new.get("kurs") or {}).get("usd"))
+    pertalite = scalar_price(h.get("pertalite"))
+    pertamax = scalar_price(h.get("pertamax"))
+    antam_jual = scalar_price(antam.get("jual")) if isinstance(antam, dict) else None
+
+    parts = []
+    if pertalite:
+        parts.append(f"Pertalite {rupiah(pertalite)}")
+    if pertamax:
+        parts.append(f"Pertamax {rupiah(pertamax)}")
+    if antam_jual:
+        parts.append(f"emas Antam 1 gram {rupiah(antam_jual)}")
+    if usd:
+        parts.append(f"USD {rupiah(usd)}")
+    summary = ", ".join(parts) if parts else ""
+    if not summary:
+        return text
+    new_desc = f"Per {short}: {summary}. Data dari sumber resmi."
+    text = re.sub(
+        r'(<meta\s+name="description"\s+content=")[^"]*(")',
+        rf'\g<1>{new_desc}\2', text, flags=re.I)
+    text = re.sub(
+        r'(<meta\s+property="og:description"\s+content=")[^"]*(")',
+        rf'\g<1>{new_desc}\2', text, flags=re.I)
+    text = re.sub(
+        r'(<meta\s+name="twitter:description"\s+content=")[^"]*(")',
+        rf'\g<1>{new_desc}\2', text, flags=re.I)
+    return text
+
+
+def patch_sembako_sources(text: str) -> str:
+    for old_src, new_src in [
+        ("Kementerian Perdagangan (SP2KP)", "PIHPS Bank Indonesia"),
+        ("SP2KP Kementerian Perdagangan", "PIHPS Bank Indonesia"),
+        ("data Kementerian Perdagangan", "data PIHPS Bank Indonesia"),
+        ("berdasarkan data Kementerian Perdagangan (SP2KP)",
+         "berdasarkan data PIHPS Bank Indonesia"),
+    ]:
+        text = text.replace(old_src, new_src)
+    return text
+
+
+def patch_sitemap(text: str, page_dates: dict, latest: str) -> str:
+    """Set <lastmod> tiap URL sitemap sesuai tanggal halamannya."""
+    re_url = re.compile(
+        r"(<loc>)([^<]+)(</loc>\s*<lastmod>)([\d-]+)(</lastmod>)", re.S)
+
+    def repl(m):
+        path = m.group(2).rstrip("/")
+        iso = ""
+        if path:
+            # BARU: cocokkan SEMUA segmen URL (harga-sembako/jawa-timur ->
+            # pakai tanggal kategori sembako), bukan cuma segmen terakhir.
+            for seg in path.split("/"):
+                if seg in page_dates:
+                    iso = page_dates[seg]
+                    break
+        if not iso:
+            iso = latest
+        return m.group(1) + m.group(2) + m.group(3) + iso + m.group(5)
+
+    return re_url.sub(repl, text)
+
+
+# ---------------------------------------------------------------------------
+# Main
+# ---------------------------------------------------------------------------
+
+
+def main():
+    new = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
+    state = ROOT / "data.last.json"
+
+    old = None
+    if state.exists():
+        try:
+            old = json.loads(state.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            old = None
+
+    old_harga = (old or {}).get("harga") or {}
+    new_harga = new.get("harga") or {}
+
+    # --- Tanggal target per kategori ---
+    cdates = category_dates(new)
+    all_dates = [v for v in cdates.values() if v]
+    if not all_dates:
+        print("[GAGAL] Tidak ada tanggal valid di data.json — tidak ada yang diubah.")
+        return
+    latest = max(all_dates)
+
+    # --- Pasangan harga lama -> baru (chain-replace, perilaku lama) ---
+    common = build_common(old_harga, new_harga)
+
+    # Koreksi tampilan yang mentok (nilai di halaman != nilai lama di data)
+    for stale_display, key in DISPLAY_FIXES.items():
+        target_price = scalar_price(new_harga.get(key))
+        if target_price is None:
             continue
-        low, high = meta["range"]
-        if not (low <= val <= high):
-            errors.append(f"{key}: {val:,} di luar rentang wajar ({low:,}–{high:,})")
+        fresh = rupiah(target_price)
+        if stale_display != fresh:
+            common[stale_display] = fresh
+            print(f"[INFO] Koreksi tampilan {key}: {stale_display} -> {fresh}")
 
-    if old_prices:
-        for key, new_val in new_prices.items():
-            old_val = old_prices.get(key)
-            if isinstance(old_val, dict):
-                old_val = old_val.get("harga")
-            if not isinstance(old_val, (int, float)) or old_val <= 0:
+    old_sembako_h = (old or {}).get("sembako") or {}
+    new_sembako_h = new.get("sembako") or {}
+    old_sem_h = (old_sembako_h.get("harga") or {}) if isinstance(old_sembako_h, dict) else {}
+    new_sem_h = (new_sembako_h.get("harga") or {}) if isinstance(new_sembako_h, dict) else {}
+    for k in SEMBAKO_KEYS:
+        op = scalar_price(old_sem_h.get(k) or old_harga.get(k))
+        np_ = scalar_price(new_sem_h.get(k) or new_harga.get(k))
+        if op is not None and np_ is not None and op != np_:
+            common[rupiah(op)] = rupiah(np_)
+            common[str(op)] = str(np_)
+
+    # Kurs: HTML sering menampilkan bilangan bulat, data berupa desimal
+    old_usd = scalar_price(old_harga.get("usd") or ((old or {}).get("kurs") or {}).get("usd"))
+    new_usd = scalar_price(new_harga.get("usd") or (new.get("kurs") or {}).get("usd"))
+    if old_usd is not None and new_usd is not None and old_usd != new_usd:
+        common[rupiah(old_usd)] = rupiah(new_usd)
+        common[str(old_usd)] = str(new_usd)
+
+    # --- Proses semua halaman ---
+    report = []
+    html_paths = [p for p in ROOT.rglob("*.html") if p.parent.name not in SKIP]
+
+    for path in html_paths:
+        page = "" if path.parent == ROOT else path.parent.name
+        # BARU: halaman sub-kategori per wilayah (mis. harga-sembako/jawa-
+        # timur/, harga-bbm/batam/) dimiliki generate_wilayah.py — dilewati
+        # supaya tanggal & harganya tidak diutak-atik chain-replace/sweep.
+        if path.parent != ROOT and path.parent.parent != ROOT:
+            continue
+        is_index = path.name == "index.html" and path.parent == ROOT
+        target = page_target(cdates, page, latest)
+        if not target:
+            continue
+
+        text = path.read_text(encoding="utf-8")
+        result = text
+
+        # 1) Blok khusus emas (details, JSON-LD per merek) — harga + spread
+        for key, brand in IDS.items():
+            if key not in old_harga or key not in new_harga:
                 continue
-            change = abs(new_val - old_val) / old_val * 100
-            if change > MAX_CHANGE_PCT:
-                errors.append(
-                    f"{key}: perubahan {change:.1f}% "
-                    f"(dari {old_val:,.0f} → {new_val:,}) terlalu besar"
+            prev, value = old_harga[key], new_harga[key]
+            if not isinstance(prev, dict) or not isinstance(value, dict):
+                continue
+            if "jual" not in prev or "jual" not in value:
+                continue
+            pairs = gold_pairs(prev, value)
+            if not pairs:
+                continue
+            regions = [
+                rf'<details class="it" id="{brand}".*?</details>',
+                rf'"id"\s*:\s*"{brand}"[^}}]*\}}',
+                rf"[Hh]arga emas {LABELS[key]} 1 gram Rp[\d.]+[^<\"]*?buyback Rp[\d.]+",
+            ]
+            for region in regions:
+                result = re.sub(
+                    region,
+                    lambda m, p=pairs: swap(m.group(0), p),
+                    result,
+                    flags=re.S,
                 )
 
-    return len(errors) == 0, errors
+        # 2) Angka "p" mentah di JSON tersemat
+        for key, value in new_harga.items():
+            if key in IDS:
+                continue
+            if key not in old_harga:
+                continue
+            prev_n = scalar_price(old_harga[key])
+            new_n = scalar_price(value)
+            if prev_n is None or new_n is None or prev_n == new_n:
+                continue
+            result = result.replace(f'"p":{prev_n},', f'"p":{new_n},')
+            result = result.replace(f'"p": {prev_n},', f'"p": {new_n},')
+            result = result.replace(f'"p":{prev_n}}}', f'"p":{new_n}}}')
+            result = result.replace(f'"p": {prev_n}}}', f'"p": {new_n}}}')
 
+        # 3) Harga umum (cards, detail, FAQ, meta, schema)
+        result = swap(result, common)
 
-# ====================== MAIN ======================
-def main() -> None:
-    print("=" * 55)
-    print(f"Fetch Tarif Tol (Golongan I) - {TODAY}")
-    print("=" * 55)
+        # 4) Halaman sembako: perbaiki teks sumber
+        if page == "harga-sembako":
+            result = patch_sembako_sources(result)
 
-    if not DATA_FILE.exists():
-        print("data.json tidak ditemukan!")
-        sys.exit(1)
+        # 5) Homepage: meta description dari harga terbaru
+        if is_index:
+            result = patch_meta_description(result, new, latest)
 
-    with open(DATA_FILE, encoding="utf-8") as f:
-        data = json.load(f)
+        # 6) SWEEP TANGGAL: paksa semua tanggal -> tanggal target halaman
+        result, n_fixed = sweep_dates(result, target)
+        n_total = (len(RE_DATE_LONG.findall(result))
+                   + len(RE_DATE_SHORT.findall(result))
+                   + len(RE_DATE_ISO.findall(result)))
 
-    old_block = data.get("tol") or {}
-    old_prices = old_block.get("harga") if isinstance(old_block, dict) else {}
+        if result != text:
+            path.write_text(result, encoding="utf-8")
+            report.append((str(path.relative_to(ROOT)), target, n_fixed, n_total))
+        else:
+            report.append((str(path.relative_to(ROOT)), target, 0, n_total))
 
-    result = None
-    for fetcher in SOURCES:
-        result = fetcher()
-        if result:
-            break
+    # --- Sitemap: lastmod per halaman ---
+    sitemap = ROOT / "sitemap.xml"
+    if sitemap.exists():
+        text = sitemap.read_text(encoding="utf-8")
+        page_dates = {"": latest}
+        for folder, cat in PAGE_CATEGORY.items():
+            page_dates[folder] = cdates.get(cat) or latest
+        result = patch_sitemap(text, page_dates, latest)
+        if result != text:
+            sitemap.write_text(result, encoding="utf-8")
+            print(f"Updated sitemap.xml (lastmod per halaman)")
+        else:
+            print("sitemap.xml sudah sinkron")
 
-    if not result:
-        print("\n[GAGAL] Tidak ada sumber yang berhasil diambil.")
-        sys.exit(1)
+    # --- Simpan baseline + hidupkan lagi field `tanggal` yang beku ---
+    new["tanggal"] = latest
+    (ROOT / "data.json").write_text(
+        json.dumps(new, indent=2, ensure_ascii=False), encoding="utf-8")
+    state.write_text(
+        json.dumps(new, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    new_prices = result["prices"]
-    print(f"\nBerhasil dari: {result['source_name']}")
-    for k, v in sorted(new_prices.items()):
-        label = ROUTES.get(k, {}).get("label", k)
-        print(f"  {label}: Rp {v:,}")
-
-    ok, errors = validate(new_prices, old_prices if isinstance(old_prices, dict) else None)
-    if not ok:
-        print("\n[PERINGATAN] Validasi gagal:")
-        for e in errors:
-            print(f"  - {e}")
-        print("Data TIDAK diupdate. Periksa manual.")
-        sys.exit(1)
-
-    # Susun detail
-    detail = {}
-    for key, harga in new_prices.items():
-        meta = ROUTES.get(key, {})
-        detail[key] = {
-            "harga": harga,
-            "label": meta.get("label", key),
-            "golongan": "I",
-            "satuan": "per perjalanan",
-        }
-
-    # Highlight untuk meta description
-    highlight = {
-        "jakarta_cikampek": new_prices.get("jakarta_cikampek"),
-        "bogor_jakarta": new_prices.get("bogor_jakarta"),
-        "semarang_solo": new_prices.get("semarang_solo"),
-    }
-
-    data["tol"] = {
-        "harga": {k: detail[k]["harga"] for k in sorted(new_prices)},
-        "detail": detail,
-        "highlight": {k: v for k, v in highlight.items() if v},
-        "tanggal": result.get("updated", TODAY),
-        "diperbarui": TODAY,
-        "sumber": result["source_name"],
-        "sumber_url": result["source_url"],
-        "validated": True,
-        "jumlah_rute": len(new_prices),
-        "catatan": "Tarif Golongan I (sedan/jip/pikap/bus kecil). Tarif sebenarnya tergantung gerbang asal-tujuan.",
-    }
-
-    # Kompatibilitas lama (jika update.py masih pakai)
-    if "harga" not in data:
-        data["harga"] = {}
-    if "jakarta_cikampek" in new_prices:
-        data["harga"]["tol_jakarta_cikampek"] = new_prices["jakarta_cikampek"]
-
-    data["tanggal_tol"] = result.get("updated", TODAY)
-
-    with open(DATA_FILE, "w", encoding="utf-8") as f:
-        json.dump(data, f, indent=2, ensure_ascii=False)
-
-    print("\n[SUKSES] data.json berhasil diupdate.")
-    print(f"Rute    : {len(new_prices)}")
-    print(f"Sumber  : {result['source_name']}")
+    # --- Laporan ---
+    print(f"\nTanggal terbaru (latest): {latest} — {long_label(latest)}")
+    print(f"{'halaman':<34} {'target':<12} {'dibersihkan':<12} total_tanggal")
+    changed = 0
+    for name, target, n_fixed, n_total in report:
+        flag = "OK " if n_fixed == 0 else "FIX"
+        print(f"{flag} {name:<31} {target:<12} {n_fixed:<12} {n_total}")
+        changed += n_fixed
+    if changed:
+        print(f"\nDone — {changed} tanggal basi dibersihkan.")
+    else:
+        print("\nSemua tanggal sudah sinkron — tidak ada yang perlu diubah.")
 
 
 if __name__ == "__main__":
