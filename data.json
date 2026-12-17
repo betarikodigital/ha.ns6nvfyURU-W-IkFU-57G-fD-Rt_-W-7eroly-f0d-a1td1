@@ -2,16 +2,16 @@
   "tanggal": "2026-12-17",
   "harga": {
     "antam": {
-      "jual": 2521000,
-      "buyback": 2185000
+      "jual": 2495000,
+      "buyback": 2173000
     },
     "ubs": {
-      "jual": 2368000,
-      "buyback": 2185000
+      "jual": 2356000,
+      "buyback": 2173000
     },
     "galeri24": {
-      "jual": 2346000,
-      "buyback": 2209000
+      "jual": 2333000,
+      "buyback": 2197000
     },
     "pertalite": 10000,
     "pertamax": 15950,
@@ -43,8 +43,8 @@
     "lpg_5_5kg": 107000
   },
   "tanggal_emas": "2026-12-17",
-  "bbm_sumber": "Kompas",
-  "bbm_sumber_url": "https://otomotif.kompas.com/read/2026/12/16/071200015/daftar-harga-bbm-pertamina-16-desember-2026",
+  "bbm_sumber": "CNBC Indonesia",
+  "bbm_sumber_url": "https://www.cnbcindonesia.com/news/20261214082218-4-793808/resmi-daftar-harga-bbm-di-seluruh-spbu-ri-berlaku-14-desember-2026",
   "bbm_update": "2026-12-17",
   "bbm_validated": true,
   "kurs": {
