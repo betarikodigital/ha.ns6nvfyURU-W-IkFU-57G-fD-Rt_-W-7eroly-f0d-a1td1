@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 update.py — sinkronkan semua HTML + sitemap dari data.json (tetap 1 template).
- 
+
 """
 
 import json
@@ -50,6 +50,7 @@ PAGE_CATEGORY = {
     "harga-lpg": "lpg",
     "tarif-tol": "tol",
     "harga-iphone-bekas": "iphone",
+    "umr": "umr",
 }
 # Halaman lain (index.html, kontak, tentang, privasi) -> tanggal terbaru.
 
@@ -239,6 +240,246 @@ def patch_iphone_page(text: str, new_iphone: dict) -> str:
     return rx.sub(lambda m: block, text, count=1)
 
 
+# --------------------- UMR / UMP / UMK (baru) -------------------------------
+
+
+def umr_pct(harga, lampau):
+    """Persentase kenaikan; None jika tidak bisa dihitung."""
+    try:
+        if not lampau or float(lampau) <= 0 or float(harga) == float(lampau):
+            return None
+        return (float(harga) - float(lampau)) / float(lampau) * 100.0
+    except (TypeError, ValueError):
+        return None
+
+
+def umr_pct_label(pct) -> str:
+    """7.1 -> '+7,1%' ; 8.01 -> '+8,01%' (koma desimal, nol berlebih dibuang)."""
+    s = f"{abs(pct):.2f}".rstrip("0").rstrip(".").replace(".", ",")
+    return f"+{s}%"
+
+
+def _umr_delta(e: dict) -> str:
+    """Label kenaikan untuk baris ringkasan (span .d)."""
+    if e.get("pending"):
+        return '<span class="d">—</span>'
+    pct = e.get("naik_pct")
+    if pct is None and e.get("lampau"):
+        pct = umr_pct(e.get("harga"), e.get("lampau"))
+    if pct is None and not e.get("lampau"):
+        return ""
+    if pct is None:  # lampau == harga
+        return '<span class="d">tetap</span>'
+    return f'<span class="d dn">{umr_pct_label(pct)}</span>'
+
+
+def _umr_delta_long(e: dict) -> str:
+    """Label kenaikan lengkap untuk blok detail (dl dd)."""
+    if e.get("pending"):
+        return "Belum ditetapkan"
+    pct = e.get("naik_pct")
+    lampau = e.get("lampau")
+    harga = e.get("harga")
+    if pct is None and lampau:
+        pct = umr_pct(harga, lampau)
+    if pct is None:
+        return "—"
+    if not lampau:
+        return umr_pct_label(pct)
+    if float(harga) == float(lampau):
+        return "Tetap (0%)"
+    return f"+{rupiah(float(harga) - float(lampau))} ({umr_pct_label(pct)})"
+
+
+def render_umr_row(kind: str, e: dict, dicek: str) -> str:
+    """Satu baris <details> UMP atau UMK dari entri data.json (umr.ump/umr.umk)."""
+    eid = f"{kind}-{e['id']}"
+    nama = e.get("nama") or e["id"].replace("-", " ").title()
+    harga = int(round(float(e["harga"])))
+    lampau = e.get("lampau")
+    small_bits = []
+    if kind == "umk":
+        if e.get("prov"):
+            small_bits.append(e["prov"])
+        if lampau:
+            small_bits.append(f"UMK 2026: {rupiah(lampau)}")
+    else:
+        if lampau:
+            small_bits.append(f"UMP 2026: {rupiah(lampau)}")
+        if e.get("pending"):
+            small_bits = ["UMP 2026 — SK 2027 belum terbit"]
+    small = (" · ".join(small_bits)) if small_bits else "per bulan"
+    dl_rows = []
+    dl_rows.append(("UMP 2027" if kind == "ump" else "UMK 2027",
+                    f'<dd class="num">{rupiah(harga)}</dd>'))
+    if kind == "umk" and e.get("prov"):
+        dl_rows.append(("Provinsi", f"<dd>{e['prov']}</dd>"))
+    if lampau:
+        dl_rows.append(("UMP 2026" if kind == "ump" else "UMK 2026",
+                        f'<dd class="num">{rupiah(lampau)}</dd>'))
+    dl_rows.append(("Kenaikan", f'<dd class="num">{_umr_delta_long(e)}</dd>'))
+    dl_rows.append(("Berlaku", "<dd>1 Januari 2027</dd>"))
+    dl_html = "".join(f"<dt>{k}</dt>{v}" for k, v in dl_rows)
+    catatan = f"<p>{e['catatan']}</p>" if e.get("catatan") else ""
+    return (
+        f'<details class="it" id="{eid}">\n'
+        f'  <summary class="rw">\n'
+        f'    <span class="n">\n'
+        f'      <b class="nm">{nama}</b>\n'
+        f'      <small>{small}</small>\n'
+        f'    </span>\n'
+        f'    <span class="p num"><span class="pr">{rupiah(harga)}</span>{_umr_delta(e)}</span>\n'
+        f'    <svg class="chev" aria-hidden="true"><use href="#ic-chev"/></svg>\n'
+        f'  </summary>\n'
+        f'  <div class="dt">\n'
+        f'    <dl>{dl_html}</dl>\n'
+        f'    {catatan}\n'
+        f'    <p class="note">Dicek {dicek} · Sumber: SK Gubernur (Kemnaker)</p>\n'
+        f'  </div>\n'
+        f'</details>'
+    )
+
+
+def render_umr_blocks(umr: dict) -> dict:
+    """Seluruh blok dinamis halaman /umr/ dari data.json.
+    Mengembalikan dict kosong bila data tidak layak."""
+    ump = [e for e in (umr or {}).get("ump") or [] if isinstance(e, dict) and "harga" in e]
+    umk = [e for e in (umr or {}).get("umk") or [] if isinstance(e, dict) and "harga" in e]
+    if not ump:
+        return {}
+    tgl = valid_iso(umr.get("tanggal")) or "2026-12-17"
+    dicek = long_label(tgl)
+    short = short_label(tgl)
+    tahun = umr.get("tahun") or 2027
+
+    ump_aktif = [e for e in ump if not e.get("pending")]
+    ump_pending = [e for e in ump if e.get("pending")]
+    top_ump = ump_aktif[0] if ump_aktif else None
+    top_umk = umk[0] if umk else None
+    lonjakan = None
+    for e in ump_aktif:
+        p = umr_pct(e.get("harga"), e.get("lampau"))
+        if p and (lonjakan is None or p > lonjakan[1]):
+            lonjakan = (e, p)
+
+    # --- Jawaban singkat ---
+    parts = []
+    if top_ump:
+        parts.append(f"UMP {top_ump['nama']} {tahun} <b>{rupiah(top_ump['harga'])}</b>")
+    if top_umk:
+        parts.append(f"UMK tertinggi: {top_umk['nama']} <b>{rupiah(top_umk['harga'])}</b>")
+    if lonjakan:
+        parts.append(f"kenaikan terbesar: {lonjakan[0]['nama']} {umr_pct_label(lonjakan[1])}")
+    answer = (
+        '<div class="answer">\n'
+        '  <b>Jawaban singkat:</b> ' + ", ".join(parts) +
+        f". UMR adalah istilah lama — sekarang resminya UMP (provinsi) dan "
+        "UMK (kabupaten/kota). Semua berlaku 1 Januari 2027.\n"
+        '</div>'
+    )
+
+    ump_rows = "\n\n".join(render_umr_row("ump", e, dicek) for e in ump)
+    umk_rows = "\n\n".join(render_umr_row("umk", e, dicek) for e in umk)
+
+    # --- ItemList JSON-LD ---
+    items = []
+    pos = 0
+    for kind, rows in (("ump", ump), ("umk", umk)):
+        label = "UMP" if kind == "ump" else "UMK"
+        for e in rows:
+            pos += 1
+            items.append(
+                '{"@type":"ListItem","position":%d,"name":"%s %s %s: %s per bulan",'
+                '"url":"https://www.tarifharga.com/umr/#%s-%s"}' % (
+                    pos, label, e.get("nama"), tahun, rupiah(int(round(float(e["harga"])))),
+                    kind, e["id"]))
+    itemlist = ('{"@context":"https://schema.org","@type":"ItemList",'
+                '"itemListElement":[' + ",".join(items) + "]}")
+
+    # --- Kartu cepat beranda ---
+    card = ""
+    if top_ump:
+        card = (f'<a class="kc" href="/umr/"><small>UMP {top_ump["nama"]} {tahun}</small>'
+                f'<b class="num">{rupiah(top_ump["harga"])}</b></a>')
+
+    # --- Meta description ---
+    desc_bits = []
+    if top_ump:
+        pct = umr_pct(top_ump.get("harga"), top_ump.get("lampau"))
+        naik = f" naik {umr_pct_label(pct)}" if pct else ""
+        desc_bits.append(f"UMP {top_ump['nama']} {tahun} {rupiah(top_ump['harga'])}{naik}")
+    if top_umk:
+        desc_bits.append(f"UMK tertinggi {top_umk['nama']} {rupiah(top_umk['harga'])}")
+    desc = (f"Per {short}: " + ", ".join(desc_bits) +
+            f". Daftar UMP 38 provinsi dan UMK kota besar, berlaku 1 Januari {tahun}.")
+
+    return {
+        "answer": answer,
+        "ump_rows": ump_rows,
+        "umk_rows": umk_rows,
+        "itemlist": ('<script type="application/ld+json">' + itemlist + "</script>"),
+        "card": card,
+        "meta": desc,
+        "dicek": dicek,
+    }
+
+
+def _umr_between(text: str, start: str, end: str, content: str):
+    pat = re.compile(re.escape(start) + r"\s*.*?\s*" + re.escape(end), re.S)
+    if not pat.search(text):
+        return text
+    return pat.sub(start + "\n" + content + "\n" + end, text, count=1)
+
+
+def umr_pairs(old_umr, new_umr) -> dict:
+    """Pasangan harga UMR/UMP/UMK lama -> baru untuk chain-replace teks
+    statis di luar blok regenerasi (mis. FAQ halaman /umr/)."""
+    def index(umr):
+        out = {}
+        for kind in ("ump", "umk"):
+            for e in (umr or {}).get(kind) or []:
+                if isinstance(e, dict) and e.get("id"):
+                    out[(kind, e["id"])] = e.get("harga")
+        return out
+
+    pairs = {}
+    for key, old_v in index(old_umr).items():
+        new_v = index(new_umr).get(key)
+        if old_v is None or new_v is None or old_v == new_v:
+            continue
+        pairs[rupiah(old_v)] = rupiah(new_v)
+    return pairs
+
+
+def patch_umr_page(text: str, umr: dict) -> str:
+    """Segarkan semua blok bertanda UMR di sebuah halaman (aman dipanggil
+    untuk halaman mana pun: tanpa penanda -> tidak ada perubahan).
+    Meta description hanya disentuh di halaman /umr/ (ada penanda ANSWER)."""
+    blocks = render_umr_blocks(umr)
+    if not blocks:
+        if (umr or {}).get("ump"):
+            print("[WARN] data umr tidak valid — halaman UMR dilewati")
+        return text
+    is_umr_page = "<!-- UMR:ANSWER:START -->" in text
+    text = _umr_between(text, "<!-- UMR:ANSWER:START -->", "<!-- UMR:ANSWER:END -->",
+                        blocks["answer"])
+    text = _umr_between(text, "<!-- UMR:UMP:START -->", "<!-- UMR:UMP:END -->",
+                        blocks["ump_rows"])
+    text = _umr_between(text, "<!-- UMR:UMK:START -->", "<!-- UMR:UMK:END -->",
+                        blocks["umk_rows"])
+    text = _umr_between(text, "<!-- UMR:LD:START -->", "<!-- UMR:LD:END -->",
+                        blocks["itemlist"])
+    text = _umr_between(text, "<!-- UMR:CARD:START -->", "<!-- UMR:CARD:END -->",
+                        blocks["card"])
+    if is_umr_page:
+        for pat in (r'(<meta\s+name="description"\s+content=")[^"]*(")',
+                    r'(<meta\s+property="og:description"\s+content=")[^"]*(")',
+                    r'(<meta\s+name="twitter:description"\s+content=")[^"]*(")'):
+            text = re.sub(pat, lambda m: m.group(1) + blocks["meta"] + m.group(2),
+                          text, flags=re.I)
+    return text
+
+
 # --------------------------- Helper tanggal (baru) ---------------------------
 
 
@@ -333,6 +574,7 @@ def category_dates(d: dict) -> dict:
     lpg = d.get("lpg") or {}
     tol = d.get("tol") or {}
     ip = d.get("iphone") or {}
+    um = d.get("umr") or {}
     umum = valid_iso(d.get("tanggal"))
 
     return {
@@ -350,6 +592,8 @@ def category_dates(d: dict) -> dict:
         "tol": first(d.get("tanggal_tol"), tol.get("tanggal"),
                     tol.get("diperbarui"), tol.get("updated")),
         "iphone": first(ip.get("tanggal")),
+        "umr": first(d.get("tanggal_umr"), um.get("tanggal"),
+                     um.get("diperbarui")),
     }
 
 
@@ -514,6 +758,13 @@ def main():
             continue
         common[a] = b
 
+    # --- BARU: harga UMR/UMP/UMK (teks statis FAQ di luar blok regenerasi) ---
+    for a, b in umr_pairs((old or {}).get("umr"), new.get("umr")).items():
+        if a in common and common[a] != b:
+            print(f"[WARN] pasangan UMR konflik {a!r}: {common[a]!r} vs {b!r} — pakai yang pertama")
+            continue
+        common[a] = b
+
     # Gabungan harga untuk penggantian angka "p" mentah di JSON tersemat
     merged_harga = dict(new_harga)
     merged_harga.update(nested_new)
@@ -590,6 +841,10 @@ def main():
         # 4b) BARU: halaman iPhone — regenerasi blok data var G dari data.json
         if page == "harga-iphone-bekas":
             result = patch_iphone_page(result, new.get("iphone") or {})
+
+        # 4c) BARU: halaman UMR + kartu cepat beranda — regenerasi dari data.json
+        if page in ("umr", ""):
+            result = patch_umr_page(result, new.get("umr") or {})
 
         # 5) Homepage: meta description dari harga terbaru
         if is_index:
