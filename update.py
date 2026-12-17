@@ -328,8 +328,16 @@ def patch_sitemap(text: str, page_dates: dict, latest: str) -> str:
 
     def repl(m):
         path = m.group(2).rstrip("/")
-        page = path.rsplit("/", 1)[-1] if path else ""
-        iso = page_dates.get(page) or latest
+        iso = ""
+        if path:
+            # BARU: cocokkan SEMUA segmen URL (harga-sembako/jawa-timur ->
+            # pakai tanggal kategori sembako), bukan cuma segmen terakhir.
+            for seg in path.split("/"):
+                if seg in page_dates:
+                    iso = page_dates[seg]
+                    break
+        if not iso:
+            iso = latest
         return m.group(1) + m.group(2) + m.group(3) + iso + m.group(5)
 
     return re_url.sub(repl, text)
@@ -399,6 +407,11 @@ def main():
 
     for path in html_paths:
         page = "" if path.parent == ROOT else path.parent.name
+        # BARU: halaman sub-kategori per wilayah (mis. harga-sembako/jawa-
+        # timur/, harga-bbm/batam/) dimiliki generate_wilayah.py — dilewati
+        # supaya tanggal & harganya tidak diutak-atik chain-replace/sweep.
+        if path.parent != ROOT and path.parent.parent != ROOT:
+            continue
         is_index = path.name == "index.html" and path.parent == ROOT
         target = page_target(cdates, page, latest)
         if not target:
