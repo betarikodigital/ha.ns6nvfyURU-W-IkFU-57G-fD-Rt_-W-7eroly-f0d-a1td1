@@ -7,7 +7,6 @@ on:
   push:
     paths:
       - data.json
-      - "data-wilayah.json"
       - "*.html"
       - "**/*.html"
       - sitemap.xml
@@ -45,9 +44,6 @@ jobs:
         run: python fetch_sembako.py || true
 
       - if: github.event_name != 'push'
-        run: python fetch_sembako_wilayah.py || true
-
-      - if: github.event_name != 'push'
         run: python fetch_listrik.py || true
 
       - if: github.event_name != 'push'
@@ -59,12 +55,13 @@ jobs:
       - if: github.event_name != 'push'
         run: python fetch_iphone.py || true
 
-      - run: python update.py
+      # BARU: generate halaman harga per wilayah (sembako 32 provinsi,
+      # BBM 40 wilayah, LPG 31 wilayah, tol 24 rute) + sitemap + link.
+      # Dijalankan di semua event (termasuk push) supaya halaman langsung
+      # ada begitu file di-upload. Idempotent: aman dijalankan berulang.
+      - run: python generate_wilayah.py || true
 
-      # PENTING: gen_wilayah HARUS SETELAH update.py
-      # (update.py menyapu tanggal semua HTML; generator lalu menulis
-      #  ulang halaman wilayah dengan tanggal data yang benar)
-      - run: python gen_wilayah.py || true
+      - run: python update.py
 
       - run: |
           git config user.name "github-actions[bot]"
