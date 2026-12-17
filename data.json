@@ -1400,5 +1400,416 @@
     "jumlah_rute": 8,
     "catatan": "Tarif Golongan I (sedan/jip/pikap/bus kecil). Tarif sebenarnya tergantung gerbang asal-tujuan."
   },
-  "tanggal_tol": "2026-12-17"
+  "tanggal_tol": "2026-12-17",
+  "umr": {
+    "tanggal": "2026-12-17",
+    "tahun": 2027,
+    "sumber": "SK Gubernur (rangkuman Kemnaker)",
+    "sumber_url": "https://kemnaker.go.id/",
+    "ump": [
+      {
+        "id": "dki-jakarta",
+        "nama": "DKI Jakarta",
+        "harga": 6136941,
+        "lampau": 5729876
+      },
+      {
+        "id": "papua-selatan",
+        "nama": "Papua Selatan",
+        "harga": 4771600,
+        "lampau": 4508100
+      },
+      {
+        "id": "papua",
+        "nama": "Papua",
+        "harga": 4661424,
+        "lampau": 4436283
+      },
+      {
+        "id": "bali",
+        "nama": "Bali",
+        "harga": 4559287,
+        "lampau": 3207459
+      },
+      {
+        "id": "sulawesi-utara",
+        "nama": "Sulawesi Utara",
+        "harga": 4323465,
+        "lampau": 4002630
+      },
+      {
+        "id": "kepulauan-bangka-belitung",
+        "nama": "Kep. Bangka Belitung",
+        "harga": 4299000,
+        "lampau": 4035000
+      },
+      {
+        "id": "papua-tengah",
+        "nama": "Papua Tengah",
+        "harga": 4285848,
+        "lampau": 4285848
+      },
+      {
+        "id": "sulawesi-selatan",
+        "nama": "Sulawesi Selatan",
+        "harga": 4233913,
+        "lampau": 3921088
+      },
+      {
+        "id": "kepulauan-riau",
+        "nama": "Kepulauan Riau",
+        "harga": 4229356,
+        "lampau": 3879520
+      },
+      {
+        "id": "sumatera-selatan",
+        "nama": "Sumatera Selatan",
+        "harga": 4210059,
+        "lampau": 3942963
+      },
+      {
+        "id": "aceh",
+        "nama": "Aceh",
+        "harga": 4197000,
+        "lampau": 3932552
+      },
+      {
+        "id": "kalimantan-selatan",
+        "nama": "Kalimantan Selatan",
+        "harga": 4055221,
+        "lampau": 3725000
+      },
+      {
+        "id": "kalimantan-timur",
+        "nama": "Kalimantan Timur",
+        "harga": 4046360,
+        "lampau": 3762431
+      },
+      {
+        "id": "papua-barat-daya",
+        "nama": "Papua Barat Daya",
+        "harga": 4042500,
+        "lampau": 3766000
+      },
+      {
+        "id": "riau",
+        "nama": "Riau",
+        "harga": 4031142,
+        "lampau": 3780496
+      },
+      {
+        "id": "kalimantan-utara",
+        "nama": "Kalimantan Utara",
+        "harga": 4027901,
+        "lampau": 3775243
+      },
+      {
+        "id": "kalimantan-tengah",
+        "nama": "Kalimantan Tengah",
+        "harga": 3949697,
+        "lampau": 3686138
+      },
+      {
+        "id": "gorontalo",
+        "nama": "Gorontalo",
+        "harga": 3748000,
+        "lampau": 3405144
+      },
+      {
+        "id": "jambi",
+        "nama": "Jambi",
+        "harga": 3711516,
+        "lampau": 3471497
+      },
+      {
+        "id": "maluku-utara",
+        "nama": "Maluku Utara",
+        "harga": 3650650,
+        "lampau": 3510240
+      },
+      {
+        "id": "maluku",
+        "nama": "Maluku",
+        "harga": 3584844,
+        "lampau": 3334490
+      },
+      {
+        "id": "sulawesi-tenggara",
+        "nama": "Sulawesi Tenggara",
+        "harga": 3568199,
+        "lampau": 3306496
+      },
+      {
+        "id": "sulawesi-barat",
+        "nama": "Sulawesi Barat",
+        "harga": 3502290,
+        "lampau": 3315934
+      },
+      {
+        "id": "sulawesi-tengah",
+        "nama": "Sulawesi Tengah",
+        "harga": 3452372,
+        "lampau": 3179565
+      },
+      {
+        "id": "sumatera-utara",
+        "nama": "Sumatera Utara",
+        "harga": 3410000,
+        "lampau": 3228949
+      },
+      {
+        "id": "sumatera-barat",
+        "nama": "Sumatera Barat",
+        "harga": 3383258,
+        "lampau": 3182955
+      },
+      {
+        "id": "banten",
+        "nama": "Banten",
+        "harga": 3372829,
+        "lampau": 3100881
+      },
+      {
+        "id": "kalimantan-barat",
+        "nama": "Kalimantan Barat",
+        "harga": 3316862,
+        "lampau": 3054552
+      },
+      {
+        "id": "lampung",
+        "nama": "Lampung",
+        "harga": 3285152,
+        "lampau": 3047734
+      },
+      {
+        "id": "bengkulu",
+        "nama": "Bengkulu",
+        "harga": 3059085,
+        "lampau": 2827250
+      },
+      {
+        "id": "jawa-barat",
+        "nama": "Jawa Barat",
+        "harga": 3000000,
+        "lampau": 2317601
+      },
+      {
+        "id": "nusa-tenggara-barat",
+        "nama": "Nusa Tenggara Barat",
+        "harga": 2921059,
+        "lampau": 2673861
+      },
+      {
+        "id": "jawa-timur",
+        "nama": "Jawa Timur",
+        "harga": 2730000,
+        "lampau": 2446880
+      },
+      {
+        "id": "di-yogyakarta",
+        "nama": "DI Yogyakarta",
+        "harga": 2725000,
+        "lampau": 2417495
+      },
+      {
+        "id": "jawa-tengah",
+        "nama": "Jawa Tengah",
+        "harga": 2655454,
+        "lampau": 2327386
+      },
+      {
+        "id": "nusa-tenggara-timur",
+        "nama": "Nusa Tenggara Timur",
+        "harga": 2602441,
+        "lampau": 2455898
+      },
+      {
+        "id": "papua-pegunungan",
+        "nama": "Papua Pegunungan",
+        "harga": 4508714,
+        "pending": true,
+        "catatan": "SK UMP 2027 Papua Pegunungan belum terbit saat data dikumpulkan. Sementara berlaku UMP 2026."
+      },
+      {
+        "id": "papua-barat",
+        "nama": "Papua Barat",
+        "harga": 3841000,
+        "pending": true,
+        "catatan": "SK UMP 2027 Papua Barat belum terbit; rekomendasi Dewan Pengupahan Rp4.118.000. Sementara berlaku UMP 2026."
+      }
+    ],
+    "umk": [
+      {
+        "id": "kota-bekasi",
+        "nama": "Kota Bekasi",
+        "prov": "Jawa Barat",
+        "harga": 6480058,
+        "lampau": 5999443
+      },
+      {
+        "id": "kab-bekasi",
+        "nama": "Kabupaten Bekasi",
+        "prov": "Jawa Barat",
+        "harga": 6427656,
+        "naik_pct": 8.23
+      },
+      {
+        "id": "kab-karawang",
+        "nama": "Kabupaten Karawang",
+        "prov": "Jawa Barat",
+        "harga": 6296284,
+        "lampau": 5886853
+      },
+      {
+        "id": "kota-cilegon",
+        "nama": "Kota Cilegon",
+        "prov": "Banten",
+        "harga": 5926224
+      },
+      {
+        "id": "kota-depok",
+        "nama": "Kota Depok",
+        "prov": "Jawa Barat",
+        "harga": 5924988,
+        "naik_pct": 7.29
+      },
+      {
+        "id": "kota-bogor",
+        "nama": "Kota Bogor",
+        "prov": "Jawa Barat",
+        "harga": 5822374,
+        "naik_pct": 7.08
+      },
+      {
+        "id": "kota-batam",
+        "nama": "Kota Batam",
+        "prov": "Kepulauan Riau",
+        "harga": 5816625,
+        "naik_pct": 8.56
+      },
+      {
+        "id": "kota-tangerang",
+        "nama": "Kota Tangerang",
+        "prov": "Banten",
+        "harga": 5750389
+      },
+      {
+        "id": "kota-surabaya",
+        "nama": "Kota Surabaya",
+        "prov": "Jawa Timur",
+        "harga": 5659012
+      },
+      {
+        "id": "kab-tangerang",
+        "nama": "Kabupaten Tangerang",
+        "prov": "Banten",
+        "harga": 5580783
+      },
+      {
+        "id": "kota-tangerang-selatan",
+        "nama": "Kota Tangerang Selatan",
+        "prov": "Banten",
+        "harga": 5556970
+      },
+      {
+        "id": "kab-serang",
+        "nama": "Kabupaten Serang",
+        "prov": "Banten",
+        "harga": 5552633
+      },
+      {
+        "id": "kab-bogor",
+        "nama": "Kabupaten Bogor",
+        "prov": "Jawa Barat",
+        "harga": 5514215,
+        "naik_pct": 6.83
+      },
+      {
+        "id": "kota-bandung",
+        "nama": "Kota Bandung",
+        "prov": "Jawa Barat",
+        "harga": 5075356,
+        "lampau": 4737678
+      },
+      {
+        "id": "kota-serang",
+        "nama": "Kota Serang",
+        "prov": "Banten",
+        "harga": 4982228
+      },
+      {
+        "id": "kota-medan",
+        "nama": "Kota Medan",
+        "prov": "Sumatera Utara",
+        "harga": 4595310,
+        "lampau": 4335198
+      },
+      {
+        "id": "kota-makassar",
+        "nama": "Kota Makassar",
+        "prov": "Sulawesi Selatan",
+        "harga": 4492022,
+        "lampau": 4148179
+      },
+      {
+        "id": "kab-bandung",
+        "nama": "Kabupaten Bandung",
+        "prov": "Jawa Barat",
+        "harga": 4273454,
+        "naik_pct": 7.58
+      },
+      {
+        "id": "kota-semarang",
+        "nama": "Kota Semarang",
+        "prov": "Jawa Tengah",
+        "harga": 4011616
+      },
+      {
+        "id": "kota-denpasar",
+        "nama": "Kota Denpasar",
+        "prov": "Bali",
+        "harga": 3298116
+      },
+      {
+        "id": "kota-cirebon",
+        "nama": "Kota Cirebon",
+        "prov": "Jawa Barat",
+        "harga": 3123331,
+        "lampau": 2878646
+      },
+      {
+        "id": "kab-kudus",
+        "nama": "Kabupaten Kudus",
+        "prov": "Jawa Tengah",
+        "harga": 3070000
+      },
+      {
+        "id": "kota-yogyakarta",
+        "nama": "Kota Yogyakarta",
+        "prov": "DI Yogyakarta",
+        "harga": 3015487,
+        "lampau": 2827593
+      },
+      {
+        "id": "kab-sleman",
+        "nama": "Kabupaten Sleman",
+        "prov": "DI Yogyakarta",
+        "harga": 2834658,
+        "lampau": 2624387
+      },
+      {
+        "id": "kab-karanganyar",
+        "nama": "Kabupaten Karanganyar",
+        "prov": "Jawa Tengah",
+        "harga": 2797178,
+        "naik_pct": 7.91
+      },
+      {
+        "id": "kota-surakarta",
+        "nama": "Kota Surakarta (Solo)",
+        "prov": "Jawa Tengah",
+        "harga": 2796417
+      }
+    ]
+  }
 }
