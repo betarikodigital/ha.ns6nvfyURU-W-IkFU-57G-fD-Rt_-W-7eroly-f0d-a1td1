@@ -1,0 +1,72 @@
+{
+  "dicek": "2026-12-17",
+  "dicek_teks": "17 Desember 2026",
+  "judul": "Promo Minimarket",
+  "judul_span": "Hari Ini",
+  "deskripsi_meta": "Jadwal promo minimarket terbaru: JSM Indomaret, Alfamart, Superindo, PTW, PSM, HAP, RPM, Tebus Murah, dan katalog mingguan. Dicek dari kanal resmi.",
+  "lead": "Jadwal promo minimarket dan supermarket Indonesia: JSM akhir pean, PTW, PSM, HAP, RPM, sampai katalog mingguan Indomaret, Alfamart, Superindo, Hypermart, Alfamidi, Lottemart, dan Yogya. Info per {dicek_teks}; periode terbaru selalu di kanal resmi tiap jaringan.",
+  "istilah": [
+    {"kode": "JSM", "arti": "Jumat–Sabtu–Minggu", "detail": "Promo akhir pean"},
+    {"kode": "PTW", "arti": "Promo of the Week", "detail": "Katalog mingguan Indomaret"},
+    {"kode": "PSM", "arti": "Produk Spesial Mingguan", "detail": "Promo mingguan Alfamart"},
+    {"kode": "HAP", "arti": "Hemat Awal Pekan", "detail": "Promo weekday Alfamidi"}
+  ],
+  "program": [
+    {"brand": "Indomaret", "nama": "Promo JSM", "badge": "J–S–M", "baris": "Promo akhir pean Indomaret", "jadwal": "Jumat–Minggu; sering dimulai Kamis (KJSM) dan kadang diperpanjang", "jenis": "Diskon item pilihan akhir pean", "kanal": "indomaret.co.id/promosi dan aplikasi/web Klik Indomaret", "url": "https://www.indomaret.co.id/promosi", "url_label": "Halaman promosi Indomaret", "catatan": "Item promo umumnya ditampilkan di meja kasir dan di Klik Indomaret."},
+    {"brand": "Indomaret", "nama": "Promo PTW", "badge": "Mingguan", "baris": "Promo of the Week", "jadwal": "Berlaku sepekan, terbit tiap minggu", "jenis": "Katalog mingguan produk pilihan", "kanal": "indomaret.co.id/promosi dan Klik Indomaret", "url": "https://www.klikindomaret.com/", "url_label": "Klik Indomaret", "catatan": "PTW (Promo of the Week) adalah katalog promo mingguan Indomaret."},
+    {"brand": "Alfamart", "nama": "Promo JSM", "badge": "J–S–M", "baris": "Promo akhir pean Alfamart", "jadwal": "Jumat–Minggu, umumnya mulai sekitar pukul 09.00", "jenis": "Diskon item pilihan akhir pean", "kanal": "alfamart.co.id dan aplikasi Alfagift", "url": "https://alfagift.id/promo", "url_label": "Promo resmi Alfagift", "catatan": "Pada periode tertentu ada potongan tambahan bila bayar dengan e-wallet tertentu."},
+    {"brand": "Alfamart", "nama": "Promo PSM", "badge": "Mingguan", "baris": "Produk Spesial Mingguan", "jadwal": "Berlaku sekitar satu minggu per periode", "jenis": "Produk spesial harga khusus", "kanal": "alfamart.co.id dan aplikasi Alfagift", "url": "https://alfagift.id/promo", "url_label": "Promo resmi Alfagift", "catatan": "Alfamart juga rutin mengeluarkan katalog JSM dan promo gantung di gerai."},
+    {"brand": "Superindo", "nama": "Promo JSM", "badge": "J–S–M", "baris": "Promo akhir pean Superindo", "jadwal": "Jumat–Minggu", "jenis": "Diskon akhir pean", "kanal": "superindo.co.id/promosi (Promo Koran)", "url": "https://www.superindo.co.id/promosi/promo-koran", "url_label": "Promo Koran Superindo", "catatan": "Bersama katalog Super Hemat mingguan dan promo tanggal kembar (mis. Super Festa)."},
+    {"brand": "Superindo", "nama": "Promo Weekday", "badge": "Sen–Kam", "baris": "Promo awal pean Superindo", "jadwal": "Senin–Kamis", "jenis": "Diskon produk segar dan kebutuhan harian", "kanal": "superindo.co.id/promosi", "url": "https://www.superindo.co.id/promosi/promo-koran", "url_label": "Promo Koran Superindo", "catatan": "Harga dapat berbeda antar wilayah; program member lewat aplikasi My Super Indo."},
+    {"brand": "Superindo", "nama": "Super Hemat", "badge": "Mingguan", "baris": "Katalog Super Hemat", "jadwal": "Berlaku sepekan per edisi", "jenis": "Katalog mingguan", "kanal": "superindo.co.id/promosi", "url": "https://www.superindo.co.id/promosi/promo-koran", "url_label": "Promo Koran Superindo", "catatan": "Katalog edisi bernomor, tiap edisi berlaku sepekan."},
+    {"brand": "Hypermart", "nama": "Promo Koran & PROMISE", "badge": "Mingguan", "baris": "Promo Mingguan Seru Hypermart", "jadwal": "Mingguan; katalog juga terbit dua mingguan per wilayah", "jenis": "Katalog mingguan + promo pembayaran", "kanal": "hypermart.co.id/promo-koran (pilih wilayah)", "url": "https://www.hypermart.co.id/promo-koran", "url_label": "Promo Koran Hypermart", "catatan": "Program PROMISE (Promo Mingguan Seru); sering ada diskon tambahan metode pembayaran tertentu."},
+    {"brand": "Alfamidi", "nama": "Promo HAP", "badge": "Awal pekan", "baris": "Hemat Awal Pekan", "jadwal": "Awal pekan (weekday) per periode", "jenis": "Diskon kebutuhan harian", "kanal": "alfamidi.alfamidiku.com (Program & Promo)", "url": "https://alfamidi.alfamidiku.com/program-promo/detail", "url_label": "Program promo Alfamidi", "catatan": "HAP = Hemat Awal Pekan; berlaku di gerai Alfamidi dan Alfamidi Super."},
+    {"brand": "Alfamidi", "nama": "Promo RPM", "badge": "Mingguan", "baris": "Rekomendasi Produk Mingguan", "jadwal": "Periode mingguan", "jenis": "Produk rekomendasi harga khusus", "kanal": "alfamidi.alfamidiku.com (Program & Promo)", "url": "https://alfamidi.alfamidiku.com/program-promo/detail", "url_label": "Program promo Alfamidi", "catatan": "RPM = Rekomendasi Produk Mingguan."},
+    {"brand": "Yogya", "nama": "Harga Heran", "badge": "Mingguan", "baris": "Promo mingguan Yogya Group", "jadwal": "Mingguan; edisi akhir pean Jumat–Minggu", "jenis": "Katalog mingguan + promo akhir pean", "kanal": "promo.yogyagroup.com dan Yogya Online", "url": "https://promo.yogyagroup.com/promo", "url_label": "Katalog promo Yogya", "catatan": "Berlaku di jaringan Toserba Yogya/Supermarket Yogya; juga bisa di-checkout di Yogya Online."},
+    {"brand": "Lottemart", "nama": "Tebus Murah", "badge": "Berkala", "baris": "Katalog promosi Lottemart", "jadwal": "Terbit berkala (dua mingguan pada umumnya)", "jenis": "Tebus murah + promo nasional", "kanal": "lottemart.co.id/promosi", "url": "https://www.lottemart.co.id/promosi", "url_label": "Katalog promosi Lottemart", "catatan": "Berlaku di Lottemart dan LOTTE Grosir; sering ada promo bank/e-wallet."},
+    {"brand": "Tiptop", "nama": "Promo JSM", "badge": "J–S–M", "baris": "Promo akhir pean TIP TOP", "jadwal": "Jumat–Minggu", "jenis": "Diskon akhir pean", "kanal": "tiptop.co.id/promo-products/katalog", "url": "https://www.tiptop.co.id/promo-products/katalog", "url_label": "Katalog promo TIP TOP", "catatan": "Belanja online TIP TOP via WhatsApp Delivery dan marketplace resmi."},
+    {"brand": "Hari-Hari", "nama": "Promo KJSM", "badge": "K–J–S–M", "baris": "Kamis–Jumat–Sabtu–Minggu", "jadwal": "Kamis–Minggu (4 hari) per periode", "jenis": "Diskon akhir pean", "kanal": "Kanal resmi Hari Hari Pasar Swalayan (IG/katalog gerai)", "url": "https://www.instagram.com/harihariswalayan/", "url_label": "IG resmi Hari Hari", "catatan": "Berlaku di seluruh cabang Hari Hari Pasar Swalayan sesuai katalog periode."}
+  ],
+  "kanal_resmi": [
+    {"nama": "Promosi Indomaret", "ket": "Halaman promosi resmi Indomaret", "url": "https://www.indomaret.co.id/promosi"},
+    {"nama": "Klik Indomaret", "ket": "Belanja online Indomaret + katalog promo", "url": "https://www.klikindomaret.com/"},
+    {"nama": "Alfagift", "ket": "Aplikasi belanja Alfamart/Alfamidi + promo", "url": "https://alfagift.id/promo"},
+    {"nama": "Alfamart", "ket": "Situs resmi Alfamart", "url": "https://alfamart.co.id/"},
+    {"nama": "Superindo", "ket": "Promo Koran dan katalog mingguan", "url": "https://www.superindo.co.id/promosi/promo-koran"},
+    {"nama": "Hypermart", "ket": "Promo Koran per wilayah", "url": "https://www.hypermart.co.id/promo-koran"},
+    {"nama": "Alfamidi", "ket": "Program & promo Alfamidi", "url": "https://alfamidi.alfamidiku.com/program-promo/detail"},
+    {"nama": "Lottemart", "ket": "Katalog promosi Lottemart & LOTTE Grosir", "url": "https://www.lottemart.co.id/promosi"},
+    {"nama": "Yogya Group", "ket": "Katalog promo Toserba/Supermarket Yogya", "url": "https://promo.yogyagroup.com/promo"},
+    {"nama": "TIP TOP", "ket": "Katalog promo TIP TOP Supermarket", "url": "https://www.tiptop.co.id/promo-products/katalog"}
+  ],
+  "teks": [
+    {"h2": "Apa itu promo JSM?", "p": [
+      "JSM adalah singkatan dari <strong>Jumat–Sabtu–Minggu</strong>, pola promo akhir pean yang dipakai banyak jaringan minimarket dan supermarket Indonesia seperti Indomaret, Alfamart, Superindo, TIP TOP, dan Yogya. Saat JSM, item pilihan dijual dengan harga potong khusus selama akhir pean.",
+      "Beberapa jaringan memulai lebih awal: Indomaret sering mulai <strong>Kamis</strong> (disebut KJSM alias Kamis–Jumat–Sabtu–Minggu), dan Hari Hari Pasar Swalayan rutin menjalankan KJSM 4 hari. Di Alfamart, promo JSM umumnya mulai sekitar pukul 09.00 hari Jumat.",
+      "Di luar JSM, tiap jaringan punya program mingguan sendiri: <strong>PTW</strong> (Promo of the Week) di Indomaret, <strong>PSM</strong> (Produk Spesial Mingguan) di Alfamart, <strong>HAP</strong> (Hemat Awal Pekan) dan <strong>RPM</strong> (Rekomendasi Produk Mingguan) di Alfamidi, <strong>Super Hemat</strong> di Superindo, hingga <strong>Harga Heran</strong> di jaringan Yogya."
+    ]},
+    {"h2": "Cara mengecek promo yang valid", "p": [
+      "Selalu cek dari <strong>kanal resmi</strong>: situs dan aplikasi jaringan (mis. indomaret.co.id/promosi, alfagift.id/promo, superindo.co.id/promosi, hypermart.co.id/promo-koran), katalog cetak di gerai, atau display meja kasir. Situs agregator katalog bisa jadi referensi awal, tapi angka final mengikuti katalog resmi.",
+      "Perhatikan <strong>periode berlaku</strong>, <strong>lokasi gerai</strong> (sering berbeda antar wilayah, mis. katalog Superindo dan Hypermart per wilayah), <strong>batas pembelian per orang/hari</strong>, dan <strong>syarat pembayaran</strong> (beberapa promo tambahan mengharuskan e-wallet atau kartu bank tertentu).",
+      "Untuk menemukan gerai terdekat, gunakan Google Maps dengan kata kunci seperti \"alfamart terdekat\", atau menu lokasi toko di aplikasi resmi seperti Alfagift dan My Super Indo. Promo umumnya berlaku selama stok masih ada."
+    ]},
+    {"h2": "Tips belanja hemat di minimarket", "p": [
+      "Susun daftar belanja dari katalog mingguan sebelum pergi, gabungkan promo toko dengan promo pembayaran (e-wallet/kartu bank), dan belanja kebutuhan tahan lama saat JSM atau katalog mingguan baru terbit.",
+      "Bandingkan harga satuan (per liter/kg/gram), bukan harga papan. Cek tanggal kedaluwarsa produk bundling, dan manfaatkan program member seperti Klik Indomaret, Alfagift, My Super Indo, dan kartu member Alfamidi untuk poin serta promo eksklusif."
+    ]}
+  ],
+  "faq": [
+    {"q": "Apa itu promo JSM Indomaret?", "a": "JSM adalah promo akhir pean Indomaret yang berlaku Jumat–Sabtu–Minggu, dan sering dimulai Kamis sehingga disebut KJSM. Item promo ditampilkan di meja kasir dan di Klik Indomaret. Periode bisa diperpanjang lebih dari 3 hari pada momen tertentu."},
+    {"q": "Kapan promo JSM dimulai dan berakhir?", "a": "Umumnya Jumat hingga Minggu. Di Alfamart biasanya mulai sekitar pukul 09.00 hari Jumat, sementara Indomaret dan beberapa jaringan lain sering memulai Kamis. Berakhir umumnya tutup toko hari Minggu atau sesuai periode katalog resmi."},
+    {"q": "Apa itu PTW Indomaret?", "a": "PTW adalah Promo of the Week, katalog promo mingguan Indomaret yang berlaku sepekan. Isinya produk pilihan dengan harga khusus dan bisa dilihat di indomaret.co.id/promosi maupun Klik Indomaret."},
+    {"q": "Apa itu PSM Alfamart?", "a": "PSM adalah Produk Spesial Mingguan, program promo Alfamart yang menghadirkan produk pilihan dengan harga spesial selama sekitar satu minggu. Katalognya tersedia di alfamart.co.id dan aplikasi Alfagift."},
+    {"q": "Apa itu promo HAP dan RPM Alfamidi?", "a": "HAP (Hemat Awal Pekan) adalah promo weekday Alfamidi untuk kebutuhan harian di awal pekan, sedangkan RPM (Rekomendasi Produk Mingguan) adalah produk rekomendasi dengan harga khusus per minggu. Keduanya bisa dicek di alfamidi.alfamidiku.com."},
+    {"q": "Apa itu promo Harga Heran Yogya?", "a": "Harga Heran adalah program promo mingguan jaringan Yogya (Toserba Yogya/Supermarket Yogya), termasuk edisi akhir pean Jumat–Minggu. Katalognya tersedia di promo.yogyagroup.com dan Yogya Online."},
+    {"q": "Promo Superindo weekday itu apa?", "a": "Promo weekday Superindo berlaku Senin–Kamis dengan fokus produk segar dan kebutuhan harian, terpisah dari promo JSM akhir pean dan katalog Super Hemat mingguan. Harga bisa berbeda antar wilayah."},
+    {"q": "Bagaimana cara mencari Alfamart terdekat?", "a": "Gunakan Google Maps dengan kata kunci \"alfamart terdekat\", atau buka menu lokasi toko di aplikasi Alfagift dan situs alfamart.co.id. Cara yang sama berlaku untuk jaringan lain seperti Indomaret, Superindo, dan Alfamidi."},
+    {"q": "Apakah promo minimarket berlaku di semua gerai?", "a": "Tidak selalu. Beberapa promo hanya berlaku di gerai tertentu atau wilayah tertentu (mis. katalog Superindo dan Hypermart per wilayah), dan sering ada batas pembelian per orang per hari. Selalu cek periode serta lokasi berlaku di katalog resmi."},
+    {"q": "Apakah Tarifharga berafiliasi dengan minimarket ini?", "a": "Tidak. Tarifharga adalah situs informasi independen yang merangkum jadwal promo dari kanal resmi untuk kemudahan pembaca. Harga, periode, dan syarat promo dapat berubah sewaktu-waktu; keputusan belanja tetap di kanal resmi masing-masing."}
+  ],
+  "legal": "Tarifharga.com adalah situs informasi independen, bukan bagian dari Indomaret, Alfamart, Superindo, Hypermart, Alfamidi, Lottemart, Yogya, TIP TOP, atau jaringan lain. Jadwal dan syarat promo dapat berubah sewaktu-waktu; selalu cek kanal resmi sebelum berbelanja.",
+  "sitemap": "https://www.tarifharga.com/promo/"
+}
