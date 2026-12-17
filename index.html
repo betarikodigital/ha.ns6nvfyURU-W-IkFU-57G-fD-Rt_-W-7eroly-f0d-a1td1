@@ -258,23 +258,24 @@ body.idle #harga h1{margin-top:10px;margin-bottom:12px;font-size:24px;line-heigh
 #info .q{margin:16px 0 0}
 
 /* Tombol aksi */
-#info .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 0}
+#info .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0 0}
 #info .acts .btn{
   -webkit-appearance:none;appearance:none;box-sizing:border-box;
   display:flex;align-items:center;justify-content:center;
-  width:100%;min-height:48px;margin:0;padding:10px 12px;
+  width:100%;min-height:48px;margin:0;padding:10px 8px;
   border-radius:12px;border:1.5px solid var(--line);
   background:var(--surf);color:var(--ink);
   font-family:inherit;font-size:14px;font-weight:700;line-height:1.2;
-  text-align:center;text-decoration:none;cursor:pointer;box-shadow:none;
+  text-align:center;text-decoration:none;cursor:pointer;box-shadow:var(--sh);
   transition:transform .12s,background .15s;
 }
 #info .acts .btn:active{transform:scale(.98);background:var(--soft)}
-#info .acts .btn.pri{grid-column:1/-1;background:var(--leaf);border-color:var(--leaf);color:var(--on)}
+#info .acts .btn.pri{grid-column:1/-1;background:var(--leaf);border-color:var(--leaf);color:var(--on);box-shadow:none}
 
-/* Link footer */
-#info .catlinks{justify-content:center;margin-top:28px}
-#info .foot{margin-top:16px;padding-bottom:8px}
+/* Footer */
+#info .foot-wrap{margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
+#info .catlinks{justify-content:center;margin:0}
+#info .foot{margin:16px 0 0;padding-bottom:8px}
 </style>
 
 <h2 id="t-info">Sumber data</h2>
@@ -328,15 +329,16 @@ body.idle #harga h1{margin-top:10px;margin-bottom:12px;font-size:24px;line-heigh
 <details class="q" open><summary>Disclaimer</summary><p>tarifharga.com adalah situs informasi independen, bukan situs resmi pemerintah, PLN, Pertamina, atau toko mana pun. Harga, tarif, promo, dan syarat dapat berubah sewaktu-waktu. Cek situs atau aplikasi resmi sebelum memutuskan.</p></details>
 
 <div class="acts">
-  <button class="btn pri" id="share" type="button">Bagikan halaman</button>
   <a class="btn" href="mailto:admin@tarifharga.com?subject=Koreksi%20data%20Tarifharga">Lapor data keliru</a>
   <a class="btn" href="mailto:admin@tarifharga.com?subject=Minta%20data%20baru%20Tarifharga">Minta data baru</a>
+  <button class="btn pri" id="share" type="button">Bagikan halaman</button>
 </div>
 
-<div class="catlinks"><a href="/tentang/">Tentang kami</a><a href="/privasi/">Kebijakan privasi</a><a href="/kontak/">Kontak</a></div>
-<p class="foot">&copy; Tarifharga.com</p>
-</section>
-</main>
+<div class="foot-wrap">
+  <div class="catlinks"><a href="/tentang/">Tentang kami</a><a href="/privasi/">Kebijakan privasi</a><a href="/kontak/">Kontak</a></div>
+  <p class="foot">&copy; Tarifharga.com</p>
+</div>
+</section></main>
 <nav class="nav" aria-label="Menu utama"><ul><li><a class="tab" href="#harga" data-s="harga"><svg aria-hidden="true"><use href="#ic-list"/></svg>Harga</a></li><li><a class="tab" href="#hitung" data-s="hitung"><svg aria-hidden="true"><use href="#ic-calc"/></svg>Hitung</a></li><li><a class="tab" href="#promo" data-s="promo"><svg aria-hidden="true"><use href="#ic-tag"/></svg>Promo</a></li><li><a class="tab" href="#faq" data-s="faq"><svg aria-hidden="true"><use href="#ic-help"/></svg>FAQ</a></li><li><a class="tab" href="#info" data-s="info"><svg aria-hidden="true"><use href="#ic-info"/></svg>Info</a></li></ul></nav>
 <script type="application/json" id="calc-data">[{"k":"bbm","id":"pertalite","n":"Pertalite","p":10000,"bb":0},{"k":"bbm","id":"pertamax","n":"Pertamax","p":15950,"bb":0},{"k":"bbm","id":"turbo","n":"Pertamax Turbo","p":19600,"bb":0},{"k":"bbm","id":"dexlite","n":"Dexlite","p":23700,"bb":0},{"k":"bbm","id":"dex","n":"Pertamina Dex","p":25200,"bb":0},{"k":"bbm","id":"solar","n":"Solar subsidi","p":6800,"bb":0},{"k":"emas","id":"antam1","n":"Emas Antam 1 gram","p":2495000,"bb":2173000},{"k":"emas","id":"ubs1","n":"Emas UBS 1 gram","p":2356000,"bb":2173000},{"k":"emas","id":"g24","n":"Emas Galeri24 1 gram","p":2333000,"bb":2197000},{"k":"listrik","id":"l900","n":"Listrik R-1M/900 VA-RTM (nonsubsidi)","p":1352,"bb":0},{"k":"listrik","id":"l1300","n":"Listrik R-1/1.300 VA","p":1444.7,"bb":0},{"k":"listrik","id":"l2200","n":"Listrik R-1/2.200 VA","p":1444.7,"bb":0},{"k":"listrik","id":"l3500","n":"Listrik R-2/3.500–5.500 VA","p":1700,"bb":0},{"k":"listrik","id":"l6600","n":"Listrik R-3/6.600 VA ke atas","p":1700,"bb":0}]</script>
 <script>(function(){
