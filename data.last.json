@@ -1,5 +1,5 @@
 {
-  "tanggal": "2026-12-15",
+  "tanggal": "2026-12-17",
   "harga": {
     "antam": {
       "jual": 2521000,
@@ -18,7 +18,7 @@
     "pertamax_turbo": 19600,
     "dexlite": 23700,
     "pertamina_dex": 25200,
-    "usd": 18432.53,
+    "usd": 18392.4,
     "beras_bawah": 15142,
     "beras_medium": 16766,
     "beras_premium": 17981,
@@ -42,20 +42,20 @@
     "lpg_12kg": 230000,
     "lpg_5_5kg": 107000
   },
-  "tanggal_emas": "2026-12-16",
-  "bbm_sumber": "CNBC Indonesia",
-  "bbm_sumber_url": "https://www.cnbcindonesia.com/news/20261214082218-4-793808/resmi-daftar-harga-bbm-di-seluruh-spbu-ri-berlaku-14-desember-2026",
-  "bbm_update": "2026-12-16",
+  "tanggal_emas": "2026-12-17",
+  "bbm_sumber": "Kompas",
+  "bbm_sumber_url": "https://otomotif.kompas.com/read/2026/12/16/071200015/daftar-harga-bbm-pertamina-16-desember-2026",
+  "bbm_update": "2026-12-17",
   "bbm_validated": true,
   "kurs": {
     "usd": {
-      "tengah": 18432.53
+      "tengah": 18392.4
     },
     "sumber": "ExchangeRate-API",
     "sumber_url": "https://open.er-api.com/v6/latest/USD",
     "jenis_kurs": "Mid-market rate",
-    "tanggal_kurs": "Wed, 16 De",
-    "diperbarui": "2026-12-16",
+    "tanggal_kurs": "Thu, 17 De",
+    "diperbarui": "2026-12-17",
     "validated": true,
     "sumber_lain": []
   },
@@ -198,7 +198,7 @@
       "bawang_merah": 40727
     },
     "tanggal": "2026-12-16",
-    "diperbarui": "2026-12-16",
+    "diperbarui": "2026-12-17",
     "sumber": "PIHPS Bank Indonesia (via harga-pangan.fly.dev)",
     "sumber_url": "https://www.bi.go.id/hargapangan",
     "validated": true,
@@ -1232,7 +1232,7 @@
         ]
       }
     ],
-    "diperbarui": "2026-12-16",
+    "diperbarui": "2026-12-17",
     "note": "Update otomatis nonaktif (mode aman). Ubah models secara manual bila ada perubahan harga."
   },
   "listrik": {
@@ -1264,7 +1264,7 @@
       },
       "r2_3500": {
         "harga": 1700,
-        "label": "R-2 / 3.500\u20135.500 VA",
+        "label": "R-2 / 3.500–5.500 VA",
         "satuan": "per kWh",
         "golongan": "r2_3500"
       },
@@ -1280,15 +1280,15 @@
       "r1_1300": 1445,
       "r1_2200": 1445
     },
-    "tanggal": "2026-12-16",
-    "diperbarui": "2026-12-16",
+    "tanggal": "2026-12-17",
+    "diperbarui": "2026-12-17",
     "sumber": "CNBC Indonesia",
     "sumber_url": "https://www.cnbcindonesia.com/news/20261214085312-4-793818/tarif-listrik-resmi-pelanggan-pln-per-kwh-berlaku-14-desember-2026",
     "validated": true,
     "jumlah_golongan": 5,
     "catatan": "Tarif nonsubsidi Triwulan IV 2026. Belum termasuk PPJ/PBJT dan biaya admin token."
   },
-  "tanggal_listrik": "2026-12-16",
+  "tanggal_listrik": "2026-12-17",
   "lpg": {
     "harga": {
       "lpg_12kg": 230000,
@@ -1316,13 +1316,13 @@
       "lpg_3kg": 19000,
       "lpg_12kg": 230000
     },
-    "tanggal": "2026-12-16",
-    "diperbarui": "2026-12-16",
+    "tanggal": "2026-12-17",
+    "diperbarui": "2026-12-17",
     "sumber": "Industry.co.id",
     "sumber_url": "https://www.industry.co.id/read/160822/harga-lpg-dan-gas-alam-dunia-hari-ini-16-desember-2026-lpg-3-kg-tetap-rp19000",
     "validated": true,
     "jumlah_produk": 3,
     "catatan": "LPG 3 kg = HET pangkalan (harga pengecer bisa lebih tinggi). Bright Gas 5,5 kg & 12 kg = harga agen wilayah Jawa/Bali/NTB."
   },
-  "tanggal_lpg": "2026-12-16"
+  "tanggal_lpg": "2026-12-17"
 }
