@@ -4,27 +4,27 @@
 
 ## Halaman harga
 
-- [Harga BBM Pertamina](https://www.tarifharga.com/harga-bbm/): Harga Pertalite, Pertamax, Pertamax Turbo, Dexlite, Pertamina Dex, dan Solar subsidi per liter, plus perbedaan BBM subsidi vs nonsubsidi.
-- [Harga Emas Hari Ini](https://www.tarifharga.com/harga-emas/): Harga emas batangan Antam, UBS, dan Galeri24 per gram, lengkap harga buyback dan spread.
-- [Kurs Dolar ke Rupiah](https://www.tarifharga.com/kurs-dolar/): Kurs USD/IDR hari ini, kurs jual-beli BI, dan konversi dolar ke rupiah.
-- [Harga Sembako](https://www.tarifharga.com/harga-sembako/): Harga beras, cabai, bawang, telur, daging, minyak goreng, dan gula per kg hari ini dari PIHPS Bank Indonesia.
-- [Harga LPG](https://www.tarifharga.com/harga-lpg/): Harga LPG 3 kg subsisi, Bright Gas 5,5 kg, dan LPG 12 kg nonsubsidi per tabung.
-- [Tarif Listrik PLN](https://www.tarifharga.com/tarif-listrik/): Tarif listrik per kWh untuk 900 VA, 1.300 VA, 2.200 VA, dan simulasi token listrik.
-- [Tarif Tol](https://www.tarifharga.com/tarif-tol/): Tarif tol terbaru per ruas dan golongan kendaraan di seluruh Indonesia.
-- [Harga iPhone Bekas](https://www.tarifharga.com/harga-iphone-bekas/): Harga pasaran iPhone second semua tipe dan kapasitas.
+- [Harga BBM Pertamina](https://tarifharga.com/harga-bbm/): Harga Pertalite, Pertamax, Pertamax Turbo, Dexlite, Pertamina Dex, dan Solar subsidi per liter, plus perbedaan BBM subsidi vs nonsubsidi.
+- [Harga Emas Hari Ini](https://tarifharga.com/harga-emas/): Harga emas batangan Antam, UBS, dan Galeri24 per gram, lengkap harga buyback dan spread.
+- [Kurs Dolar ke Rupiah](https://tarifharga.com/kurs-dolar/): Kurs USD/IDR hari ini, kurs jual-beli BI, dan konversi dolar ke rupiah.
+- [Harga Sembako](https://tarifharga.com/harga-sembako/): Harga beras, cabai, bawang, telur, daging, minyak goreng, dan gula per kg hari ini dari PIHPS Bank Indonesia.
+- [Harga LPG](https://tarifharga.com/harga-lpg/): Harga LPG 3 kg subsidi, Bright Gas 5,5 kg, dan LPG 12 kg nonsubsidi per tabung.
+- [Tarif Listrik PLN](https://tarifharga.com/tarif-listrik/): Tarif listrik per kWh untuk 900 VA, 1.300 VA, 2.200 VA, dan simulasi token listrik.
+- [Tarif Tol](https://tarifharga.com/tarif-tol/): Tarif tol terbaru per ruas dan golongan kendaraan di seluruh Indonesia.
+- [Harga iPhone Bekas](https://tarifharga.com/harga-iphone-bekas/): Harga pasaran iPhone second semua tipe dan kapasitas.
 
 ## Halaman lain
 
-- [Beranda](https://www.tarifharga.com/): Ringkasan semua harga hari ini.
-- [Tentang](https://www.tarifharga.com/tentang/): Tentang Tarifharga dan metodologi pengambilan data.
-- [Kontak](https://www.tarifharga.com/kontak/): Laporan data keliru atau permintaan data baru (admin@tarifharga.com).
-- [Kebijakan Privasi](https://www.tarifharga.com/privasi/): Kebijakan privasi situs.
+- [Beranda](https://tarifharga.com/): Ringkasan semua harga hari ini.
+- [Tentang](https://tarifharga.com/tentang/): Tentang Tarifharga dan metodologi pengambilan data.
+- [Kontak](https://tarifharga.com/kontak/): Laporan data keliru atau permintaan data baru (admin@tarifharga.com).
+- [Kebijakan Privasi](https://tarifharga.com/privasi/): Kebijakan privasi situs.
 
 ## Data mentah & pembaruan
 
-- Data JSON publik: https://www.tarifharga.com/data.json
+- Data JSON publik: https://tarifharga.com/data.json
 - Pembaruan otomatis: 2x sehari (05:30 dan 10:30 UTC) lewat GitHub Actions dari sumber resmi.
-- Sitemap: https://www.tarifharga.com/sitemap.xml
+- Sitemap: https://tarifharga.com/sitemap.xml
 
 ## Panduan penggunaan data
 
