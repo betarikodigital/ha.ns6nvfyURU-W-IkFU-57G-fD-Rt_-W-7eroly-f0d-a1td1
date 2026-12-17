@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """
-update.py — sinkronkan semua HTML + sitemap dari data.json (tetap 1 template).
-
+update.py — sinkronkan semua HTML + sitemap dari data.json (tetap 1 template). 
 """
 
 import json
