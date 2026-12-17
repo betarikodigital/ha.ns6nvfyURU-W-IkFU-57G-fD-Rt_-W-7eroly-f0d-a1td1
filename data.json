@@ -40,7 +40,8 @@
     "listrik_2200": 1445,
     "lpg_3kg": 19000,
     "lpg_12kg": 230000,
-    "lpg_5_5kg": 107000
+    "lpg_5_5kg": 107000,
+    "tol_jakarta_cikampek": 27000
   },
   "tanggal_emas": "2026-12-17",
   "bbm_sumber": "CNBC Indonesia",
@@ -1324,5 +1325,80 @@
     "jumlah_produk": 3,
     "catatan": "LPG 3 kg = HET pangkalan (harga pengecer bisa lebih tinggi). Bright Gas 5,5 kg & 12 kg = harga agen wilayah Jawa/Bali/NTB."
   },
-  "tanggal_lpg": "2026-12-17"
+  "tanggal_lpg": "2026-12-17",
+  "tol": {
+    "harga": {
+      "bandung_jakarta": 74500,
+      "bekasi_bogor": 17000,
+      "bekasi_jakarta": 9500,
+      "bogor_jakarta": 7500,
+      "cikampek_cirebon": 132000,
+      "cikampek_purwakarta": 8000,
+      "jakarta_cikampek": 27000,
+      "semarang_solo": 92000
+    },
+    "detail": {
+      "bogor_jakarta": {
+        "harga": 7500,
+        "label": "Bogor – Jakarta (Gol. I)",
+        "golongan": "I",
+        "satuan": "per perjalanan"
+      },
+      "cikampek_purwakarta": {
+        "harga": 8000,
+        "label": "Cikampek – Purwakarta (Gol. I)",
+        "golongan": "I",
+        "satuan": "per perjalanan"
+      },
+      "bekasi_jakarta": {
+        "harga": 9500,
+        "label": "Bekasi – Jakarta (Gol. I)",
+        "golongan": "I",
+        "satuan": "per perjalanan"
+      },
+      "bekasi_bogor": {
+        "harga": 17000,
+        "label": "Bekasi – Bogor (Gol. I)",
+        "golongan": "I",
+        "satuan": "per perjalanan"
+      },
+      "jakarta_cikampek": {
+        "harga": 27000,
+        "label": "Jakarta – Cikampek (Gol. I)",
+        "golongan": "I",
+        "satuan": "per perjalanan"
+      },
+      "bandung_jakarta": {
+        "harga": 74500,
+        "label": "Bandung – Jakarta (Gol. I)",
+        "golongan": "I",
+        "satuan": "per perjalanan"
+      },
+      "semarang_solo": {
+        "harga": 92000,
+        "label": "Semarang – Solo (Gol. I)",
+        "golongan": "I",
+        "satuan": "per perjalanan"
+      },
+      "cikampek_cirebon": {
+        "harga": 132000,
+        "label": "Cikampek – Cirebon / Cipali (Gol. I)",
+        "golongan": "I",
+        "satuan": "per perjalanan"
+      }
+    },
+    "highlight": {
+      "jakarta_cikampek": 27000,
+      "bogor_jakarta": 7500,
+      "semarang_solo": 92000
+    },
+    "tanggal": "2026-12-17",
+    "diperbarui": "2026-12-17",
+    "sumber": "TarifTol.com (data BPJT)",
+    "sumber_url": "https://tariftol.com/",
+    "validated": true,
+    "jumlah_rute": 8,
+    "catatan": "Tarif Golongan I (sedan/jip/pikap/bus kecil). Tarif sebenarnya tergantung gerbang asal-tujuan."
+  },
+  "tanggal_tol": "2026-12-17"
 }
