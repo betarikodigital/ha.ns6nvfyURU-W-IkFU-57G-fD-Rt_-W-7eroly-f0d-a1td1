@@ -2,33 +2,6 @@
 """
 update.py — sinkronkan semua HTML + sitemap dari data.json (tetap 1 template).
 
-PERBAIKAN UTAMA vs versi lama (masalah "tanggal tidak berubah"):
-1. Dulu tanggal di-update dengan cara "ganti tanggal lama -> tanggal baru"
-   (butuh data.last.json vs data.json). Kalau tanggal di data.json tidak
-   berubah, SEMUA pasangan kosong -> tidak ada satu pun tanggal yang
-   tersentuh, dan tanggal yang sekali terlewat akan mentok selamanya.
-2. Sekarang SETIAP halaman punya TANGGAL TARGET sendiri yang diambil
-   langsung dari data.json per kategori:
-     index.html           -> tanggal terbaru dari semua kategori
-     harga-bbm/           -> bbm_update
-     harga-emas/          -> tanggal_emas
-     kurs-dolar/          -> kurs.diperbarui
-     harga-sembako/       -> tanggal_sembako
-     tarif-listrik/       -> tanggal_listrik
-     harga-lpg/           -> tanggal_lpg
-     tarif-tol/           -> tanggal_tol / tol.tanggal (fallback: terbaru)
-     harga-iphone-bekas/  -> iphone.tanggal
-     kontak/ tentang/ privasi/ -> tanggal terbaru (dulu di-SKIP -> beku)
-3. SEMUA tanggal di halaman DIPAKSA ikut tanggal target: header <time>,
-   meta description, JSON-LD (dateModified/datePublished/temporalCoverage),
-   teks artikel, FAQ, dan sitemap.xml <lastmod> — dengan FORMAT yang
-   DIPERTAHANKAN: "16 Desember 2026" tetap panjang, "16 Des 2026" tetap
-   pendek, "2026-12-16" tetap ISO.
-4. Self-healing: tanggal basi berapa hari pun (dalam jendela 120 hari dari
-   target) otomatis dibersihkan. Tanggal historis di teks (mis.
-   "sejak Januari 2025") aman karena berada di luar jendela.
-5. Harga tetap chain-replace data.last.json -> data.json (perilaku lama
-   yang sudah terbukti benar: cards, detail, FAQ, meta, schema JSON-LD).
 """
 
 import json
