@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-update.py — sinkronkan semua HTML + sitemap dari data.json (tetap 1 template). 
+update.py — sinkronkan semua HTML + sitemap dari data.json (tetap 1 template).
+ 
 """
 
 import json
@@ -148,6 +149,94 @@ def build_common(old_harga: dict, new_harga: dict) -> dict:
             # Also without thousand-separator for raw numbers in schema
             common[f"{op:,}".replace(",", ".")] = f"{np_:,}".replace(",", ".")
     return common
+
+
+def nested_harga(d: dict) -> dict:
+    """Kumpulkan harga dari struktur nested data.json:
+    listrik.harga (R-2/R-3), tol.harga (semua rute), lpg.harga, sembako.harga.
+    Kunci diberi prefiks agar tidak tabrakan dengan harga top-level."""
+    out = {}
+    if not isinstance(d, dict):
+        return out
+    for section in ("listrik", "tol", "lpg", "sembako"):
+        sec = d.get(section)
+        if not isinstance(sec, dict):
+            continue
+        sh = sec.get("harga")
+        if not isinstance(sh, dict):
+            continue
+        for k, v in sh.items():
+            if isinstance(v, (int, float)):
+                out[f"{section}.{k}"] = v
+    return out
+
+
+def fmt_jt(v) -> str:
+    """Format tampilan juta di beranda: 5.5 -> 'Rp5,5 jt' (selalu 1 desimal)."""
+    return "Rp" + f"{float(v):.1f}".replace(".", ",") + " jt"
+
+
+def iphone_pairs(old_iphone, new_iphone) -> dict:
+    """Pasangan tampilan harga iPhone bekas untuk chain-replace beranda.
+    Format yang dipasangkan: 'RpX,Y jt' dan rupiah penuh (Rp5.500.000)
+    untuk low/mid/high tiap model+storage."""
+    def index(ip):
+        out = {}
+        if not isinstance(ip, dict):
+            return out
+        for m in ip.get("models") or []:
+            for var in m.get("variants") or []:
+                vals = {k: var[k] for k in ("low", "mid", "high")
+                        if isinstance(var.get(k), (int, float))}
+                if vals:
+                    out[(m.get("name"), var.get("storage"))] = vals
+        return out
+
+    pairs = {}
+    for key, old_vals in index(old_iphone).items():
+        new_vals = index(new_iphone).get(key)
+        if not new_vals:
+            continue
+        for kind in ("low", "mid", "high"):
+            a, b = old_vals.get(kind), new_vals.get(kind)
+            if a is None or b is None or a == b:
+                continue
+            for x, y in ((fmt_jt(a), fmt_jt(b)),
+                         (rupiah(a * 1_000_000), rupiah(b * 1_000_000))):
+                if x in pairs and pairs[x] != y:
+                    print(f"[WARN] pasangan iPhone konflik {x!r}: "
+                          f"{pairs[x]!r} vs {y!r} — pakai yang pertama")
+                    continue
+                pairs[x] = y
+    return pairs
+
+
+def patch_iphone_page(text: str, new_iphone: dict) -> str:
+    """Regenerasi blok data `var G = [...]` di halaman iPhone dari data.json
+    supaya 'edit data.json -> jalankan update.py' benar-benar menyegarkan halaman."""
+    def num(v):
+        f = float(v)
+        return int(f) if f == int(f) else f
+
+    rows = []
+    for m in (new_iphone or {}).get("models") or []:
+        vars_ = []
+        for v in m.get("variants") or []:
+            if not all(isinstance(v.get(k), (int, float)) for k in ("low", "mid", "high")):
+                continue
+            vars_.append(f'[{json.dumps(v["storage"])},{num(v["low"])},'
+                         f'{num(v["mid"])},{num(v["high"])}]')
+        if vars_:
+            rows.append(f'  [{json.dumps(m["gen"])},{json.dumps(m["name"])},'
+                        f'[{",".join(vars_)}]]')
+    if not rows:
+        return text
+    block = "var G = [\n" + ",\n".join(rows) + "\n];"
+    rx = re.compile(r"var G = \[.*?\n\];", re.S)
+    if not rx.search(text):
+        print("[WARN] blok 'var G' tidak ditemukan di halaman iPhone — dilewati")
+        return text
+    return rx.sub(lambda m: block, text, count=1)
 
 
 # --------------------------- Helper tanggal (baru) ---------------------------
@@ -401,6 +490,34 @@ def main():
         common[rupiah(old_usd)] = rupiah(new_usd)
         common[str(old_usd)] = str(new_usd)
 
+    # --- BARU: harga nested (listrik R-2/R-3, semua rute tol, LPG, sembako) ---
+    nested_old = nested_harga(old or {})
+    nested_new = nested_harga(new)
+    for key, val in nested_new.items():
+        if key not in nested_old:
+            continue
+        op = scalar_price(nested_old[key])
+        np_ = scalar_price(val)
+        if op is None or np_ is None or op == np_:
+            continue
+        for a, b in ((rupiah(op), rupiah(np_)), (str(op), str(np_)),
+                     (f"{op:,}".replace(",", "."), f"{np_:,}".replace(",", "."))):
+            if a in common and common[a] != b:
+                print(f"[WARN] pasangan konflik {a!r}: {common[a]!r} vs {b!r} — pakai yang pertama")
+                continue
+            common[a] = b
+
+    # --- BARU: harga iPhone bekas (format tampilan beranda) ---
+    for a, b in iphone_pairs((old or {}).get("iphone"), new.get("iphone")).items():
+        if a in common and common[a] != b:
+            print(f"[WARN] pasangan iPhone konflik {a!r}: {common[a]!r} vs {b!r} — pakai yang pertama")
+            continue
+        common[a] = b
+
+    # Gabungan harga untuk penggantian angka "p" mentah di JSON tersemat
+    merged_harga = dict(new_harga)
+    merged_harga.update(nested_new)
+
     # --- Proses semua halaman ---
     report = []
     html_paths = [p for p in ROOT.rglob("*.html") if p.parent.name not in SKIP]
@@ -445,13 +562,16 @@ def main():
                     flags=re.S,
                 )
 
-        # 2) Angka "p" mentah di JSON tersemat
-        for key, value in new_harga.items():
+        # 2) Angka "p" mentah di JSON tersemat (harga top-level + nested)
+        for key, value in merged_harga.items():
             if key in IDS:
                 continue
-            if key not in old_harga:
+            prev_raw = old_harga.get(key)
+            if prev_raw is None:
+                prev_raw = nested_old.get(key)
+            if prev_raw is None:
                 continue
-            prev_n = scalar_price(old_harga[key])
+            prev_n = scalar_price(prev_raw)
             new_n = scalar_price(value)
             if prev_n is None or new_n is None or prev_n == new_n:
                 continue
@@ -463,9 +583,13 @@ def main():
         # 3) Harga umum (cards, detail, FAQ, meta, schema)
         result = swap(result, common)
 
-        # 4) Halaman sembako: perbaiki teks sumber
-        if page == "harga-sembako":
+        # 4) Halaman sembako + beranda: perbaiki teks sumber
+        if page in ("harga-sembako", ""):  # "" = index.html (beranda)
             result = patch_sembako_sources(result)
+
+        # 4b) BARU: halaman iPhone — regenerasi blok data var G dari data.json
+        if page == "harga-iphone-bekas":
+            result = patch_iphone_page(result, new.get("iphone") or {})
 
         # 5) Homepage: meta description dari harga terbaru
         if is_index:
