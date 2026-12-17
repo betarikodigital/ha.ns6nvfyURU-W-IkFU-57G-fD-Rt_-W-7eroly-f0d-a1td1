@@ -73,6 +73,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://tarifharga.com/promo/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://tarifharga.com/tentang/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
