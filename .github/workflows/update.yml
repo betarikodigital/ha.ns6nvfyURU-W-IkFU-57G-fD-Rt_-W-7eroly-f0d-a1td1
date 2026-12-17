@@ -7,6 +7,9 @@ on:
   push:
     paths:
       - data.json
+      - "*.html"
+      - "**/*.html"
+      - sitemap.xml
   workflow_dispatch:
 
 permissions:
@@ -50,11 +53,7 @@ jobs:
         run: python fetch_tol.py || true
 
       - if: github.event_name != 'push'
-        run: python fetch_iphone.py || true  
-
-      # Optional (kalau mau ikut diupdate otomatis)
-      # - if: github.event_name != 'push'
-      #   run: python fetch_iphone.py || true
+        run: python fetch_iphone.py || true
 
       - run: python update.py
 
