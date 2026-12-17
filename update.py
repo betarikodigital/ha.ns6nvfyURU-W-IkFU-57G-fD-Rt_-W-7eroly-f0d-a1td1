@@ -1,27 +1,84 @@
 #!/usr/bin/env python3
 """
-update.py — sinkronkan semua HTML dari data.json (tetap 1 template).
+update.py — sinkronkan semua HTML + sitemap dari data.json (tetap 1 template).
 
-Perbaikan utama vs versi lama:
-- Ganti SEMUA format tanggal (ISO, panjang, pendek, "Per ...", "Dicek ...", meta, schema)
-- Ganti harga di cards, detail, FAQ, meta description, schema JSON-LD
-- Handle kurs (Rp18.421 vs 18432.53) + sembako highlight
-- Patch time tags + dateModified + meta description lebih agresif
-- Tetap single-template: hanya string/regex replace, tidak generate HTML baru
+PERBAIKAN UTAMA vs versi lama (masalah "tanggal tidak berubah"):
+1. Dulu tanggal di-update dengan cara "ganti tanggal lama -> tanggal baru"
+   (butuh data.last.json vs data.json). Kalau tanggal di data.json tidak
+   berubah, SEMUA pasangan kosong -> tidak ada satu pun tanggal yang
+   tersentuh, dan tanggal yang sekali terlewat akan mentok selamanya.
+2. Sekarang SETIAP halaman punya TANGGAL TARGET sendiri yang diambil
+   langsung dari data.json per kategori:
+     index.html           -> tanggal terbaru dari semua kategori
+     harga-bbm/           -> bbm_update
+     harga-emas/          -> tanggal_emas
+     kurs-dolar/          -> kurs.diperbarui
+     harga-sembako/       -> tanggal_sembako
+     tarif-listrik/       -> tanggal_listrik
+     harga-lpg/           -> tanggal_lpg
+     tarif-tol/           -> tanggal_tol / tol.tanggal (fallback: terbaru)
+     harga-iphone-bekas/  -> iphone.tanggal
+     kontak/ tentang/ privasi/ -> tanggal terbaru (dulu di-SKIP -> beku)
+3. SEMUA tanggal di halaman DIPAKSA ikut tanggal target: header <time>,
+   meta description, JSON-LD (dateModified/datePublished/temporalCoverage),
+   teks artikel, FAQ, dan sitemap.xml <lastmod> — dengan FORMAT yang
+   DIPERTAHANKAN: "16 Desember 2026" tetap panjang, "16 Des 2026" tetap
+   pendek, "2026-12-16" tetap ISO.
+4. Self-healing: tanggal basi berapa hari pun (dalam jendela 120 hari dari
+   target) otomatis dibersihkan. Tanggal historis di teks (mis.
+   "sejak Januari 2025") aman karena berada di luar jendela.
+5. Harga tetap chain-replace data.last.json -> data.json (perilaku lama
+   yang sudah terbukti benar: cards, detail, FAQ, meta, schema JSON-LD).
 """
 
 import json
 import re
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+
+# ----------------------------- Konfigurasi ---------------------------------
+# Folder halaman yang TIDAK ingin disentuh tanggalnya (kosong = semua segar).
+SKIP = set()
+
+# Tanggal sejauh ini dari target masih dianggap basi dan ikut dibersihkan.
+# Tanggal lebih tua dari ini dianggap tanggal historis (dibiarkan).
+STALE_WINDOW_DAYS = 120
+
+# Koreksi tampilan harga yang sudah mentok di HTML — terjadi kalau nilai di
+# halaman berbeda dari nilai lama di data.last.json, sehingga chain-replace
+# biasa tidak pernah menangkapnya (kasus nyata: kurs USD mentok di Rp18.421
+# padahal data.json sudah 18.432,53, karena baseline lama belum punya kunci
+# "usd").
+# Format: {"Rp<nilai lama yang tampil di halaman>": "<kunci di harga>"}
+# Nilai barunya dihitung otomatis dari data.json saat dijalankan.
+# Setelah tampilan beres, dict ini boleh dikosongkan.
+DISPLAY_FIXES = {
+    "Rp18.421": "usd",  # kurs USD — halaman telat, data sudah 18.432,53
+}
+
 IDS = {"antam": "antam1", "ubs": "ubs1", "galeri24": "g24"}
 LABELS = {"antam": "Antam", "ubs": "UBS", "galeri24": "Galeri24"}
-SKIP = {"privasi", "tentang", "kontak"}
+
 MONTHS = [
     "Januari", "Februari", "Maret", "April", "Mei", "Juni",
     "Juli", "Agustus", "September", "Oktober", "November", "Desember",
 ]
+SHORTS = [m[:3] for m in MONTHS]  # Jan Feb ... Agu ... Des
+
+# Halaman kategori -> nama tanggalnya di data.json (lihat category_dates)
+PAGE_CATEGORY = {
+    "harga-bbm": "bbm",
+    "harga-emas": "emas",
+    "kurs-dolar": "kurs",
+    "harga-sembako": "sembako",
+    "tarif-listrik": "listrik",
+    "harga-lpg": "lpg",
+    "tarif-tol": "tol",
+    "harga-iphone-bekas": "iphone",
+}
+# Halaman lain (index.html, kontak, tentang, privasi) -> tanggal terbaru.
 
 SEMBAKO_KEYS = (
     "beras_premium",
@@ -42,17 +99,7 @@ SEMBAKO_KEYS = (
     "gula_lokal",
 )
 
-
-# ---------------------------------------------------------------------------
-# Helpers
-# ---------------------------------------------------------------------------
-
-def dates(iso: str) -> list[str]:
-    """Return [ISO, '15 Desember 2026', '15 Des 2026']"""
-    y, m, d = iso.split("-")
-    name = MONTHS[int(m) - 1]
-    short = "Agu" if name == "Agustus" else name[:3]
-    return [iso, f"{int(d)} {name} {y}", f"{int(d)} {short} {y}"]
+# --------------------------- Helper harga (lama) ----------------------------
 
 
 def rupiah(n) -> str:
@@ -105,7 +152,7 @@ def scalar_price(value):
 
 
 def build_common(old_harga: dict, new_harga: dict) -> dict:
-    """Map old display strings → new display strings for every price key."""
+    """Map old display strings -> new display strings for every price key."""
     common = {}
     for key, value in new_harga.items():
         if key not in old_harga:
@@ -131,70 +178,133 @@ def build_common(old_harga: dict, new_harga: dict) -> dict:
     return common
 
 
-def build_date_pairs(old_iso: str | None, new_iso: str | None) -> dict:
-    """All common date string variants old → new."""
-    if not old_iso or not new_iso or old_iso == new_iso:
-        return {}
-    pairs = dict(zip(dates(old_iso), dates(new_iso)))
-
-    oy, om, od = old_iso.split("-")
-    ny, nm, nd = new_iso.split("-")
-    old_short3 = f"{int(od)} {MONTHS[int(om) - 1][:3]} {oy}"
-    new_short3 = f"{int(nd)} {MONTHS[int(nm) - 1][:3]} {ny}"
-    pairs[old_short3] = new_short3
-
-    # Prefix variants
-    for old_d, new_d in list(pairs.items()):
-        pairs[f"Per {old_d}"] = f"Per {new_d}"
-        pairs[f"per {old_d}"] = f"per {new_d}"
-        pairs[f"Dicek {old_d}"] = f"Dicek {new_d}"
-        pairs[f"Update {old_d}"] = f"Update {new_d}"
-        pairs[f"Pembaruan terakhir: {old_d}"] = f"Pembaruan terakhir: {new_d}"
-        pairs[f"berlaku {old_d}"] = f"berlaku {new_d}"
-        pairs[f"Berlaku {old_d}"] = f"Berlaku {new_d}"
-
-    return pairs
+# --------------------------- Helper tanggal (baru) ---------------------------
 
 
-def patch_time_tags(text: str, iso: str) -> str:
-    """Update <time datetime="...">...</time>."""
-    label = dates(iso)[1]
+def valid_iso(x) -> str:
+    """Kembalikan string tanggal ISO valid, atau '' jika rusak/kosong."""
+    s = str(x or "").strip()[:10]
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", s):
+        try:
+            date.fromisoformat(s)
+            return s
+        except ValueError:
+            return ""
+    return ""
+
+
+def long_label(iso: str) -> str:
+    y, m, d = (int(p) for p in iso.split("-"))
+    return f"{d} {MONTHS[m - 1]} {y}"
+
+
+def short_label(iso: str) -> str:
+    y, m, d = (int(p) for p in iso.split("-"))
+    return f"{d} {SHORTS[m - 1]} {y}"
+
+
+M2N_LONG = {name: i + 1 for i, name in enumerate(MONTHS)}
+M2N_SHORT = {name: i + 1 for i, name in enumerate(SHORTS)}
+
+# Pola tanggal: panjang, pendek, ISO. Lookaround mencegah salah sambung
+# (mis. "2026-12-16" di dalam URL tidak tersentuh).
+RE_DATE_LONG = re.compile(
+    r"\b(\d{1,2}) (" + "|".join(MONTHS) + r") (\d{4})\b")
+RE_DATE_SHORT = re.compile(
+    r"\b(\d{1,2}) (" + "|".join(SHORTS) + r") (\d{4})\b")
+RE_DATE_ISO = re.compile(
+    r"(?<![\w/-])(\d{4})-(\d{2})-(\d{2})(?![\w/-])")
+
+
+def _sweep_kind(target: date, lo: date, hi: date, kind: str, counter: list):
+    """Buat fungsi pengganti untuk satu format tanggal."""
+    t_long = f"{target.day} {MONTHS[target.month - 1]} {target.year}"
+    t_short = f"{target.day} {SHORTS[target.month - 1]} {target.year}"
+    t_iso = target.isoformat()
 
     def repl(m):
-        return m.group(1) + iso + m.group(2) + label + m.group(3)
+        if kind == "iso":
+            y, mo, dd = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        else:
+            dd, mo, y = int(m.group(1)), M2N_LONG.get(m.group(2)) or M2N_SHORT[m.group(2)], int(m.group(3))
+        try:
+            d0 = date(y, mo, dd)
+        except ValueError:
+            return m.group(0)  # tanggal tidak valid (mis. "32 Desember") -> biarkan
+        if lo <= d0 <= hi and d0 != target:
+            counter[0] += 1
+            if kind == "long":
+                return t_long
+            if kind == "short":
+                return t_short
+            return t_iso
+        return m.group(0)  # di luar jendela (tanggal historis) -> biarkan
 
-    text = re.sub(
-        r'(<time class="(?:date )?num" datetime=")[\d-]+(">)[^<]*(</time>)',
-        repl,
-        text,
-    )
-    # Broader <time datetime="YYYY-MM-DD">
-    text = re.sub(
-        r'(<time[^>]*datetime=")[\d-]+("[^>]*>)[^<]*(</time>)',
-        repl,
-        text,
-    )
-    return text
+    return repl
 
 
-def patch_meta_and_schema(text: str, new: dict, latest_iso: str) -> str:
-    """Force-update meta description, og tags, and key schema date fields."""
-    label = dates(latest_iso)[1]
-    short = dates(latest_iso)[2]
+def sweep_dates(text: str, target_iso: str, window_days: int = STALE_WINDOW_DAYS):
+    """Ganti SEMUA tanggal basi (dalam jendela) menjadi target,
+    dengan format yang sama. Mengembalikan (teks_baru, jumlah_bersih)."""
+    y, m, d = (int(p) for p in target_iso.split("-"))
+    target = date(y, m, d)
+    lo = target - timedelta(days=window_days)
+    hi = target + timedelta(days=2)
+    counter = [0]
+    text = RE_DATE_LONG.sub(_sweep_kind(target, lo, hi, "long", counter), text)
+    text = RE_DATE_SHORT.sub(_sweep_kind(target, lo, hi, "short", counter), text)
+    text = RE_DATE_ISO.sub(_sweep_kind(target, lo, hi, "iso", counter), text)
+    return text, counter[0]
 
-    # dateModified in JSON-LD
-    text = re.sub(
-        r'("dateModified"\s*:\s*")[\d-]+(")',
-        rf'\g<1>{latest_iso}\2',
-        text,
-    )
-    text = re.sub(
-        r'("temporalCoverage"\s*:\s*")[\d-]+(")',
-        rf'\g<1>{latest_iso}\2',
-        text,
-    )
 
-    # Build a fresh short summary for meta (used in several places)
+def category_dates(d: dict) -> dict:
+    """Tanggal per kategori dari data.json (dengan fallback berjenjang)."""
+    def first(*vals):
+        for v in vals:
+            v = valid_iso(v)
+            if v:
+                return v
+        return ""
+
+    kurs = d.get("kurs") or {}
+    sem = d.get("sembako") or {}
+    lis = d.get("listrik") or {}
+    lpg = d.get("lpg") or {}
+    tol = d.get("tol") or {}
+    ip = d.get("iphone") or {}
+    umum = valid_iso(d.get("tanggal"))
+
+    return {
+        "umum": umum,
+        "bbm": first(d.get("bbm_update")),
+        "emas": first(d.get("tanggal_emas")),
+        "kurs": first(kurs.get("diperbarui"), kurs.get("tanggal_kurs"),
+                      d.get("tanggal_kurs")),
+        "sembako": first(d.get("tanggal_sembako"), sem.get("tanggal"),
+                         sem.get("diperbarui")),
+        "listrik": first(d.get("tanggal_listrik"), lis.get("tanggal"),
+                         lis.get("diperbarui")),
+        "lpg": first(d.get("tanggal_lpg"), lpg.get("tanggal"),
+                     lpg.get("diperbarui")),
+        "tol": first(d.get("tanggal_tol"), tol.get("tanggal"),
+                    tol.get("diperbarui"), tol.get("updated")),
+        "iphone": first(ip.get("tanggal")),
+    }
+
+
+def page_target(cdates: dict, page: str, latest: str) -> str:
+    """Tanggal target sebuah halaman (folder)."""
+    if page in PAGE_CATEGORY:
+        return cdates.get(PAGE_CATEGORY[page]) or latest
+    return latest  # index.html, kontak, tentang, privasi
+
+
+# ------------------------- Patch meta homepage (lama) ------------------------
+
+
+def patch_meta_description(text: str, new: dict, latest_iso: str) -> str:
+    """Bangun ulang meta description homepage dari harga terbaru."""
+    short = short_label(latest_iso)
     h = new.get("harga") or {}
     antam = h.get("antam") or {}
     usd = scalar_price(h.get("usd") or (new.get("kurs") or {}).get("usd"))
@@ -212,144 +322,120 @@ def patch_meta_and_schema(text: str, new: dict, latest_iso: str) -> str:
     if usd:
         parts.append(f"USD {rupiah(usd)}")
     summary = ", ".join(parts) if parts else ""
-
-    if summary:
-        # meta description (name + property)
-        new_desc = f"Per {short}: {summary}. Data dari sumber resmi."
-        text = re.sub(
-            r'(<meta\s+name="description"\s+content=")[^"]*(")',
-            rf'\g<1>{new_desc}\2',
-            text,
-            flags=re.I,
-        )
-        text = re.sub(
-            r'(<meta\s+property="og:description"\s+content=")[^"]*(")',
-            rf'\g<1>{new_desc}\2',
-            text,
-            flags=re.I,
-        )
-        text = re.sub(
-            r'(<meta\s+name="twitter:description"\s+content=")[^"]*(")',
-            rf'\g<1>{new_desc}\2',
-            text,
-            flags=re.I,
-        )
-
-    # Status bar "Update DD Mon YYYY"
+    if not summary:
+        return text
+    new_desc = f"Per {short}: {summary}. Data dari sumber resmi."
     text = re.sub(
-        r'(<span class="sb-upd">)Update [^<]*(</span>)',
-        rf'\g<1>Update {short}\g<2>',
-        text,
-    )
-
+        r'(<meta\s+name="description"\s+content=")[^"]*(")',
+        rf'\g<1>{new_desc}\2', text, flags=re.I)
+    text = re.sub(
+        r'(<meta\s+property="og:description"\s+content=")[^"]*(")',
+        rf'\g<1>{new_desc}\2', text, flags=re.I)
+    text = re.sub(
+        r'(<meta\s+name="twitter:description"\s+content=")[^"]*(")',
+        rf'\g<1>{new_desc}\2', text, flags=re.I)
     return text
 
 
-def patch_faq_dates_and_prices(text: str, date_pairs: dict, common: dict) -> str:
-    """Extra pass for FAQ answers that embed dates + prices."""
-    result = swap(text, date_pairs)
-    result = swap(result, common)
-    return result
-
-
-def patch_sembako_page(text: str, old: dict, new: dict, common: dict) -> str:
-    old_date = old.get("tanggal_sembako") or old.get("tanggal")
-    new_date = new.get("tanggal_sembako") or new.get("tanggal")
-    if not new_date:
-        return text
-
-    date_pairs = build_date_pairs(old_date, new_date)
-    result = swap(text, date_pairs)
-    result = patch_time_tags(result, new_date)
-    result = re.sub(
-        r'("dateModified"\s*:\s*")[\d-]+(")',
-        rf'\g<1>{new_date}\2',
-        result,
-    )
-
-    # Sumber text
+def patch_sembako_sources(text: str) -> str:
     for old_src, new_src in [
         ("Kementerian Perdagangan (SP2KP)", "PIHPS Bank Indonesia"),
         ("SP2KP Kementerian Perdagangan", "PIHPS Bank Indonesia"),
         ("data Kementerian Perdagangan", "data PIHPS Bank Indonesia"),
-        ("berdasarkan data Kementerian Perdagangan (SP2KP)", "berdasarkan data PIHPS Bank Indonesia"),
+        ("berdasarkan data Kementerian Perdagangan (SP2KP)",
+         "berdasarkan data PIHPS Bank Indonesia"),
     ]:
-        result = result.replace(old_src, new_src)
+        text = text.replace(old_src, new_src)
+    return text
 
-    result = swap(result, common)
-    return result
+
+def patch_sitemap(text: str, page_dates: dict, latest: str) -> str:
+    """Set <lastmod> tiap URL sitemap sesuai tanggal halamannya."""
+    re_url = re.compile(
+        r"(<loc>)([^<]+)(</loc>\s*<lastmod>)([\d-]+)(</lastmod>)", re.S)
+
+    def repl(m):
+        path = m.group(2).rstrip("/")
+        page = path.rsplit("/", 1)[-1] if path else ""
+        iso = page_dates.get(page) or latest
+        return m.group(1) + m.group(2) + m.group(3) + iso + m.group(5)
+
+    return re_url.sub(repl, text)
 
 
 # ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
 
+
 def main():
     new = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
     state = ROOT / "data.last.json"
 
-    if not state.exists():
-        state.write_text(json.dumps(new, indent=2, ensure_ascii=False), encoding="utf-8")
-        print("Baseline saved → data.last.json")
-        return
+    old = None
+    if state.exists():
+        try:
+            old = json.loads(state.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            old = None
 
-    old = json.loads(state.read_text(encoding="utf-8"))
-    old_harga = old.get("harga") or {}
+    old_harga = (old or {}).get("harga") or {}
     new_harga = new.get("harga") or {}
 
-    # --- Date pairs ---
-    date_pairs = build_date_pairs(old.get("tanggal"), new.get("tanggal"))
-    old_gold = old.get("tanggal_emas") or old.get("tanggal")
-    new_gold = new.get("tanggal_emas") or new.get("tanggal")
-    gold_dates = build_date_pairs(old_gold, new_gold)
-    old_sembako = old.get("tanggal_sembako") or old.get("tanggal")
-    new_sembako = new.get("tanggal_sembako") or new.get("tanggal")
-    sembako_dates = build_date_pairs(old_sembako, new_sembako)
+    # --- Tanggal target per kategori ---
+    cdates = category_dates(new)
+    all_dates = [v for v in cdates.values() if v]
+    if not all_dates:
+        print("[GAGAL] Tidak ada tanggal valid di data.json — tidak ada yang diubah.")
+        return
+    latest = max(all_dates)
 
-    # Merge all useful date pairs (latest wins for overlapping keys)
-    all_date_pairs = {**date_pairs, **sembako_dates, **gold_dates}
-
+    # --- Pasangan harga lama -> baru (chain-replace, perilaku lama) ---
     common = build_common(old_harga, new_harga)
 
-    # Also pull sembako prices into common if they live under new["sembako"]
-    old_sembako_h = (old.get("sembako") or {}).get("harga") or {}
-    new_sembako_h = (new.get("sembako") or {}).get("harga") or {}
+    # Koreksi tampilan yang mentok (nilai di halaman != nilai lama di data)
+    for stale_display, key in DISPLAY_FIXES.items():
+        target_price = scalar_price(new_harga.get(key))
+        if target_price is None:
+            continue
+        fresh = rupiah(target_price)
+        if stale_display != fresh:
+            common[stale_display] = fresh
+            print(f"[INFO] Koreksi tampilan {key}: {stale_display} -> {fresh}")
+
+    old_sembako_h = (old or {}).get("sembako") or {}
+    new_sembako_h = new.get("sembako") or {}
+    old_sem_h = (old_sembako_h.get("harga") or {}) if isinstance(old_sembako_h, dict) else {}
+    new_sem_h = (new_sembako_h.get("harga") or {}) if isinstance(new_sembako_h, dict) else {}
     for k in SEMBAKO_KEYS:
-        op = scalar_price(old_sembako_h.get(k) or old_harga.get(k))
-        np_ = scalar_price(new_sembako_h.get(k) or new_harga.get(k))
+        op = scalar_price(old_sem_h.get(k) or old_harga.get(k))
+        np_ = scalar_price(new_sem_h.get(k) or new_harga.get(k))
         if op is not None and np_ is not None and op != np_:
             common[rupiah(op)] = rupiah(np_)
             common[str(op)] = str(np_)
 
-    # Kurs special: HTML often shows integer Rp18.421 while data has float
-    old_usd = scalar_price(old_harga.get("usd") or (old.get("kurs") or {}).get("usd"))
+    # Kurs: HTML sering menampilkan bilangan bulat, data berupa desimal
+    old_usd = scalar_price(old_harga.get("usd") or ((old or {}).get("kurs") or {}).get("usd"))
     new_usd = scalar_price(new_harga.get("usd") or (new.get("kurs") or {}).get("usd"))
     if old_usd is not None and new_usd is not None and old_usd != new_usd:
         common[rupiah(old_usd)] = rupiah(new_usd)
         common[str(old_usd)] = str(new_usd)
 
-    # Latest date for homepage header / meta
-    candidates = [new.get("tanggal") or "1970-01-01", new_gold or "1970-01-01"]
-    if new_sembako:
-        candidates.append(new_sembako)
-    latest = max(candidates)
+    # --- Proses semua halaman ---
+    report = []
+    html_paths = [p for p in ROOT.rglob("*.html") if p.parent.name not in SKIP]
 
-    updated_files = []
-
-    for path in list(ROOT.rglob("*.html")) + [ROOT / "sitemap.xml"]:
-        if path.parent.name in SKIP:
-            continue
-        if not path.exists():
+    for path in html_paths:
+        page = "" if path.parent == ROOT else path.parent.name
+        is_index = path.name == "index.html" and path.parent == ROOT
+        target = page_target(cdates, page, latest)
+        if not target:
             continue
 
         text = path.read_text(encoding="utf-8")
         result = text
-        page = path.parent.name
-        gold_page = page == "harga-emas"
-        sembako_page = page == "harga-sembako"
-        is_index = path.name == "index.html" and path.parent == ROOT
 
-        # 1) Gold-specific regions first (details blocks)
+        # 1) Blok khusus emas (details, JSON-LD per merek) — harga + spread
         for key, brand in IDS.items():
             if key not in old_harga or key not in new_harga:
                 continue
@@ -358,7 +444,9 @@ def main():
                 continue
             if "jual" not in prev or "jual" not in value:
                 continue
-            pairs = {**gold_pairs(prev, value), **gold_dates}
+            pairs = gold_pairs(prev, value)
+            if not pairs:
+                continue
             regions = [
                 rf'<details class="it" id="{brand}".*?</details>',
                 rf'"id"\s*:\s*"{brand}"[^}}]*\}}',
@@ -372,7 +460,7 @@ def main():
                     flags=re.S,
                 )
 
-        # 2) Raw "p": number in embedded JSON
+        # 2) Angka "p" mentah di JSON tersemat
         for key, value in new_harga.items():
             if key in IDS:
                 continue
@@ -384,49 +472,65 @@ def main():
                 continue
             result = result.replace(f'"p":{prev_n},', f'"p":{new_n},')
             result = result.replace(f'"p": {prev_n},', f'"p": {new_n},')
-            result = result.replace(f'"p":{prev_n}}', f'"p":{new_n}}')
+            result = result.replace(f'"p":{prev_n}}}', f'"p":{new_n}}}')
             result = result.replace(f'"p": {prev_n}}}', f'"p": {new_n}}}')
 
-        # 3) Page-type specific date + price swap
-        if gold_page:
-            result = swap(result, gold_dates)
-            result = swap(result, common)
-            result = patch_time_tags(result, new_gold)
-        elif sembako_page:
-            result = patch_sembako_page(result, old, new, common)
-        else:
-            result = swap(result, all_date_pairs)
-            result = swap(result, common)
+        # 3) Harga umum (cards, detail, FAQ, meta, schema)
+        result = swap(result, common)
 
-        # 4) FAQ / long text (extra pass)
-        result = patch_faq_dates_and_prices(result, all_date_pairs, common)
+        # 4) Halaman sembako: perbaiki teks sumber
+        if page == "harga-sembako":
+            result = patch_sembako_sources(result)
 
-        # 5) Homepage: force latest date on time tags + meta/schema
+        # 5) Homepage: meta description dari harga terbaru
         if is_index:
-            result = patch_time_tags(result, latest)
-            result = patch_meta_and_schema(result, new, latest)
-            # Also force common date pairs one more time for residual "15 Des 2026"
-            result = swap(result, all_date_pairs)
+            result = patch_meta_description(result, new, latest)
 
-        # 6) Any page: light meta/schema date touch
-        result = re.sub(
-            r'("dateModified"\s*:\s*")[\d-]+(")',
-            rf'\g<1>{latest if is_index else (new_gold if gold_page else new_sembako or new.get("tanggal") or latest)}\2',
-            result,
-        )
+        # 6) SWEEP TANGGAL: paksa semua tanggal -> tanggal target halaman
+        result, n_fixed = sweep_dates(result, target)
+        n_total = (len(RE_DATE_LONG.findall(result))
+                   + len(RE_DATE_SHORT.findall(result))
+                   + len(RE_DATE_ISO.findall(result)))
 
         if result != text:
             path.write_text(result, encoding="utf-8")
-            updated_files.append(str(path.relative_to(ROOT)))
-            print("Updated", path.relative_to(ROOT))
+            report.append((str(path.relative_to(ROOT)), target, n_fixed, n_total))
+        else:
+            report.append((str(path.relative_to(ROOT)), target, 0, n_total))
 
-    # Save new baseline
-    state.write_text(json.dumps(new, indent=2, ensure_ascii=False), encoding="utf-8")
+    # --- Sitemap: lastmod per halaman ---
+    sitemap = ROOT / "sitemap.xml"
+    if sitemap.exists():
+        text = sitemap.read_text(encoding="utf-8")
+        page_dates = {"": latest}
+        for folder, cat in PAGE_CATEGORY.items():
+            page_dates[folder] = cdates.get(cat) or latest
+        result = patch_sitemap(text, page_dates, latest)
+        if result != text:
+            sitemap.write_text(result, encoding="utf-8")
+            print(f"Updated sitemap.xml (lastmod per halaman)")
+        else:
+            print("sitemap.xml sudah sinkron")
 
-    if not updated_files:
-        print("No HTML changes (data identical or already in sync)")
+    # --- Simpan baseline + hidupkan lagi field `tanggal` yang beku ---
+    new["tanggal"] = latest
+    (ROOT / "data.json").write_text(
+        json.dumps(new, indent=2, ensure_ascii=False), encoding="utf-8")
+    state.write_text(
+        json.dumps(new, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    # --- Laporan ---
+    print(f"\nTanggal terbaru (latest): {latest} — {long_label(latest)}")
+    print(f"{'halaman':<34} {'target':<12} {'dibersihkan':<12} total_tanggal")
+    changed = 0
+    for name, target, n_fixed, n_total in report:
+        flag = "OK " if n_fixed == 0 else "FIX"
+        print(f"{flag} {name:<31} {target:<12} {n_fixed:<12} {n_total}")
+        changed += n_fixed
+    if changed:
+        print(f"\nDone — {changed} tanggal basi dibersihkan.")
     else:
-        print(f"Done — {len(updated_files)} file(s) updated")
+        print("\nSemua tanggal sudah sinkron — tidak ada yang perlu diubah.")
 
 
 if __name__ == "__main__":
