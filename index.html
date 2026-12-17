@@ -187,6 +187,11 @@ h2{font-size:18px}
 .txt li::before{content:"•";position:absolute;left:0;color:var(--leaf)}
 /* beranda bersih: heading turun sedikit dari header, tetap rata kiri */
 body.idle #harga h1{margin-top:10px;margin-bottom:12px;font-size:24px;line-height:1.28;letter-spacing:-.025em;font-weight:700}
+/* layar sempit (<400px): judul seksi + tautan "Halaman lengkap" tidak saling menabrak.
+   Saat baris tidak muat, tautan turun utuh ke baris baru (tetap rata kanan),
+   bukan terpotong per kata di dalam baris. */
+.gh{flex-wrap:wrap;row-gap:3px}
+.pg{white-space:nowrap}
 </style>
 </head>
 <body class="idle" data-page="home" data-tab="harga">
