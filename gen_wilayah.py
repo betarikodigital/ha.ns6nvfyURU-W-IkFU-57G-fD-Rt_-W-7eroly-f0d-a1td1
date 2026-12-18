@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 from datetime import date
 from pathlib import Path
 
@@ -433,6 +434,86 @@ def faq_sembako(prov, prices, iso, nass):
     return q
 
 
+def faq_hub(prov, prices, nass, iso, harga_nasional):
+    """Q&A untuk halaman hub /harga/<prov>/. 
+
+    Returns list of (q, a_plain, a_html). Teks JSON-LD (a_plain) harus sama
+    dengan teks yang tampil di halaman (a_html) — aturan Google untuk FAQ
+    rich result; a_html hanya menambah <a> pada teks yang sudah disebut.
+    """
+    tgl = long_date(iso)
+    slug = slugify(prov)
+    q = []
+
+    if "beras_premium" in prices:
+        q.append((f"Berapa harga beras premium di {prov} hari ini?",
+                  f"Per {tgl}, harga beras premium di {prov} rata-rata "
+                  f"{rupiah(prices['beras_premium'])} per kg berdasarkan "
+                  f"data PIHPS Bank Indonesia. Ini rata-rata tingkat "
+                  f"provinsi; harga di pasar dan kota setempat bisa "
+                  f"berbeda.", None))
+
+    if "cabai_rawit_merah" in prices:
+        q.append((f"Berapa harga cabai rawit merah di {prov}?",
+                  f"Per {tgl}, harga cabai rawit merah di {prov} rata-rata "
+                  f"{rupiah(prices['cabai_rawit_merah'])} per kg. Harga "
+                  f"cabai sangat fluktuatif mengikuti panen dan cuaca, "
+                  f"jadi angka ini bisa berubah dalam hitungan hari.", None))
+
+    ant = (harga_nasional.get("antam") or {})
+    if ant.get("jual"):
+        q.append((f"Berapa harga emas Antam hari ini di {prov}?",
+                  f"Harga emas batangan Antam sama di seluruh Indonesia. "
+                  f"Per {tgl}, harga jual emas Antam 1 gram "
+                  f"{rupiah(ant['jual'])} dengan buyback "
+                  f"{rupiah(ant.get('buyback', 0))}.", None))
+
+    # BBM: subsidi sama nasional, nonsubsidi per wilayah pemasaran.
+    # Tautkan halaman BBM provinsi hanya jika foldernya benar-benar ada.
+    bbm_path = None
+    for cand in (slug, slug.replace("di-yogyakarta", "yogyakarta")):
+        if (ROOT / "harga-bbm" / cand).is_dir():
+            bbm_path = f"/harga-bbm/{cand}/"
+            break
+    if bbm_path:
+        q.append((f"Apakah harga BBM di {prov} sama dengan provinsi lain?",
+                  f"Harga BBM subsidi seperti Pertalite dan Solar ditetapkan "
+                  f"sama secara nasional. Harga BBM nonsubsidi (Pertamax, "
+                  f"Dex) ditetapkan per wilayah pemasaran sehingga bisa "
+                  f"berbeda antar wilayah; daftar resmi wilayah {prov} ada "
+                  f"di halaman Harga BBM {prov}.",
+                  f"Harga BBM subsidi seperti Pertalite dan Solar ditetapkan "
+                  f"sama secara nasional. Harga BBM nonsubsidi (Pertamax, "
+                  f"Dex) ditetapkan per wilayah pemasaran sehingga bisa "
+                  f"berbeda antar wilayah; daftar resmi wilayah {prov} ada "
+                  f"di <a href=\"{bbm_path}\">halaman Harga BBM {prov}</a>."))
+
+    if "beras_premium" in prices and nass.get("beras_premium"):
+        d = diff_vs_nasional(prices["beras_premium"], nass["beras_premium"])
+        if d and "setara" not in d:
+            q.append((f"Bagaimana harga beras di {prov} dibanding rata-rata "
+                      f"nasional?",
+                      f"Per {tgl}, harga beras premium di {prov} "
+                      f"{rupiah(prices['beras_premium'])} per kg, "
+                      f"{d} ({rupiah(nass['beras_premium'])} per kg). "
+                      f"Selisih antar wilayah umumnya berasal dari biaya "
+                      f"angkut dan jarak dari pusat produksi.", None))
+
+    q.append((f"Dari mana sumber data harga di halaman ini?",
+              f"Harga sembako memakai rata-rata provinsi dari PIHPS Bank "
+              f"Indonesia; BBM dan LPG dari penetapan resmi Pertamina "
+              f"Patra Niaga; emas dari Antam, UBS, dan Galeri24; kurs dari "
+              f"acuan Bank Indonesia; tarif listrik dari PLN; dan tarif "
+              f"tol dari data resmi BPJT.", None))
+
+    q.append((f"Seberapa sering harga di halaman ini diperbarui?",
+              f"Harga diperbarui otomatis setiap hari mengikuti jadwal "
+              f"sumber masing-masing. Tanggal pembaruan terbaru tercantum "
+              f"di bagian atas halaman dan di setiap kartu harga.", None))
+
+    return q
+
+
 def build_sembako_prov(prov, prices, nass, iso):
     slug = slugify(prov)
     path = f"/harga-sembako/{slug}/"
@@ -612,6 +693,17 @@ def build_hub(prov, prices, nass, iso, harga_nasional, tol_routes):
 <p class="gm">Golongan I · per perjalanan</p>
 <div class="grp">{"".join(tol_rows)}</div>"""
 
+    faq = faq_hub(prov, prices, nass, iso, harga_nasional)
+    faq_html = "\n".join(
+        f'<details class="q"><summary>{q}</summary><p>{a_html or a}</p></details>'
+        for q, a, a_html in faq)
+    faq_sect = ""
+    if faq:
+        faq_sect = f"""<div class="txt" style="margin-top:24px">
+<h2>Pertanyaan umum harga di {prov}</h2>
+{faq_html}
+</div>"""
+
     nkom = sum(1 for k, _, _, _ in KOMODITAS if k in prices)
     body = f"""<section>
 <p class="crumb"><a href="/">Beranda</a> › Harga di {prov}</p>
@@ -630,6 +722,7 @@ def build_hub(prov, prices, nass, iso, harga_nasional, tol_routes):
 {nat_rows(harga_nasional, iso)}
 </div>
 {tol_sect}
+{faq_sect}
 <div class="hub">
 <h3>Provinsi lain</h3>
 <div class="links">{prov_links(slug)}</div>
@@ -649,6 +742,7 @@ def build_hub(prov, prices, nass, iso, harga_nasional, tol_routes):
         ld_json(ld_itemlist(
             [(label_map[k], f"{rupiah(prices[k])} per {sat_map[k]}")
              for k in utama if k in prices], path)),
+        ld_json(ld_faq([(q, a) for q, a, _a in faq])),
     ]
     return page(title, desc, f"{BASE}{path}", jsonld, body, iso)
 
@@ -819,6 +913,11 @@ PROVINSI: list[str] = []
 def main() -> None:
     global CSS, PROVINSI
 
+    # --hub-only: hanya regenerasi halaman hub /harga/<prov>/ (+ sitemap).
+    # Mode ini untuk CI: halaman sembako/BBM/LPG/tol dimiliki
+    # generate_wilayah.py, jadi jangan ditimpa template lain.
+    hub_only = "--hub-only" in sys.argv
+
     CSS = load_css()
 
     # --- data ---
@@ -855,12 +954,13 @@ def main() -> None:
         prices = provinsi_data[prov]
         slug = slugify(prov)
 
-        d = ROOT / "harga-sembako" / slug
-        d.mkdir(parents=True, exist_ok=True)
-        (d / "index.html").write_text(
-            build_sembako_prov(prov, prices, nass, iso), encoding="utf-8")
-        sitemap_new[f"{BASE}/harga-sembako/{slug}/"] = (iso, "0.8", "daily")
-        count["sembako"] += 1
+        if not hub_only:
+            d = ROOT / "harga-sembako" / slug
+            d.mkdir(parents=True, exist_ok=True)
+            (d / "index.html").write_text(
+                build_sembako_prov(prov, prices, nass, iso), encoding="utf-8")
+            sitemap_new[f"{BASE}/harga-sembako/{slug}/"] = (iso, "0.8", "daily")
+            count["sembako"] += 1
 
         h = ROOT / "harga" / slug
         h.mkdir(parents=True, exist_ok=True)
@@ -871,20 +971,22 @@ def main() -> None:
         count["hub"] += 1
 
     # --- halaman tol per rute ---
-    for rslug, r in TOL_ROUTES.items():
-        if not r["harga"]:
-            continue
-        d = ROOT / "tarif-tol" / rslug
-        d.mkdir(parents=True, exist_ok=True)
-        (d / "index.html").write_text(
-            build_tol(rslug, r, iso_tol), encoding="utf-8")
-        sitemap_new[f"{BASE}/tarif-tol/{rslug}/"] = (iso_tol, "0.8", "weekly")
-        count["tol"] += 1
+    if not hub_only:
+        for rslug, r in TOL_ROUTES.items():
+            if not r["harga"]:
+                continue
+            d = ROOT / "tarif-tol" / rslug
+            d.mkdir(parents=True, exist_ok=True)
+            (d / "index.html").write_text(
+                build_tol(rslug, r, iso_tol), encoding="utf-8")
+            sitemap_new[f"{BASE}/tarif-tol/{rslug}/"] = (iso_tol, "0.8", "weekly")
+            count["tol"] += 1
 
     # --- sitemap ---
     update_sitemap(sitemap_new, ROOT)
 
-    print(f"\n[SELESAI] {count['sembako']} halaman sembako provinsi, "
+    mode = " (hub-only)" if hub_only else ""
+    print(f"\n[SELESAI{mode}] {count['sembako']} halaman sembako provinsi, "
           f"{count['hub']} hub provinsi, {count['tol']} halaman tol rute.")
 
 
