@@ -212,15 +212,37 @@ details.q{background:var(--surf);box-shadow:var(--sh);border-radius:12px;margin-
 </section>
 
 <section class="v" id="info" aria-labelledby="t-info">
-  <h2 id="t-info">Tentang halaman ini</h2>
-  <p class="sub">Tarifharga menampilkan harga pasaran iPhone bekas sebagai acuan belanja dan jual.</p>
-  <div class="card"><b>Kami bukan penjual</b><p>Kami tidak menyimpan stok dan tidak memproses pembayaran. Transaksi, pengiriman, dan garansi ada di tangan penjual dan marketplace.</p></div>
-  <div class="card aff" hidden><b>Tautan afiliasi</b><p>Sebagian tautan adalah tautan afiliasi. Kami bisa menerima komisi bila Anda membeli, tanpa biaya tambahan untuk Anda.</p></div>
-  <div class="card"><b>Harga bisa berubah</b><p>Harga pasaran bergerak mengikuti stok dan permintaan. Pastikan harga final di halaman marketplace sebelum membayar.</p></div>
-  <h3 class="ph">Hubungi kami</h3>
-  <a class="btn pri" id="wa" href="#" target="_blank" rel="noopener">Minta model ditambahkan lewat WhatsApp</a>
-  <a class="btn" id="mail" href="#">Lapor harga yang keliru</a>
-  <p class="foot">Bukan situs resmi Apple, Shopee, atau Tokopedia. iPhone adalah merek dagang Apple Inc.</p>
+<style>
+/* ===== Halaman Info: daftar ===== */
+#info .lst{background:var(--surf);box-shadow:var(--sh);border-radius:16px;overflow:hidden;margin-bottom:8px}
+#info .lst>*+*{border-top:1px solid var(--line)}
+#info .tx{padding:14px}
+#info .tx b{display:block;font-size:14.5px;margin-bottom:4px}
+#info .tx p{font-size:13.5px;line-height:1.55;color:var(--steel)}
+#info .lr{display:grid;grid-template-columns:1fr 16px;align-items:center;gap:12px;min-height:56px;padding:10px 14px}
+#info .lr b{display:block;font-size:15px;font-weight:600;line-height:1.3}
+#info .lr small{display:block;margin-top:2px;font-size:12.5px;color:var(--mute)}
+#info .lr svg{width:16px;height:16px;color:var(--mute)}
+#info a.lr:active{background:var(--soft)}
+#info a.lr[aria-disabled=true]{opacity:.5;pointer-events:none}
+</style>
+
+<h2 id="t-info">Tentang halaman ini</h2>
+<p class="sub">Tarifharga menampilkan harga pasaran iPhone bekas sebagai acuan belanja dan jual.</p>
+
+<div class="lst">
+  <div class="tx"><b>Kami bukan penjual</b><p>Kami tidak menyimpan stok dan tidak memproses pembayaran. Transaksi, pengiriman, dan garansi ada di tangan penjual dan marketplace.</p></div>
+  <div class="tx aff" hidden><b>Tautan afiliasi</b><p>Sebagian tautan adalah tautan afiliasi. Kami bisa menerima komisi bila Anda membeli, tanpa biaya tambahan untuk Anda.</p></div>
+  <div class="tx"><b>Harga bisa berubah</b><p>Harga pasaran bergerak mengikuti stok dan permintaan. Pastikan harga final di halaman marketplace sebelum membayar.</p></div>
+</div>
+
+<h3 class="ph">Hubungi kami</h3>
+<div class="lst">
+  <a class="lr" id="wa" href="mailto:admin@tarifharga.com?subject=Minta%20model%20iPhone%20bekas%20ditambahkan"><span><b>Minta model ditambahkan</b><small>Lewat email</small></span><svg aria-hidden="true"><use href="#ic-chev"/></svg></a>
+  <a class="lr" id="mail" href="#"><span><b>Lapor harga yang keliru</b><small>Lewat email</small></span><svg aria-hidden="true"><use href="#ic-chev"/></svg></a>
+</div>
+
+<p class="foot">Bukan situs resmi Apple, Shopee, atau Tokopedia. iPhone adalah merek dagang Apple Inc.</p>
 </section>
 </main>
 
