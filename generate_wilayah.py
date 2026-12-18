@@ -35,7 +35,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parent
-SITE = "https://www.tarifharga.com"
+SITE = "https://tarifharga.com/"
 
 WIB = timezone(timedelta(hours=7))
 NOW = datetime.now(WIB)

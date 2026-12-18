@@ -28,7 +28,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-BASE = "https://www.tarifharga.com"
+BASE = "https://tarifharga.com/"
 
 # ----------------------------- Konfigurasi ---------------------------------
 
@@ -281,11 +281,11 @@ def page(title, desc, canonical, jsonld_list, body, tanggal_iso):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{canonical}">
-<meta property="og:image" content="https://www.tarifharga.com/img/og-tarifharga.png">
+<meta property="og:image" content="https://tarifharga.com//img/og-tarifharga.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
-<meta name="twitter:image" content="https://www.tarifharga.com/img/og-tarifharga.png">
+<meta name="twitter:image" content="https://tarifharga.com//img/og-tarifharga.png">
 {jsonld}
 <style>{CSS}</style>
 </head>

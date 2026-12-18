@@ -390,7 +390,7 @@ def render_umr_blocks(umr: dict) -> dict:
             pos += 1
             items.append(
                 '{"@type":"ListItem","position":%d,"name":"%s %s %s: %s per bulan",'
-                '"url":"https://www.tarifharga.com/umr/#%s-%s"}' % (
+                '"url":"https://tarifharga.com//umr/#%s-%s"}' % (
                     pos, label, e.get("nama"), tahun, rupiah(int(round(float(e["harga"])))),
                     kind, e["id"]))
     itemlist = ('{"@context":"https://schema.org","@type":"ItemList",'

@@ -18,7 +18,7 @@
 
 - [Beranda](https://tarifharga.com/): Ringkasan semua harga hari ini.
 - [Tentang](https://tarifharga.com/tentang/): Tentang Tarifharga dan metodologi pengambilan data.
-- [Kontak](https://tarifharga.com/kontak/): Laporan data keliru atau permintaan data baru (admin@tarifharga.com).
+- [Kontak](https://tarifharga.com/kontak/): Laporan data keliru atau permintaan data baru (halo@tarifharga.com).
 - [Kebijakan Privasi](https://tarifharga.com/privasi/): Kebijakan privasi situs.
 
 ## Data mentah & pembaruan
