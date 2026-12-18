@@ -501,6 +501,7 @@ KATEGORI_LINKS = """  <div class="hub">
       <a href="/kurs-dolar/">Kurs Dolar</a>
       <a href="/tarif-listrik/">Tarif Listrik</a>
       <a href="/tarif-tol/">Tarif Tol</a>
+      <a href="/harga-kartu-pokemon/">Harga Kartu Pokemon</a>
     </div>
     <p class="legal">Tarifharga.com adalah situs informasi independen. Harga dapat berubah sewaktu-waktu. Selalu cek harga resmi terbaru sebelum membeli.</p>
   </div>"""

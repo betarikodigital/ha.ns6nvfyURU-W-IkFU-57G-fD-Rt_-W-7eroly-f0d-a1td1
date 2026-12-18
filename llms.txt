@@ -1,6 +1,6 @@
 # Tarifharga
 
-> Harga dan tarif terbaru Indonesia yang diperbarui otomatis 2x sehari: BBM Pertamina, emas Antam/UBS/Galeri24, kurs dolar AS, sembako, LPG, tarif listrik PLN, tarif tol, dan harga iPhone bekas. Semua data bersumber resmi (Pertamina, Antam, Bank Indonesia, PLN, PIHPS Bank Indonesia, Kementerian PUPR).
+> Harga dan tarif terbaru Indonesia yang diperbarui otomatis 2x sehari: BBM Pertamina, emas Antam/UBS/Galeri24, kurs dolar AS, sembako, LPG, tarif listrik PLN, tarif tol, harga iPhone bekas, dan harga kartu Pokemon (pack, box, kartu langka, Charizard, Pikachu). Data harian bersumber resmi (Pertamina, Antam, Bank Indonesia, PLN, PIHPS Bank Indonesia, Kementerian PUPR).
 
 ## Halaman harga
 
@@ -13,6 +13,17 @@
 - [Tarif Tol](https://tarifharga.com/tarif-tol/): Tarif tol terbaru per ruas dan golongan kendaraan di seluruh Indonesia.
 - [Harga iPhone Bekas](https://tarifharga.com/harga-iphone-second/): Harga pasaran iPhone second semua tipe dan kapasitas.
 - [Promo Minimarket](https://tarifharga.com/promo/): Jadwal promo minimarket dan supermarket Indonesia: JSM akhir pean, PTW Indomaret, PSM Alfamart, HAP dan RPM Alfamidi, promo weekday Superindo, Harga Heran Yogya, Tebus Murah Lottemart, dan katalog mingguan lain beserta kanal resminya.
+
+## Harga kartu Pokemon
+
+- [Harga Kartu Pokemon](https://tarifharga.com/harga-kartu-pokemon/): Kisaran harga kartu Pokemon per Desember 2026 — booster pack ritel Rp20.000-40.000, booster box Rp600-740 ribu, kartu langka Rp50 ribu-20 juta, kartu graded Rp5-195 juta, plus pembeda kartu asli vs palsu.
+- [Harga 1 Pack & Box Kartu Pokemon](https://tarifharga.com/harga-kartu-pokemon/pack/): Harga booster pack (Rp20-40 ribu), booster box 20 pack (Rp600-740 ribu), High Class Box (Rp1,5-3,3 juta), set terbaru 2026 (Aura Badai, Evolusi Mega Impian ex), MSRP Jepang, dan tips anti-repack.
+- [Harga Kartu Pokemon di Indomaret](https://tarifharga.com/harga-kartu-pokemon/di-indomaret/): Produk Pokemon TCG di Indomaret/Alfamart: pack Rp20.000 (5 kartu), Rp40.000 (10 kartu), box Rp600.000 via KlikIndomaret, jadwal pre-order dan harga jual ulang marketplace.
+- [Harga Kartu Pokemon Charizard](https://tarifharga.com/harga-kartu-pokemon/charizard/): Harga semua varian Charizard per Desember 2026: VMAX US$22-37 (PSA 10 $122), Base Set 1st edition PSA 10 US$420-550 ribu, Mega Charizard X ex SAR $588, Gold resmi vs replika, harga slab di Indonesia.
+- [Harga Kartu Pokemon Pikachu](https://tarifharga.com/harga-kartu-pokemon/pikachu/): Pikachu Illustrator termahal US$16,49 juta (Rp304 miliar, rekor Guinness Feb 2026), Art Academy $8,4 juta, PSA 8 $1,69 juta, VMAX Rp100-800 ribu, dan peringatan kartu emas replika.
+- [Kartu Pokemon Termahal di Dunia](https://tarifharga.com/harga-kartu-pokemon/termahal/): Daftar kartu termahal 2026: Pikachu Illustrator $16,49 juta, Art Academy Pikachu $8,4 juta, Charizard Base Set Rp10 miliar, Umbreon ex $1.119, dan pasar Indonesia (Rayquaza VMAX CSR, koleksi PSA Rp195 juta).
+- [Cara Cek Harga Kartu Pokemon](https://tarifharga.com/harga-kartu-pokemon/cek-harga/): Panduan 5 langkah cek harga: identifikasi set & nomor kartu, situs acuan (TCGplayer, PriceCharting, eBay, Tokopedia/Shopee), penyesuaian kondisi raw vs graded PSA 10, biaya grading lokal Rp200 ribu.
+- [Beli & Jual Kartu Pokemon](https://tarifharga.com/harga-kartu-pokemon/beli-jual/): Tempat beli-jual (ritel resmi, marketplace, komunitas TCG Indonesia), patokan harga jual 80-90% pasar, pelindung kartu (sleeve Rp5-15 ribu, toploader, binder), checklist transaksi aman.
 
 ## Halaman lain
 

@@ -184,7 +184,7 @@ KATEGORI_LAIN = [
     ("/umr/", "UMR Terbaru"),
     ("/gaji/", "Gaji"),
     ("/biaya-kuliah/", "Biaya Kuliah"),
-    ("/harga-iphone-bekas/", "Harga iPhone Bekas"),
+    ("/harga-iphone-second/", "Harga iPhone Bekas"),
 ]
 
 

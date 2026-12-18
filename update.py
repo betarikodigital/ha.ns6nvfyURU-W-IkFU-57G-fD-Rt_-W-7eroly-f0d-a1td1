@@ -12,8 +12,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 
 # ----------------------------- Konfigurasi ---------------------------------
-# Folder halaman yang TIDAK ingin disentuh tanggalnya (kosong = semua segar).
-SKIP = set()
+# Folder yang TIDAK boleh disentuh swap harga otomatis.
+# harga-kartu-pokemon: harga di sana adalah kisaran pasar koleksi (statis per
+# edisi riset), bukan data.json — token Rp di sana tidak boleh ikut di-swap.
+SKIP = {"harga-kartu-pokemon"}
 
 # Tanggal sejauh ini dari target masih dianggap basi dan ikut dibersihkan.
 # Tanggal lebih tua dari ini dianggap tanggal historis (dibiarkan).
@@ -49,7 +51,7 @@ PAGE_CATEGORY = {
     "tarif-listrik": "listrik",
     "harga-lpg": "lpg",
     "tarif-tol": "tol",
-    "harga-iphone-bekas": "iphone",
+    "harga-iphone-second": "iphone",
     "umr": "umr",
 }
 # Halaman lain (index.html, kontak, tentang, privasi) -> tanggal terbaru.
@@ -839,7 +841,7 @@ def main():
             result = patch_sembako_sources(result)
 
         # 4b) BARU: halaman iPhone — regenerasi blok data var G dari data.json
-        if page == "harga-iphone-bekas":
+        if page == "harga-iphone-second":
             result = patch_iphone_page(result, new.get("iphone") or {})
 
         # 4c) BARU: halaman UMR + kartu cepat beranda — regenerasi dari data.json
