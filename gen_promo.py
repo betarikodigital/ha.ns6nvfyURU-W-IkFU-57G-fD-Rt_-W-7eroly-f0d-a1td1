@@ -18,7 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data-promo.json")
 OUT = os.path.join(HERE, "promo", "index.html")
 
-BASE = "https://tarifharga.com//promo/"
+BASE = "https://tarifharga.com/promo/"
 
 # CSS template situs (identik dengan halaman kategori; sinkronkan manual
 # bila ke depannya desain situs berubah).
@@ -281,9 +281,9 @@ def build(data):
 <link rel="manifest" href="/manifest.webmanifest">
 <meta property="og:type" content="website"><meta property="og:locale" content="id_ID"><meta property="og:site_name" content="Tarifharga">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{data['deskripsi_meta']}"><meta property="og:url" content="{BASE}">
-<meta property="og:image" content="https://tarifharga.com//img/og-tarifharga.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{data['deskripsi_meta']}"><meta name="twitter:image" content="https://tarifharga.com//img/og-tarifharga.png">
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebPage","@id":"{BASE}#webpage","name":{json.dumps(data['judul'] + ' ' + data['judul_span'], ensure_ascii=False)},"url":"{BASE}","inLanguage":"id-ID","dateModified":"{dicek_iso}","description":{json.dumps(data['deskripsi_meta'], ensure_ascii=False)},"isPartOf":{{"@id":"https://tarifharga.com//#website"}}}}</script><script type="application/ld+json">{{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{{"@type":"ListItem","position":1,"name":"Beranda","item":"https://tarifharga.com//"}},{{"@type":"ListItem","position":2,"name":"Promo","item":"{BASE}"}}]}}</script>
+<meta property="og:image" content="https://tarifharga.com/img/og-tarifharga.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{data['deskripsi_meta']}"><meta name="twitter:image" content="https://tarifharga.com/img/og-tarifharga.png">
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebPage","@id":"{BASE}#webpage","name":{json.dumps(data['judul'] + ' ' + data['judul_span'], ensure_ascii=False)},"url":"{BASE}","inLanguage":"id-ID","dateModified":"{dicek_iso}","description":{json.dumps(data['deskripsi_meta'], ensure_ascii=False)},"isPartOf":{{"@id":"https://tarifharga.com/#website"}}}}</script><script type="application/ld+json">{{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{{"@type":"ListItem","position":1,"name":"Beranda","item":"https://tarifharga.com/"}},{{"@type":"ListItem","position":2,"name":"Promo","item":"{BASE}"}}]}}</script>
 <style>{CSS.strip()}
 .pg2{{margin-top:24px}}
 </style>

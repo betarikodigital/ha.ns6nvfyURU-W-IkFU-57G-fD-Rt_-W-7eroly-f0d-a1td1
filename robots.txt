@@ -26,4 +26,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://tarifharga.com//sitemap.xml
+Sitemap: https://tarifharga.com/sitemap.xml

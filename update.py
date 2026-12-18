@@ -49,7 +49,7 @@ PAGE_CATEGORY = {
     "tarif-listrik": "listrik",
     "harga-lpg": "lpg",
     "tarif-tol": "tol",
-    "harga-iphone-second": "iphone",
+    "harga-iphone-bekas": "iphone",
     "umr": "umr",
 }
 # Halaman lain (index.html, kontak, tentang, privasi) -> tanggal terbaru.
@@ -390,7 +390,7 @@ def render_umr_blocks(umr: dict) -> dict:
             pos += 1
             items.append(
                 '{"@type":"ListItem","position":%d,"name":"%s %s %s: %s per bulan",'
-                '"url":"https://tarifharga.com//umr/#%s-%s"}' % (
+                '"url":"https://tarifharga.com/umr/#%s-%s"}' % (
                     pos, label, e.get("nama"), tahun, rupiah(int(round(float(e["harga"])))),
                     kind, e["id"]))
     itemlist = ('{"@context":"https://schema.org","@type":"ItemList",'
@@ -411,7 +411,7 @@ def render_umr_blocks(umr: dict) -> dict:
     if top_umk:
         desc_bits.append(f"UMK tertinggi {top_umk['nama']} {rupiah(top_umk['harga'])}")
     desc = (f"Per {short}: " + ", ".join(desc_bits) +
-            f". Daftar UMP 38 provinsi dan UMK kota besar, berlaku 1 Januari {tahun}.")
+            f". Daftar UMP 38 provinsi & UMK kota besar {tahun}.")
 
     return {
         "answer": answer,
@@ -839,7 +839,7 @@ def main():
             result = patch_sembako_sources(result)
 
         # 4b) BARU: halaman iPhone — regenerasi blok data var G dari data.json
-        if page == "harga-iphone-second":
+        if page == "harga-iphone-bekas":
             result = patch_iphone_page(result, new.get("iphone") or {})
 
         # 4c) BARU: halaman UMR + kartu cepat beranda — regenerasi dari data.json

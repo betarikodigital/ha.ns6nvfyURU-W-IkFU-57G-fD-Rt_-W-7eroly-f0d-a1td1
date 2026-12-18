@@ -28,7 +28,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-BASE = "https://tarifharga.com/"
+BASE = "https://tarifharga.com"
 
 # ----------------------------- Konfigurasi ---------------------------------
 
@@ -253,8 +253,19 @@ THEME_JS = ('<script>(function(){var d=document.querySelector(\'.top .date\');'
             '</script>')
 
 
+def clamp_desc(s: str, limit: int = 160) -> str:
+    """Jaga meta description <= limit karakter, potong di batas kata
+    supaya token harga (Rp...) tidak terbelah."""
+    s = " ".join(str(s).split())
+    if len(s) <= limit:
+        return s
+    cut = s[:limit].rsplit(" ", 1)[0].rstrip(" \u00b7,;-")
+    return cut + "\u2026"
+
+
 def page(title, desc, canonical, jsonld_list, body, tanggal_iso):
     """Cangkang HTML lengkap — desain meniru halaman kategori situs."""
+    desc = clamp_desc(desc)
     tgl = long_date(tanggal_iso)
     jsonld = "\n".join(
         f'<script type="application/ld+json">{j}</script>'
@@ -281,11 +292,11 @@ def page(title, desc, canonical, jsonld_list, body, tanggal_iso):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{canonical}">
-<meta property="og:image" content="https://tarifharga.com//img/og-tarifharga.png">
+<meta property="og:image" content="https://tarifharga.com/img/og-tarifharga.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
-<meta name="twitter:image" content="https://tarifharga.com//img/og-tarifharga.png">
+<meta name="twitter:image" content="https://tarifharga.com/img/og-tarifharga.png">
 {jsonld}
 <style>{CSS}</style>
 </head>

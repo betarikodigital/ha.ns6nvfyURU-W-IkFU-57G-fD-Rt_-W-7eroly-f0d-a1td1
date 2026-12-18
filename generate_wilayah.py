@@ -35,7 +35,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parent
-SITE = "https://tarifharga.com/"
+SITE = "https://tarifharga.com"
 
 WIB = timezone(timedelta(hours=7))
 NOW = datetime.now(WIB)
@@ -323,9 +323,20 @@ FOOTER_JS = """(function(){
 })();"""
 
 
+def clamp_desc(s: str, limit: int = 160) -> str:
+    """Jaga meta description <= limit karakter, potong di batas kata
+    supaya token harga (Rp...) tidak terbelah."""
+    s = " ".join(str(s).split())
+    if len(s) <= limit:
+        return s
+    cut = s[:limit].rsplit(" ", 1)[0].rstrip(" \u00b7,;-")
+    return cut + "\u2026"
+
+
 def build_page(*, title, desc, canonical, date_iso, jsonld, crumb, h1,
                body, og_title=None, og_desc=None):
     """Rakit satu halaman lengkap, gaya sama dengan halaman kategori."""
+    desc = clamp_desc(desc)
     d_long = long_date(date_iso)
     return f"""<!doctype html>
 <html lang="id">
