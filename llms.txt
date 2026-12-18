@@ -11,7 +11,7 @@
 - [Harga LPG](https://tarifharga.com/harga-lpg/): Harga LPG 3 kg subsidi, Bright Gas 5,5 kg, dan LPG 12 kg nonsubsidi per tabung.
 - [Tarif Listrik PLN](https://tarifharga.com/tarif-listrik/): Tarif listrik per kWh untuk 900 VA, 1.300 VA, 2.200 VA, dan simulasi token listrik.
 - [Tarif Tol](https://tarifharga.com/tarif-tol/): Tarif tol terbaru per ruas dan golongan kendaraan di seluruh Indonesia.
-- [Harga iPhone Bekas](https://tarifharga.com/harga-iphone-bekas/): Harga pasaran iPhone second semua tipe dan kapasitas.
+- [Harga iPhone Bekas](https://tarifharga.com/harga-iphone-second/): Harga pasaran iPhone second semua tipe dan kapasitas.
 - [Promo Minimarket](https://tarifharga.com/promo/): Jadwal promo minimarket dan supermarket Indonesia: JSM akhir pean, PTW Indomaret, PSM Alfamart, HAP dan RPM Alfamidi, promo weekday Superindo, Harga Heran Yogya, Tebus Murah Lottemart, dan katalog mingguan lain beserta kanal resminya.
 
 ## Halaman lain
