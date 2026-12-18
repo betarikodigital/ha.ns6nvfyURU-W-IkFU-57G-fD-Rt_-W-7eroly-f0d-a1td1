@@ -29,6 +29,7 @@ import json
 import re
 import shutil
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -71,14 +72,20 @@ def rp(n) -> str:
     return "Rp" + f"{int(round(float(n))):,}".replace(",", ".")
 
 
-def download(url: str, timeout: int = 30) -> str | None:
-    try:
-        req = Request(url, headers={"User-Agent": USER_AGENT})
-        with urlopen(req, timeout=timeout) as resp:
-            return resp.read().decode("utf-8", errors="ignore")
-    except (URLError, HTTPError, TimeoutError, Exception) as e:
-        print(f"  [GAGAL] {url} -> {e}")
-        return None
+def download(url: str, timeout: int = 30, tries: int = 3) -> str | None:
+    """Unduh URL dengan percobaan ulang (jeda 3s, 6s).
+    Sumber data eksternal (API PIHPS, tariftol.com) sering gagal sesaat —
+    retry menyelamatkan sebagian besar kegagalan harian."""
+    for attempt in range(1, tries + 1):
+        try:
+            req = Request(url, headers={"User-Agent": USER_AGENT})
+            with urlopen(req, timeout=timeout) as resp:
+                return resp.read().decode("utf-8", errors="ignore")
+        except (URLError, HTTPError, TimeoutError, Exception) as e:
+            print(f"  [GAGAL {attempt}/{tries}] {url} -> {e}")
+            if attempt < tries:
+                time.sleep(3 * attempt)
+    return None
 
 
 # ====================== PROVINSI: nama API/slug ======================
@@ -521,27 +528,61 @@ def write_page(path: Path, html: str) -> bool:
 
 # ====================== 1. SEMBAKO PER PROVINSI ======================
 
+def load_wilayah_cache() -> tuple[str, dict[str, dict[str, int]]] | None:
+    """Cache data terakhir dari fetch_sembako_wilayah.py (data-wilayah.json).
+    File itu hanya ditimpa saat fetch sukses, jadi selalu berisi data
+    "terakhir yang valid". Dipakai sebagai sumber cadangan."""
+    path = ROOT / "data-wilayah.json"
+    if not path.exists():
+        return None
+    try:
+        d = json.loads(path.read_text(encoding="utf-8"))
+        tanggal = valid_iso(d.get("tanggal")) or TODAY
+        provinsi = d.get("provinsi") or {}
+        out: dict[str, dict[str, int]] = {}
+        for nama, kom in provinsi.items():
+            if isinstance(kom, dict):
+                bersih = {k: int(v) for k, v in kom.items()
+                          if isinstance(v, (int, float)) and v > 0}
+                if bersih:
+                    out[nama] = bersih
+        if out:
+            return tanggal, out
+    except (json.JSONDecodeError, OSError, ValueError):
+        pass
+    return None
+
+
 def fetch_sembako_prov() -> tuple[str, dict[str, dict[str, int]]]:
-    """Ambil harga per provinsi dari API PIHPS (sama dengan fetch_sembako.py)."""
+    """Ambil harga per provinsi dari API PIHPS (sama dengan fetch_sembako.py).
+    Kalau API gagal / tidak mengandung data provinsi, jatuh ke cache
+    data-wilayah.json supaya halaman tetap terisi data terakhir yang valid."""
     raw = download(PANGAN_API)
-    if not raw:
-        raise RuntimeError("API PIHPS tidak bisa diakses")
-    payload = json.loads(raw)
-    tanggal = valid_iso(payload.get("tanggal")) or TODAY
-    id2key = {cid: key for key, _l, _s, _a, cid in KOMODITAS}
-    prov_data: dict[str, dict[str, int]] = {}
-    for item in payload.get("data", []):
-        key = id2key.get((item.get("komoditas") or {}).get("id"))
-        if not key:
-            continue
-        for h in item.get("harga", []):
-            w = h.get("wilayah") or {}
-            if w.get("level") == "provinsi" and w.get("nama"):
-                if isinstance(h.get("harga"), (int, float)) and h["harga"] > 0:
-                    prov_data.setdefault(w["nama"], {})[key] = int(h["harga"])
-    if not prov_data:
-        raise RuntimeError("API PIHPS tidak mengandung data provinsi")
-    return tanggal, prov_data
+    if raw:
+        try:
+            payload = json.loads(raw)
+        except json.JSONDecodeError:
+            payload = {}
+        tanggal = valid_iso(payload.get("tanggal")) or TODAY
+        id2key = {cid: key for key, _l, _s, _a, cid in KOMODITAS}
+        prov_data: dict[str, dict[str, int]] = {}
+        for item in payload.get("data", []):
+            key = id2key.get((item.get("komoditas") or {}).get("id"))
+            if not key:
+                continue
+            for h in item.get("harga", []):
+                w = h.get("wilayah") or {}
+                if w.get("level") == "provinsi" and w.get("nama"):
+                    if isinstance(h.get("harga"), (int, float)) and h["harga"] > 0:
+                        prov_data.setdefault(w["nama"], {})[key] = int(h["harga"])
+        if prov_data:
+            return tanggal, prov_data
+    cache = load_wilayah_cache()
+    if cache:
+        print(f"  [FALLBACK] API PIHPS gagal — pakai cache data-wilayah.json "
+              f"(data {cache[0]})")
+        return cache
+    raise RuntimeError("API PIHPS gagal & cache data-wilayah.json kosong")
 
 
 def gen_sembako(data: dict) -> None:
@@ -556,12 +597,27 @@ def gen_sembako(data: dict) -> None:
     if not nas:
         nas = data.get("harga") or {}
 
-    dlong, dshort = long_date(tanggal), short_date(tanggal)
-    provs = sorted(prov_data.keys())
+    # --- Fallback: lengkapi provinsi yang TIDAK dilaporkan API hari ini dengan
+    # data terakhir dari cache data-wilayah.json. Halaman tetap dibuat dengan
+    # tanggal masing-masing (jujur), dan tidak pernah dihapus.
+    merged: dict[str, tuple[str, dict[str, int]]] = {
+        p: (tanggal, harga) for p, harga in prov_data.items()}
+    cache = load_wilayah_cache()
+    if cache:
+        cache_tanggal, cache_prov = cache
+        for p, kom in cache_prov.items():
+            if p not in merged:
+                merged[p] = (cache_tanggal, kom)
+        if len(merged) > len(prov_data):
+            print(f"  [FALLBACK] +{len(merged) - len(prov_data)} provinsi "
+                  f"dilengkapi dari cache data-wilayah.json ({cache_tanggal})")
+
+    provs = sorted(merged.keys())
     written = 0
 
     for prov in provs:
-        harga = prov_data[prov]
+        tanggal_p, harga = merged[prov]
+        dlong, dshort = long_date(tanggal_p), short_date(tanggal_p)
         slug = prov_slug(prov)
         url = f"{SITE}/harga-sembako/{slug}/"
         path = ROOT / "harga-sembako" / slug / "index.html"
@@ -649,7 +705,7 @@ def gen_sembako(data: dict) -> None:
             "@context": "https://schema.org",
             "@graph": [
                 {"@type": "WebPage", "@id": f"{url}#webpage", "name": title,
-                 "url": url, "inLanguage": "id-ID", "dateModified": tanggal,
+                 "url": url, "inLanguage": "id-ID", "dateModified": tanggal_p,
                  "description": desc,
                  "isPartOf": {"@id": f"{SITE}/#website"}},
                 breadcrumb([("Beranda", f"{SITE}/"),
@@ -703,7 +759,7 @@ def gen_sembako(data: dict) -> None:
 {KATEGORI_LINKS}"""
 
         html = build_page(title=title, desc=desc, canonical=url,
-                          date_iso=tanggal, jsonld=jsonld, crumb=crumb,
+                          date_iso=tanggal_p, jsonld=jsonld, crumb=crumb,
                           h1=h1, body=body,
                           og_title=f"Harga Sembako Hari Ini di {judul_prov}")
         if write_page(path, html):
@@ -728,7 +784,7 @@ def gen_sembako(data: dict) -> None:
 <!-- WILAYAH:END -->"""
     patch_national("harga-sembako", block)
 
-    smap = {f"/harga-sembako/{prov_slug(p)}/": tanggal for p in provs}
+    smap = {f"/harga-sembako/{prov_slug(p)}/": merged[p][0] for p in provs}
     update_sitemap(smap)
 
 
@@ -1286,9 +1342,37 @@ def patch_national(cat_folder: str, block: str) -> None:
 
 # ====================== SITEMAP ======================
 
+def dedupe_sitemap(text: str) -> tuple[str, int]:
+    """Buang blok <url> yang <loc>-nya sama (pertahanankan yang pertama).
+
+    Duplikat tercipta bila lastmod lama memakai format ISO datetime
+    (mis. 2026-11-20T05:30:00+00:00) sehingga pola pencarian entri gagal
+    dan entri dianggap belum ada lalu ditambah lagi."""
+    head_end = text.find("  <url>")
+    if head_end < 0:
+        return text, 0
+    blocks = re.findall(r"  <url>.*?</url>\n?", text, flags=re.S)
+    seen: set[str] = set()
+    kept: list[str] = []
+    dupes = 0
+    for b in blocks:
+        m = re.search(r"<loc>([^<]+)</loc>", b)
+        if m:
+            if m.group(1) in seen:
+                dupes += 1
+                continue
+            seen.add(m.group(1))
+        kept.append(b)
+    if not dupes:
+        return text, 0
+    rebuilt = text[:head_end] + "".join(kept) + "</urlset>\n"
+    return rebuilt, dupes
+
+
 def update_sitemap(entries: dict[str, str]) -> None:
     """entries: path ('/harga-bbm/aceh/') -> tanggal ISO.
-    Tambah URL baru + segarkan lastmod. Entri lain tidak disentuh."""
+    Tambah URL baru + segarkan lastmod. Entri lain tidak disentuh.
+    Setiap kali dijalankan juga membuang entri duplikat (loc sama)."""
     path = ROOT / "sitemap.xml"
     if not path.exists():
         print("  [LEWATI] sitemap.xml tidak ditemukan")
@@ -1297,8 +1381,10 @@ def update_sitemap(entries: dict[str, str]) -> None:
     added = 0
     for p, iso in entries.items():
         loc = SITE + p
+        # [^<]+ (bukan [\d-]+) supaya tetap cocok walau lastmod lama
+        # memakai format ISO datetime — mencegah duplikat.
         pat = re.compile(
-            r"(<loc>" + re.escape(loc) + r"</loc>\s*<lastmod>)([\d-]+)(</lastmod>)")
+            r"(<loc>" + re.escape(loc) + r"</loc>\s*<lastmod>)([^<]+)(</lastmod>)")
         if pat.search(text):
             text = pat.sub(lambda m: m.group(1) + iso + m.group(3), text)
         else:
@@ -1307,35 +1393,31 @@ def update_sitemap(entries: dict[str, str]) -> None:
                     f"    <priority>0.6</priority>\n  </url>\n")
             text = text.replace("</urlset>", blok + "</urlset>")
             added += 1
+    text, dupes = dedupe_sitemap(text)
     path.write_text(text, encoding="utf-8")
-    print(f"  sitemap.xml: {len(entries)} URL wilayah · {added} baru ditambahkan")
+    extra = f" · {dupes} duplikat dibuang" if dupes else ""
+    print(f"  sitemap.xml: {len(entries)} URL wilayah · {added} baru ditambahkan{extra}")
 
 
 def cleanup_cat(cat_folder: str, valid_slugs: set) -> None:
-    """Hapus sub-folder kategori yang tidak lagi punya data + entri sitemapnya.
-    Halaman nasional (cat_folder/index.html) tidak disentuh."""
+    """KEBIJAKAN BARU: halaman TIDAK PERNAH dihapus.
+
+    Sumber data (API PIHPS / tariftol.com) sering hanya melaporkan sebagian
+    wilayah pada hari tertentu. Versi lama fungsi ini menghapus sub-halaman +
+    entri sitemap untuk wilayah yang tidak terdata, sehingga jumlah URL
+    sitemap naik-turun dan Google mendapati 404 — mengganggu pengindeksan.
+
+    Sekarang: halaman yang tidak ter-update hari ini TETAP dipertahankan
+    dengan data terakhirnya. Fungsi ini hanya melaporkan, tanpa menghapus."""
     base = ROOT / cat_folder
-    removed = []
-    if base.is_dir():
-        for child in sorted(base.iterdir()):
-            if child.is_dir() and child.name not in valid_slugs:
-                shutil.rmtree(child)
-                removed.append(child.name)
-    if not removed:
+    if not base.is_dir():
         return
-    sp = ROOT / "sitemap.xml"
-    if sp.exists():
-        text = sp.read_text(encoding="utf-8")
-        pref = SITE + "/" + cat_folder + "/"
-
-        def keep(m):
-            loc = m.group(1)
-            return "" if (loc.startswith(pref) and len(loc) > len(pref)) else m.group(0)
-
-        text = re.sub(r"  <url>\s*<loc>([^<]+)</loc>.*?</url>\n?", keep, text,
-                      flags=re.S)
-        sp.write_text(text, encoding="utf-8")
-    print(f"  {len(removed)} sub-halaman lama dibersihkan dari {cat_folder}/")
+    stale = [child.name for child in sorted(base.iterdir())
+             if child.is_dir() and child.name not in valid_slugs]
+    if stale:
+        daftar = ", ".join(stale[:8]) + (" …" if len(stale) > 8 else "")
+        print(f"  [JAGA] {len(stale)} halaman {cat_folder}/ tidak ter-update "
+              f"hari ini (data tidak tersedia) — TETAP dipertahankan: {daftar}")
 
 
 # ====================== MAIN ======================
