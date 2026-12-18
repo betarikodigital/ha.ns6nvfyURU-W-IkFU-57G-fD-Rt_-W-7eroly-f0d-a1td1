@@ -49,7 +49,7 @@ PAGE_CATEGORY = {
     "tarif-listrik": "listrik",
     "harga-lpg": "lpg",
     "tarif-tol": "tol",
-    "harga-iphone-bekas": "iphone",
+    "harga-iphone-second": "iphone",
     "umr": "umr",
 }
 # Halaman lain (index.html, kontak, tentang, privasi) -> tanggal terbaru.
@@ -839,7 +839,7 @@ def main():
             result = patch_sembako_sources(result)
 
         # 4b) BARU: halaman iPhone — regenerasi blok data var G dari data.json
-        if page == "harga-iphone-bekas":
+        if page == "harga-iphone-second":
             result = patch_iphone_page(result, new.get("iphone") or {})
 
         # 4c) BARU: halaman UMR + kartu cepat beranda — regenerasi dari data.json
