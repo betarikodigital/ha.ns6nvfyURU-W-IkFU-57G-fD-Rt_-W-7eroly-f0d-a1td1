@@ -196,6 +196,21 @@ body.idle #harga h1{margin-top:10px;margin-bottom:12px;font-size:24px;line-heigh
 .more{display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;border-top:1px solid var(--line);font-size:14px;font-weight:800;color:var(--leaf)}
 .more:active{background:var(--soft)}
 .more svg{width:16px;height:16px}
+
+/* ===== Daftar harga: 2 kolom ===== */
+.grp{background:none;box-shadow:none;border-radius:0;overflow:visible;display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.it{background:var(--surf);box-shadow:var(--sh);border-radius:14px;overflow:hidden}
+.it:not([hidden])~.it:not([hidden]){border-top:0}
+.it[open]{grid-column:1/-1}
+
+.rw{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:0;padding:12px 14px}
+.rw .n{padding-right:16px}
+.rw .n b{font-size:13px;font-weight:600;color:var(--mute)}
+.rw .n small{font-size:11.5px}
+.rw .p{justify-content:flex-start;font-size:18px;letter-spacing:-.02em}
+.rw .chev{position:absolute;top:12px;right:10px;width:14px;height:14px}
+
+.more{grid-column:1/-1;background:var(--surf);box-shadow:var(--sh);border-radius:14px;border-top:0}   
 </style>
 </head>
 <body class="idle" data-page="home" data-tab="harga">
