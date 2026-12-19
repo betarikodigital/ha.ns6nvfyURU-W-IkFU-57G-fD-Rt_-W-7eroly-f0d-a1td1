@@ -294,6 +294,19 @@ a.lr:active,button.lr:active{background:var(--soft)}
 .foot{font-size:12.5px;color:var(--mute);text-align:center;margin:16px 0 0}
 @media (min-width:380px){.tk b{font-size:17px}.rw .p{font-size:19px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* ringkasan: teks tanpa card */
+.hub .smr{background:none;box-shadow:none;border-radius:0;overflow:visible;margin:0 0 8px}
+.hub .smr>*+*{border-top:1px solid var(--line)}
+.hub .sr{display:block;padding:12px 4px}
+.hub .sr svg{display:none}
+.hub a.sr:active{background:none}
+.hub .sr b{font-size:14px;font-weight:700}
+.hub .sr .fg{font-size:13px}
+/* link hub: teks 2 kolom */
+.hub .links{display:block;column-count:2;column-gap:20px;margin:0 4px 14px}
+.hub .links a{display:block;break-inside:avoid;padding:6px 0;background:none;box-shadow:none;border-radius:0;font-size:13.5px;font-weight:600;color:var(--steel);border-bottom:1px solid var(--line)}
+.hub .links a:active{color:var(--leaf)}
+.hub .links a:last-child{color:var(--leaf);font-weight:700}
 </style>
 </head>
 <body class="idle" data-page="home" data-tab="harga">
@@ -310,7 +323,7 @@ a.lr:active,button.lr:active{background:var(--soft)}
 <div class="empty" id="none" hidden><p>Tidak ada hasil untuk pencarian Anda. Coba kata lain atau pilih:</p><div class="sg"><button type="button" data-sq="pertamax">Pertamax</button><button type="button" data-sq="antam">Antam</button><button type="button" data-sq="900 va">900 VA</button><button type="button" data-sq="kurs usd">Kurs USD</button><button type="button" data-sq="gas melon">Gas melon</button><button type="button" data-sq="iphone">iPhone bekas</button></div></div>
 <div class="hub" id="ringkas">
 <h3>Ringkasan harga hari ini</h3>
-<p class="sum">Per <span>19 Desember 2026</span>. Berikut angka kunci dari semua kategori di halaman ini beserta sumbernya. Ketuk baris untuk melihat daftar lengkap.</p>
+<p class="sum">Per <span>19 Desember 2026</span>. Berikut angka kunci dari semua kategori di halaman ini beserta sumbernya. Ketuk judul untuk melihat daftar lengkap.</p>
 
 <div class="smr">
   <a class="sr" href="/harga-bbm/"><span><b>BBM Pertamina · per liter</b><span class="fg">Pertalite <span>Rp10.000</span>, Pertamax <span>Rp15.950</span>, Pertamax Turbo <span>Rp19.600</span>, Dexlite <span>Rp23.700</span>, Pertamina Dex <span>Rp25.200</span>, Solar subsidi <span>Rp6.800</span>.</span><span class="sx">Sumber: Pertamina</span></span><svg aria-hidden="true"><use href="#ic-chev"/></svg></a>
