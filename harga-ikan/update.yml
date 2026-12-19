@@ -1,0 +1,77 @@
+name: Update harga
+
+on:
+  schedule:
+    - cron: "30 5 * * *"
+    - cron: "30 10 * * *"
+  push:
+    paths:
+      - data.json
+      - "*.html"
+      - "**/*.html"
+      - sitemap.xml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (SHA-256)
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git fetch origin "${{ github.ref_name }}"
+          git checkout -B "${{ github.ref_name }}" "origin/${{ github.ref_name }}"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # === Fetch data ===
+      - if: github.event_name != 'push'
+        run: python fetch_emas.py
+
+      - if: github.event_name != 'push'
+        run: python fetch_bbm.py || true
+
+      - if: github.event_name != 'push'
+        run: python fetch_kurs.py || true
+
+      - if: github.event_name != 'push'
+        run: python fetch_sembako.py || true
+
+      # BARU: harga ikan (SP2KP Kemendag + PIPP KKP + MI KKP + berita).
+      # Best-effort: kalau satu sumber gagal, data lama dipakai.
+      - if: github.event_name != 'push'
+        run: python fetch_ikan.py || true
+
+      - if: github.event_name != 'push'
+        run: python fetch_listrik.py || true
+
+      - if: github.event_name != 'push'
+        run: python fetch_lpg.py || true
+
+      - if: github.event_name != 'push'
+        run: python fetch_tol.py || true
+
+      - if: github.event_name != 'push'
+        run: python fetch_iphone.py || true
+
+      # BARU: generate halaman harga per wilayah (sembako 32 provinsi,
+      # BBM 40 wilayah, LPG 31 wilayah, tol 24 rute) + sitemap + link.
+      # Dijalankan di semua event (termasuk push) supaya halaman langsung
+      # ada begitu file di-upload. Idempotent: aman dijalankan berulang.
+      - run: python generate_wilayah.py || true
+
+      - run: python update.py
+
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Update harga"
+          git pull --rebase origin "${{ github.ref_name }}"
+          git push origin HEAD:"${{ github.ref_name }}"
