@@ -1,0 +1,75 @@
+{
+  "tanggal_dicek": "2026-12-20",
+  "catatan_harga": "Harga adalah indikasi pasar per 20 Desember 2026, bervariasi per wilayah, kanal pembelian, dan promo. Harga resmi terbaru selalu cek kanal resmi operator.",
+  "paket_rumah": {
+    "internet_rakyat": { "nama": "Internet Rakyat 100 Mbps Unlimited", "harga": 100000, "satuan": "per bulan", "note": "unlimited, gratis modem & instalasi, area terbatas" },
+    "indihome_20": { "nama": "IndiHome 20 Mbps", "harga": 170000, "harga_max": 200000, "satuan": "per bulan", "note": "harga bervariasi per wilayah; promo internet-only bisa lebih murah" },
+    "indihome_30": { "nama": "IndiHome 30 Mbps", "harga": 215000, "satuan": "per bulan", "note": "umumnya bonus kuota Telkomsel 30 GB" },
+    "indihome_50": { "nama": "IndiHome 50 Mbps", "harga": 270000, "satuan": "per bulan", "note": "promo migrasi bisa Rp177.000-an" },
+    "indihome_75": { "nama": "IndiHome 75 Mbps", "harga": 285000, "satuan": "per bulan" },
+    "indihome_100": { "nama": "IndiHome 100 Mbps", "harga": 325000, "satuan": "per bulan", "note": "tersedia hingga 300 Mbps di area tertentu" },
+    "orbit_100gb": { "nama": "Orbit Telkomsel 100 GB/bulan", "harga": 65000, "satuan": "per bulan", "note": "harga promo dari Rp130.000" },
+    "orbit_rumah": { "nama": "Orbit Rumah hingga 52 GB", "harga": 66000, "satuan": "7-30 hari", "note": "kuota khusus rumah" },
+    "orbit_modem": { "nama": "Modem Orbit X1 + 150 GB (6 bulan)", "harga": 395000, "satuan": "sekali bayar", "note": "harga promo" },
+    "biznet_25": { "nama": "Biznet Home 25 Mbps", "harga": 250000, "satuan": "per bulan", "approx": true },
+    "biznet_50": { "nama": "Biznet Home 50 Mbps", "harga": 300000, "satuan": "per bulan", "approx": true },
+    "biznet_100": { "nama": "Biznet Home 100 Mbps", "harga": 350000, "satuan": "per bulan", "approx": true },
+    "firstmedia_25": { "nama": "First Media 25 Mbps", "harga": 283000, "satuan": "per bulan", "approx": true, "note": "bervariasi per area, sering ada promo bundling TV" },
+    "firstmedia_50": { "nama": "First Media 50 Mbps", "harga": 326000, "satuan": "per bulan", "approx": true },
+    "myrepublic_50": { "nama": "MyRepublic 50 Mbps", "harga": 200000, "satuan": "per bulan", "approx": true },
+    "myrepublic_100": { "nama": "MyRepublic 100 Mbps", "harga": 250000, "satuan": "per bulan", "approx": true },
+    "mncplay_100": { "nama": "MNC Play mulai 100 Mbps", "harga": 150000, "satuan": "per bulan", "approx": true, "note": "area terbatas" },
+    "cbn_25": { "nama": "CBN mulai 25 Mbps", "harga": 200000, "satuan": "per bulan", "approx": true },
+    "xlsatu": { "nama": "XL SATU (hingga 250 Mbps)", "harga": 0, "satuan": "per bulan", "note": "harga per area, hubungi XL" }
+  },
+  "paket_seluler": {
+    "tsel_combosakti": { "nama": "Telkomsel Combo SAKTI 15 GB + 10 GB app", "harga": 62000, "satuan": "30 hari", "note": "+75 menit nelpon + 400 SMS" },
+    "tsel_combosakti_unlimited": { "nama": "Telkomsel Combo SAKTI Unlimited 23 GB", "harga": 62000, "satuan": "30 hari" },
+    "tsel_omg": { "nama": "Telkomsel OMG! bulanan", "harga": 60000, "harga_max": 150000, "satuan": "30 hari", "note": "kuota utama + aplikasi" },
+    "tsel_bulanan_murah": { "nama": "Telkomsel bulanan murah", "harga": 30000, "satuan": "30 hari", "note": "paket dasar MyTelkomsel" },
+    "tsel_harian": { "nama": "Telkomsel harian/mingguan", "harga": 10000, "satuan": "mulai", "note": "kuota kecil, nelpon & SMS" },
+    "tsel_maxstream": { "nama": "MaxStream (video)", "harga": 10000, "satuan": "mulai", "note": "kuota nonton video/Vidio" },
+    "tsel_roaming": { "nama": "Roaming Telkomsel (RoLi)", "harga": 10000, "satuan": "mulai", "note": "paket data roaming ke luar negeri" },
+    "byu": { "nama": "by.U (Telkomsel digital)", "harga": 30000, "satuan": "mulai", "note": "beli & kelola via aplikasi by.U" },
+    "tsel_halo": { "nama": "Telkomsel Halo (pascabayar)", "harga": 100000, "satuan": "mulai per bulan", "note": "Halo Unlimited+ dengan kuota besar" },
+    "xl_xtra_hot": { "nama": "XL Xtra Combo Hot Promo 10 GB", "harga": 27000, "satuan": "28 hari" },
+    "xl_xtra_yt": { "nama": "XL Xtra Combo 5 GB + 10 GB YouTube", "harga": 58675, "satuan": "28 hari" },
+    "xl_prioritas": { "nama": "XL Prioritas Unlimited 6 bulan", "harga": 627000, "satuan": "6 bulan", "note": "promo dari Rp1.200.000" },
+    "axis_akrab": { "nama": "AXIS Akrab 38-105 GB", "harga": 69000, "satuan": "28 hari" },
+    "im3_freedom_1gb": { "nama": "IM3 Freedom Internet 1 GB", "harga": 8000, "satuan": "2 hari" },
+    "im3_freedom_25gb": { "nama": "IM3 Freedom 2,5 GB", "harga": 15000, "satuan": "5 hari" },
+    "im3_freedom_20gb": { "nama": "IM3 Freedom Combo 20 GB", "harga": 72000, "satuan": "30 hari" },
+    "im3_freedom_150gb": { "nama": "IM3 Freedom Internet 150 GB", "harga": 96000, "satuan": "28 hari", "note": "harga promo (normal Rp129.000)" },
+    "im3_unlimited_20": { "nama": "IM3 Freedom Unlimited 20 GB (3+17 GB apps)", "harga": 81700, "satuan": "30 hari" },
+    "tri_bulanan": { "nama": "Tri bulanan 1-33 GB", "harga": 32500, "satuan": "30 hari" },
+    "tri_unlimited": { "nama": "Tri Unlimited bulanan", "harga": 104500, "satuan": "30 hari", "approx": true },
+    "tri_500gb": { "nama": "Tri 500 GB Monthly Unlimited", "harga": 245000, "satuan": "30 hari" },
+    "tri_harian": { "nama": "Tri harian", "harga": 9000, "satuan": "1 hari", "note": "Happy/AON mulai Rp8.999" },
+    "smartfren_unl_harian": { "nama": "Smartfren Unlimited 5 GB/hari (3 hari)", "harga": 21000, "satuan": "3 hari", "note": "kecepatan 5 Mbps setelah FUP" },
+    "smartfren_32gb": { "nama": "Smartfren Kuota Exclusive 32 GB", "harga": 50000, "satuan": "30 hari", "approx": true },
+    "smartfren_mulai": { "nama": "Smartfren mulai", "harga": 10900, "satuan": "mulai", "note": "paket termurah di kanal resmi" }
+  },
+  "harga_kartu": {
+    "telkomsel": { "harga": 5000, "harga_max": 15000, "note": "harga perdana di konter bervariasi per wilayah" },
+    "byu": { "harga": 5000 },
+    "xl": { "harga": 5000 },
+    "axis": { "harga": 5000 },
+    "indosat": { "harga": 5000 },
+    "tri": { "harga": 5000 },
+    "smartfren": { "harga": 5000 }
+  },
+  "sumber": [
+    "Kanal resmi operator (Telkomsel/MyTelkomsel, Orbit, XL/AXIS, Indosat IM3, Tri, Smartfren, IndiHome, Biznet, First Media, MyRepublic, MNC Play, CBN)",
+    "Harga agregator & marketplace terverifikasi (Desember 2026)"
+  ],
+  "api": {
+    "tersedia": false,
+    "status": "Sudah diuji 20 Desember 2026: tidak ada API publik resmi untuk harga paket internet. Endpoint yang diuji tidak dapat diakses atau bukan JSON publik.",
+    "kandidat_diuji": [
+      "https://api.indihome.co.id (tidak dapat dihubungkan)",
+      "https://api.xl.co.id (tidak dapat dihubungkan)",
+      "https://orbit.telkomsel.com (tidak dapat dihubungkan)",
+      "https://www.firstmedia.com (tidak dapat dihubungkan)"
+    ]
+  }
+}
