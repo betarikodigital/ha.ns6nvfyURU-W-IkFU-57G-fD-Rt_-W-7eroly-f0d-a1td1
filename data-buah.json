@@ -1,0 +1,980 @@
+{
+  "meta": {
+    "tanggal": "20 Desember 2026",
+    "bulan": "Desember 2026",
+    "date_modified": "2026-12-20",
+    "jenis_default": "Kisaran harga pasar & ritel",
+    "sumber": "pasar & ritel online",
+    "sorot": [
+      "jeruk-santang",
+      "apel-fuji",
+      "buah-naga"
+    ],
+    "top": [
+      "jeruk-santang",
+      "jeruk-sunkist",
+      "apel-fuji",
+      "alpukat-mentega",
+      "durian-montong",
+      "kurma-sukari",
+      "buah-naga",
+      "mangga-harum-manis",
+      "pisang-ambon",
+      "semangka"
+    ]
+  },
+  "kategori": [
+    {
+      "judul": "Jeruk & sitrus",
+      "warna": "#FF6B2E",
+      "catatan": "Panen raya akhir tahun · harga terbaik musim ini",
+      "items": [
+        {
+          "id": "jeruk-santang",
+          "nama": "Jeruk santang/mandarin",
+          "sub": "Musim panen raya · akhir tahun",
+          "harga_min": 25000,
+          "harga_max": 40000,
+          "satuan": "per kg",
+          "desc": "Kisaran harga jeruk santang/mandarin di pasar dan toko buah Desember 2026. Keranjang grosir isi 5 kg sekitar Rp190.000 (≈Rp38.000/kg). Harga biasanya naik menjelang Natal–tahun baru dan Imlek. Jenis ponkam dan satsuma satu keluarga dengan santang.",
+          "singkat": "Jeruk santang"
+        },
+        {
+          "id": "jeruk-sunkist",
+          "nama": "Jeruk sunkist/valencia",
+          "sub": "Impor · grade menentukan harga",
+          "harga_min": 25000,
+          "harga_max": 55000,
+          "satuan": "per kg",
+          "desc": "Di ritel online Desember 2026 jeruk sunkist biasa dijual Rp25.000–Rp35.000/kg, grade Mesir/Australia sekitar Rp55.000/kg. Update penjual buah 20 Desember 2026 memasang sunkist sekitar Rp45.000/kg; keranjang (krj) lebih murah per kilonya.",
+          "singkat": "Jeruk sunkist"
+        },
+        {
+          "id": "jeruk-nipis",
+          "nama": "Jeruk nipis & limau",
+          "sub": "Lokal · fluktuatif sesuai pasokan",
+          "harga_min": 10000,
+          "harga_max": 30000,
+          "satuan": "per kg",
+          "desc": "Harga normal jeruk nipis/limau di pasar Rp10.000–Rp15.000/kg, tetapi bisa menembus Rp30.000/kg saat pasokan menipis (Desember 2026). Jeruk nipis organik sekitar Rp15.000/kg."
+        },
+        {
+          "id": "jeruk-lemon",
+          "nama": "Lemon impor",
+          "sub": "Impor (USA/Australia)",
+          "harga_min": 40000,
+          "harga_max": 70000,
+          "satuan": "per kg",
+          "desc": "Lemon import di ritel online Desember 2026 sekitar Rp40.000–Rp70.000 per kg tergantung asal (USA/Australia). Jauh lebih mahal dari jeruk nipis lokal."
+        },
+        {
+          "id": "jeruk-medan",
+          "nama": "Jeruk medan/brastagi",
+          "sub": "Lokal Sumatera Utara",
+          "harga_min": 20000,
+          "harga_max": 50000,
+          "satuan": "per kg",
+          "desc": "Harga jeruk Medan terkoreksi menjadi sekitar Rp20.000/kg pada 18 Desember 2026. Di ritel online, jeruk brastagi grade besar dijual Rp35.000–Rp50.000/kg."
+        },
+        {
+          "id": "jeruk-keprok",
+          "nama": "Jeruk keprok",
+          "sub": "Lokal · panen raya menekan harga",
+          "harga_min": 8000,
+          "harga_max": 20000,
+          "satuan": "per kg",
+          "desc": "Saat musimnya, jeruk keprok dari kebun (Malang/Semboro) dijual mulai Rp8.000–Rp15.000/kg. Harga ritel normal Rp12.000–Rp20.000/kg (Desember 2026)."
+        },
+        {
+          "id": "jeruk-bali",
+          "nama": "Jeruk bali/pomelo",
+          "sub": "Lokal & impor",
+          "harga_min": 15000,
+          "harga_max": 35000,
+          "satuan": "per kg",
+          "desc": "Jeruk bali grosir sekitar Rp10.000/kg; di ritel online dijual per buah 600–1.250 gram sekitar Rp21.000–Rp61.000 (Desember 2026). Jeruk bali merah madu biasanya paling dicari."
+        },
+        {
+          "id": "jeruk-baby",
+          "nama": "Jeruk baby & keprok mini",
+          "sub": "Lokal · premium impor lebih mahal",
+          "harga_min": 10000,
+          "harga_max": 30000,
+          "satuan": "per kg",
+          "desc": "Jeruk baby (keprok/siam ukuran kecil) mengikuti harga jeruk keprok, sekitar Rp10.000–Rp30.000/kg saat panen raya. Jeruk premium sejenis seperti dekopon, kumquat (kingkit/nagami), dan sumo dijual jauh di atas harga jeruk lokal."
+        }
+      ]
+    },
+    {
+      "judul": "Apel & pir",
+      "warna": "#E5484D",
+      "catatan": "Impor & lokal Malang · ukuran menentukan harga",
+      "items": [
+        {
+          "id": "apel-fuji",
+          "nama": "Apel fuji",
+          "sub": "Impor · ukuran menentukan harga",
+          "harga_min": 30000,
+          "harga_max": 50000,
+          "satuan": "per kg",
+          "desc": "Kisaran ritel apel fuji Desember 2026: promo toko buah Bali Rp29.900/kg, penjual buah umumnya Rp45.000/kg, rata-rata ritel nasional sekitar Rp48.700/kg. Apel premium seperti envy jumbo bisa di atas Rp100.000/kg."
+        },
+        {
+          "id": "apel-merah",
+          "nama": "Apel merah (washington/gala)",
+          "sub": "Impor",
+          "harga_min": 30000,
+          "harga_max": 55000,
+          "satuan": "per kg",
+          "desc": "Di toko apel (Desember 2026) apel merah sekitar Rp55.000/kg, sementara apel fuji sekitar Rp35.000/kg. Kisaran ritel apel merah washington/red delicious/royal gala umumnya Rp30.000–Rp55.000 per kg."
+        },
+        {
+          "id": "apel-anna",
+          "nama": "Apel anna",
+          "sub": "Lokal (Batu-Malang)",
+          "harga_min": 12000,
+          "harga_max": 30000,
+          "satuan": "per kg",
+          "desc": "Apel anna khas Kota Batu: grade besar sekitar Rp21.000–Rp26.000/kg, mini mulai Rp8.500–Rp16.850/kg, dan harga kebun bisa Rp12.000/kg (Desember 2026)."
+        },
+        {
+          "id": "apel-manalagi",
+          "nama": "Apel manalagi",
+          "sub": "Lokal (Batu-Malang)",
+          "harga_min": 10000,
+          "harga_max": 30000,
+          "satuan": "per kg",
+          "desc": "Apel manalagi mini untuk jus mulai Rp8.500/kg, grade tanggung–besar sekitar Rp26.000–Rp30.000/kg (Desember 2026). Di ritel premium bisa tercatat hingga Rp55.000/kg. Apel putsa dan umbel satu keluarga apel lokal Batu."
+        },
+        {
+          "id": "apel-hijau",
+          "nama": "Apel hijau (granny smith)",
+          "sub": "Impor",
+          "harga_min": 25000,
+          "harga_max": 55000,
+          "satuan": "per kg",
+          "desc": "Apel hijau granny smith impor di ritel online Desember 2026 sekitar Rp30.000–Rp69.000 per kg; varietas Tiongkok lebih murah, sekitar Rp25.000–Rp45.000/kg."
+        },
+        {
+          "id": "apel-premium",
+          "nama": "Apel premium (envy/pink lady/rockit)",
+          "sub": "Impor premium",
+          "harga_min": 45000,
+          "harga_max": 90000,
+          "satuan": "per kg",
+          "desc": "Apel envy USA sekitar Rp37.000–Rp90.000/kg; pink lady New Zealand sekitar Rp45.000–Rp87.000/kg (Desember 2026). Apel rockit dan wanglin dijual per pack premium dengan harga per kg di atas kisaran ini."
+        },
+        {
+          "id": "pir",
+          "nama": "Pir",
+          "sub": "Impor",
+          "harga_min": 19000,
+          "harga_max": 30000,
+          "satuan": "per kg",
+          "desc": "Kisaran pir impor di ritel Desember 2026: pir sweet promo sekitar Rp18.900/kg, pir century sekitar Rp28.000/kg, pear ya lie per dus lebih hemat."
+        }
+      ]
+    },
+    {
+      "judul": "Alpukat",
+      "warna": "#46A758",
+      "catatan": "Lokal · varietas menentukan harga",
+      "items": [
+        {
+          "id": "alpukat-mentega",
+          "nama": "Alpukat mentega",
+          "sub": "Lokal · grade super",
+          "harga_min": 23000,
+          "harga_max": 35000,
+          "satuan": "per kg",
+          "desc": "Alpukat mentega grade super (1 kg isi 4–5 buah) sekitar Rp23.000 di pasar, Rp25.900–Rp31.700 di ritel online, hingga Rp35.000 untuk varietas premium (Desember 2026)."
+        },
+        {
+          "id": "alpukat-miki",
+          "nama": "Alpukat miki",
+          "sub": "Lokal Jawa Barat",
+          "harga_min": 20000,
+          "harga_max": 35000,
+          "satuan": "per kg",
+          "desc": "Di marketplace Desember 2026 alpukat miki dijual Rp20.000–Rp30.000/kg (isi 3–4 buah); di sentra seperti Kediri bisa Rp13.000/kg. Grade premium seperti cipedak bisa Rp65.000/kg."
+        },
+        {
+          "id": "alpukat-hass",
+          "nama": "Alpukat hass",
+          "sub": "Lokal & impor New Zealand",
+          "harga_min": 145000,
+          "harga_max": 220000,
+          "satuan": "per kg",
+          "desc": "Alpukat hass lokal di ritel online Rp145.000–Rp199.000/kg; hass impor New Zealand sekitar Rp219.000/kg (Desember 2026). Hass premium Sembalun tercatat hingga Rp250.000–Rp280.000/kg."
+        },
+        {
+          "id": "alpukat-kendil",
+          "nama": "Alpukat kendil (markus)",
+          "sub": "Lokal · ukuran jumbo",
+          "harga_min": 21000,
+          "harga_max": 65000,
+          "satuan": "per kg",
+          "desc": "Grosir kendil/markus di Yogyakarta sekitar Rp21.000–Rp24.000/kg; di ritel online Rp30.000–Rp67.000/kg tergantung ukuran buah (Desember 2026)."
+        },
+        {
+          "id": "alpukat-aligator",
+          "nama": "Alpukat aligator",
+          "sub": "Lokal · buah panjang jumbo",
+          "harga_min": 20000,
+          "harga_max": 50000,
+          "satuan": "per kg",
+          "desc": "Alpukat aligator jumbo dijual Rp20.000–Rp49.000/kg di marketplace; harga toko sekitar Rp23.000/kg (Desember 2026). Markus dan pluwang satu keluarga dengannya."
+        }
+      ]
+    },
+    {
+      "judul": "Durian",
+      "warna": "#D9A400",
+      "catatan": "Buah premium · grade & garansi menentukan harga",
+      "items": [
+        {
+          "id": "durian-montong",
+          "nama": "Durian montong",
+          "sub": "Buah premium · bergerak cepat",
+          "harga_min": 75000,
+          "harga_max": 90000,
+          "satuan": "per kg",
+          "desc": "Harga durian montong per kg di penjual buah Desember 2026: promo Rp75.900/kg, harga umum Rp80.000–Rp87.000/kg di Jawa Timur dan Bali. Durian lokal biasanya lebih murah, sekitar Rp55.000–Rp65.000/kg."
+        },
+        {
+          "id": "durian-bawor",
+          "nama": "Durian bawor",
+          "sub": "Lokal Banyumas · premium",
+          "harga_min": 80000,
+          "harga_max": 150000,
+          "satuan": "per kg",
+          "desc": "Durian bawor Banyumas umumnya Rp80.000–Rp90.000/kg di penjual langsung (Desember 2026). Grade kendoan/jatuh bergaransi bisa Rp230.000/kg dan buah utuh premium dijual ratusan ribu per buah."
+        },
+        {
+          "id": "durian-duri-hitam",
+          "nama": "Durian duri hitam (black thorn)",
+          "sub": "Impor & lokal · premium",
+          "harga_min": 230000,
+          "harga_max": 650000,
+          "satuan": "per kg",
+          "desc": "Harga pasaran blackthorn utuh Rp400.000–Rp650.000/kg; di tingkat pengecer sekitar Rp230.000–Rp250.000/kg (September 2026). Kemasan kupas beku lebih murah, Rp150.000–Rp400.000/kg."
+        },
+        {
+          "id": "durian-musang-king",
+          "nama": "Durian musang king",
+          "sub": "Malaysia/lokal · super premium",
+          "harga_min": 175000,
+          "harga_max": 500000,
+          "satuan": "per kg",
+          "desc": "Musang king di Indonesia dijual mulai Rp175.000–Rp500.000/kg; Malaysia premium utuh di marketplace tercatat Rp760.000–Rp1.290.000/kg (Desember 2026)."
+        }
+      ]
+    },
+    {
+      "judul": "Kurma",
+      "warna": "#B56A2B",
+      "catatan": "Impor Timur Tengah · naik jelang Ramadan",
+      "items": [
+        {
+          "id": "kurma-sukari",
+          "nama": "Kurma sukari",
+          "sub": "Arab Saudi · paling populer",
+          "harga_min": 45000,
+          "harga_max": 120000,
+          "satuan": "per kg",
+          "desc": "Kurma sukari dijual mulai Rp45.000–Rp47.000/kg untuk grade biasa; premium Libya/Raja hingga Rp119.600/kg (Desember 2026)."
+        },
+        {
+          "id": "kurma-ajwa",
+          "nama": "Kurma ajwa",
+          "sub": "Madinah · kurma nabi",
+          "harga_min": 85000,
+          "harga_max": 250000,
+          "satuan": "per kg",
+          "desc": "Kurma ajwa grade A sekitar Rp84.000–Rp109.000/kg; ajwa premium asli Madinah Rp126.000–Rp232.000/kg (Desember 2026)."
+        },
+        {
+          "id": "kurma-medjool",
+          "nama": "Kurma medjool",
+          "sub": "Palestina/USA · jumbo",
+          "harga_min": 170000,
+          "harga_max": 400000,
+          "satuan": "per kg",
+          "desc": "Medjool Palestina jumbo sekitar Rp190.000–Rp320.000/kg; kemasan premium USA bisa Rp575.000/kg (Desember 2026). Medjool termasuk kurma termahal dunia."
+        },
+        {
+          "id": "kurma-lainnya",
+          "nama": "Kurma lain (barhi/khalas/palm fruit)",
+          "sub": "Impor · beragam grade",
+          "harga_min": 35000,
+          "harga_max": 100000,
+          "satuan": "per kg",
+          "desc": "Kurma murah/palm fruit sekitar Rp35.000–Rp66.000/kg; kurma barhi muda dan khalas premium umumnya Rp50.000–Rp100.000/kg (Desember 2026)."
+        }
+      ]
+    },
+    {
+      "judul": "Mangga",
+      "warna": "#F5A524",
+      "catatan": "Musiman · varietas menentukan harga",
+      "items": [
+        {
+          "id": "mangga-harum-manis",
+          "nama": "Mangga harum manis",
+          "sub": "Musiman",
+          "harga_min": 15000,
+          "harga_max": 30000,
+          "satuan": "per kg",
+          "desc": "Di pasar tradisional sekitar Rp13.000–Rp22.000/kg; di ritel online sekitar Rp28.500/kg (Desember 2026). Mangga irwin dan mangga madu biasanya sedikit lebih mahal dari harum manis biasa."
+        },
+        {
+          "id": "mangga-irwin",
+          "nama": "Mangga irwin",
+          "sub": "Lokal Jawa · warna merah premium",
+          "harga_min": 25000,
+          "harga_max": 90000,
+          "satuan": "per kg",
+          "desc": "Mangga irwin grade biasa Rp21.500–Rp37.000/kg (setara harga supermarket Rp3.700/100 gram); lokal super di marketplace hingga Rp85.000–Rp90.000/kg (Desember 2026)."
+        },
+        {
+          "id": "mangga-kiojay",
+          "nama": "Mangga kiojay",
+          "sub": "Impor Thailand & lokal",
+          "harga_min": 17000,
+          "harga_max": 45000,
+          "satuan": "per kg",
+          "desc": "Mangga kiojay (kiyo jae) di marketplace sekitar Rp17.000–Rp45.000/kg tergantung grade dan asal buah (Desember 2026)."
+        },
+        {
+          "id": "mangga-gedong-gincu",
+          "nama": "Mangga gedong gincu",
+          "sub": "Lokal Indramayu · premium",
+          "harga_min": 30000,
+          "harga_max": 90000,
+          "satuan": "per kg",
+          "desc": "Gedong gincu grade biasa sekitar Rp29.000–Rp45.000/kg; grade super/premium Rp85.000–Rp94.500/kg (Desember 2026)."
+        },
+        {
+          "id": "mangga-cengkir",
+          "nama": "Mangga cengkir",
+          "sub": "Lokal Indramayu",
+          "harga_min": 27000,
+          "harga_max": 45000,
+          "satuan": "per kg",
+          "desc": "Mangga cengkir Indramayu di ritel online Rp27.000–Rp45.000/kg; grosir Bandung sekitar Rp31.500/kg (Desember 2026)."
+        },
+        {
+          "id": "mangga-lainnya",
+          "nama": "Mangga lain (mahatir/kweni/malibu)",
+          "sub": "Varietas baru & langka",
+          "harga_min": 15000,
+          "harga_max": 50000,
+          "satuan": "per kg",
+          "desc": "Varietas baru seperti mahatir (Indramayu), malibu, klonal 21, dan alphonso dijual premium di marketplace; kweni musiman jauh lebih murah. Kisaran mengikuti mangga lokal–premium; varietas super bisa menyamai gincu premium Rp90.000/kg (Desember 2026)."
+        }
+      ]
+    },
+    {
+      "judul": "Pisang",
+      "warna": "#EAB308",
+      "catatan": "Lokal · dijual per kg atau per sisir",
+      "items": [
+        {
+          "id": "pisang-ambon",
+          "nama": "Pisang ambon",
+          "sub": "Lokal · grade A",
+          "harga_min": 25000,
+          "harga_max": 35000,
+          "satuan": "per kg",
+          "desc": "Kisaran pisang ambon grade A di pasar dan ritel Desember 2026. Pisang kepok biasanya lebih murah; pisang kemasan merek (mis. Sunpride) dijual per pack dengan harga tetap."
+        },
+        {
+          "id": "pisang-kepok",
+          "nama": "Pisang kepok",
+          "sub": "Lokal · untuk olahan goreng",
+          "harga_min": 12000,
+          "harga_max": 20000,
+          "satuan": "per kg",
+          "desc": "Pisang kepok di pasar Rp12.000–Rp15.000/kg (Desember 2026); per sisir sekitar Rp24.000–Rp28.500 di ritel online."
+        },
+        {
+          "id": "pisang-cavendish",
+          "nama": "Pisang cavendish (sunpride)",
+          "sub": "Lokal · merek kemasan",
+          "harga_min": 23000,
+          "harga_max": 47000,
+          "satuan": "per kg",
+          "desc": "Pisang cavendish merek Sunpride di ritel Rp25.000–Rp47.000/kg; harga grosir sekitar Rp27.500/kg (Desember 2026)."
+        },
+        {
+          "id": "pisang-raja",
+          "nama": "Pisang raja",
+          "sub": "Lokal · manis wangi",
+          "harga_min": 13000,
+          "harga_max": 30000,
+          "satuan": "per kg",
+          "desc": "Pisang raja bulu Rp13.000–Rp25.500/kg di ritel online; harga kebun sekitar Rp11.000/kg. Per sisir Rp25.000–Rp40.000 (Desember 2026)."
+        },
+        {
+          "id": "pisang-tanduk",
+          "nama": "Pisang tanduk",
+          "sub": "Lokal · buah besar untuk olahan",
+          "harga_min": 9000,
+          "harga_max": 26000,
+          "satuan": "per kg",
+          "desc": "Pisang tanduk mulai Rp9.000/kg di petani; ritel online Rp18.000–Rp26.000/kg (Desember 2026)."
+        },
+        {
+          "id": "pisang-mas",
+          "nama": "Pisang mas",
+          "sub": "Lokal · dijual per sisir",
+          "harga_min": 25000,
+          "harga_max": 35000,
+          "satuan": "per sisir",
+          "desc": "Pisang mas di ritel online Rp28.600–Rp34.600 per sisir; grosir pasar sekitar Rp11.500 per lirang (Desember 2026)."
+        },
+        {
+          "id": "pisang-lainnya",
+          "nama": "Pisang langka (ungu/badak/blue java)",
+          "sub": "Langka · dijual marketplace",
+          "harga_min": 20000,
+          "harga_max": 50000,
+          "satuan": "per kg",
+          "desc": "Jenis langka seperti pisang ungu, pisang badak, blue java, dan pisang apel dijual premium online, umumnya di atas harga pisang ambon (Rp25.000–Rp35.000/kg) (Desember 2026)."
+        }
+      ]
+    },
+    {
+      "judul": "Melon & semangka",
+      "warna": "#37B26C",
+      "catatan": "Lokal · tersedia sepanjang tahun",
+      "items": [
+        {
+          "id": "melon",
+          "nama": "Melon",
+          "sub": "Lokal",
+          "harga_min": 10000,
+          "harga_max": 15000,
+          "satuan": "per kg",
+          "desc": "Harga melon di toko buah sekitar Rp13.000/kg (per 18 Desember 2026). Melon golden dan jade premium sedikit lebih mahal dari melon biasa."
+        },
+        {
+          "id": "melon-golden",
+          "nama": "Melon golden",
+          "sub": "Lokal · premium",
+          "harga_min": 15000,
+          "harga_max": 35000,
+          "satuan": "per kg",
+          "desc": "Melon golden di tingkat pengepul sekitar Rp18.000/kg; golden premium hingga Rp35.000/kg (Desember 2026)."
+        },
+        {
+          "id": "melon-madu",
+          "nama": "Melon madu & blewah",
+          "sub": "Lokal musiman",
+          "harga_min": 15000,
+          "harga_max": 35000,
+          "satuan": "per kg",
+          "desc": "Blewah madu dan melon pertiwi di pengepul sekitar Rp15.000/kg; blewah ukuran 1–2 kg di ritel mulai Rp37.900 per buah (Desember 2026)."
+        },
+        {
+          "id": "semangka",
+          "nama": "Semangka merah",
+          "sub": "Lokal",
+          "harga_min": 9000,
+          "harga_max": 15000,
+          "satuan": "per kg",
+          "desc": "Semangka merah di grosir sekitar Rp12.000/kg; di toko buah bisa Rp9.000/kg (per 18 Desember 2026). Semangka tanpa biji sedikit lebih mahal."
+        }
+      ]
+    },
+    {
+      "judul": "Buah lokal populer",
+      "warna": "#E85D75",
+      "catatan": "Buah segar paling banyak dicari",
+      "items": [
+        {
+          "id": "buah-naga",
+          "nama": "Buah naga merah",
+          "sub": "Lokal · tersedia sepanjang tahun",
+          "harga_min": 15000,
+          "harga_max": 25000,
+          "satuan": "per kg",
+          "desc": "Di ritel online Desember 2026, buah naga merah ekonomis sekitar Rp16.900/kg dan pack fresh box hingga Rp22.000/kg. Buah naga kuning biasanya lebih mahal dari yang merah.",
+          "singkat": "Buah naga"
+        },
+        {
+          "id": "manggis",
+          "nama": "Manggis",
+          "sub": "Lokal",
+          "harga_min": 15000,
+          "harga_max": 35000,
+          "satuan": "per kg",
+          "desc": "Update penjual buah 20 Desember 2026 memasang manggis Rp18.000/kg; manggis lokal grosir krat Rp15.000–Rp19.000/kg. Grade premium ritel online hingga Rp45.000–Rp63.000/kg."
+        },
+        {
+          "id": "nanas",
+          "nama": "Nanas",
+          "sub": "Lokal · dijual per buah",
+          "harga_min": 8000,
+          "harga_max": 15000,
+          "satuan": "per buah",
+          "desc": "Nanas di toko buah sekitar Rp10.000 per buah (per 18 Desember 2026). Nanas madu dan honi premium dijual lebih mahal, terutama di ritel online."
+        },
+        {
+          "id": "pepaya",
+          "nama": "Pepaya",
+          "sub": "Lokal (california/hawai)",
+          "harga_min": 10000,
+          "harga_max": 30000,
+          "satuan": "per kg",
+          "desc": "Pepaya di Pasar Induk Tangerang Rp10.000–Rp11.500/kg (14 Desember 2026); pepaya california di ritel Rp35.000–Rp41.000 per buah (1,3–1,5 kg). Varietas calina IPB dan lovena umum dipasarkan."
+        },
+        {
+          "id": "salak",
+          "nama": "Salak",
+          "sub": "Lokal (pondoh/gula pasir)",
+          "harga_min": 15000,
+          "harga_max": 40000,
+          "satuan": "per kg",
+          "desc": "Salak pondoh di ritel Rp20.000–Rp26.000/kg; salak gula pasir Sibetan sekitar Rp38.000/kg (≈Rp190.000 per 5 kg). Grade premium keranjang hingga Rp70.000–Rp80.000/kg (Desember 2026)."
+        },
+        {
+          "id": "markisa",
+          "nama": "Markisa jumbo",
+          "sub": "Lokal",
+          "harga_min": 20000,
+          "harga_max": 30000,
+          "satuan": "per kg",
+          "desc": "Markisa jumbo di ritel sekitar Rp25.000/kg (Desember 2026); markisa biasa, konyal, dan mini jauh lebih murah. Ukuran jumbo menentukan harga."
+        },
+        {
+          "id": "nangka",
+          "nama": "Nangka",
+          "sub": "Lokal · utuh & kupas",
+          "harga_min": 10000,
+          "harga_max": 35000,
+          "satuan": "per kg",
+          "desc": "Nangka utuh Rp10.000–Rp22.000/kg; nangka kupas bersih Rp18.600–Rp60.000/kg (rata-rata Rp34.500) di ritel online (Desember 2026)."
+        },
+        {
+          "id": "cempedak",
+          "nama": "Cempedak",
+          "sub": "Lokal musiman",
+          "harga_min": 15000,
+          "harga_max": 40000,
+          "satuan": "per kg",
+          "desc": "Cempedak kiloan di marketplace Rp28.900–Rp40.000/kg; harga partai di sentra sekitar Rp12.500/kg (Desember 2026)."
+        },
+        {
+          "id": "belimbing",
+          "nama": "Belimbing",
+          "sub": "Lokal",
+          "harga_min": 12000,
+          "harga_max": 30000,
+          "satuan": "per kg",
+          "desc": "Belimbing madu di ritel online Rp12.000–Rp30.000/kg, rata-rata sekitar Rp18.000–Rp24.000/kg (Desember 2026)."
+        },
+        {
+          "id": "jambu-air",
+          "nama": "Jambu air",
+          "sub": "Lokal (citra/king rose)",
+          "harga_min": 20000,
+          "harga_max": 45000,
+          "satuan": "per kg",
+          "desc": "Jambu air citra jumbo Rp24.000–Rp30.000/kg; jambu air merah manis Rp20.000–Rp40.000/kg di ritel online (Desember 2026). King rose import premium bisa di atas Rp100.000/kg."
+        },
+        {
+          "id": "jambu-kristal",
+          "nama": "Jambu kristal",
+          "sub": "Lokal (Kebumen)",
+          "harga_min": 12000,
+          "harga_max": 30000,
+          "satuan": "per kg",
+          "desc": "Jambu kristal Kebumen Rp10.000–Rp22.900/kg di marketplace; grade premium hingga Rp40.000–Rp52.000/kg (Desember 2026)."
+        },
+        {
+          "id": "sawo",
+          "nama": "Sawo",
+          "sub": "Lokal (manila/alano)",
+          "harga_min": 12000,
+          "harga_max": 25000,
+          "satuan": "per kg",
+          "desc": "Sawo madu di pasar Rp10.000–Rp18.000/kg; di ritel online Rp12.350–Rp25.000/kg (Desember 2026). Sawo duren dan varigata lebih jarang dijual."
+        },
+        {
+          "id": "sirsak",
+          "nama": "Sirsak",
+          "sub": "Lokal",
+          "harga_min": 10000,
+          "harga_max": 20000,
+          "satuan": "per kg",
+          "desc": "Sirsak segar Rp10.000–Rp20.000/kg di marketplace dan pasar; sirsak frozen kupas premium lebih mahal (Desember 2026)."
+        }
+      ]
+    },
+    {
+      "judul": "Buah musiman & langka",
+      "warna": "#9C6ADE",
+      "catatan": "Musiman · stok terbatas",
+      "items": [
+        {
+          "id": "duku",
+          "nama": "Duku",
+          "sub": "Lokal musiman",
+          "harga_min": 15000,
+          "harga_max": 45000,
+          "satuan": "per kg",
+          "desc": "Duku biasa sekitar Rp13.000/kg; duku Palembang asli Rp25.000–Rp30.000/kg; grade super hingga Rp40.000–Rp89.000/kg (Desember 2026)."
+        },
+        {
+          "id": "rambutan",
+          "nama": "Rambutan",
+          "sub": "Lokal musiman",
+          "harga_min": 8000,
+          "harga_max": 25000,
+          "satuan": "per kg",
+          "desc": "Rambutan Aceh turun ke Rp8.000/kg saat panen raya (Desember 2026); rambutan binjai Rp10.000–Rp12.000/kg di sentra, ritel online hingga Rp25.000/kg."
+        },
+        {
+          "id": "srikaya",
+          "nama": "Srikaya (sugar apple)",
+          "sub": "Lokal",
+          "harga_min": 30000,
+          "harga_max": 90000,
+          "satuan": "per kg",
+          "desc": "Srikaya lokal Rp30.000–Rp75.000/kg; grade jumbo premium Rp89.000–Rp164.000/kg di ritel online (Desember 2026)."
+        },
+        {
+          "id": "jambu-bol",
+          "nama": "Jambu bol/delongo",
+          "sub": "Lokal musiman",
+          "harga_min": 25000,
+          "harga_max": 50000,
+          "satuan": "per kg",
+          "desc": "Jambu bol merah segar sekitar Rp34.000/kg di marketplace; jambu bol jamaika (langka) hingga Rp85.000/kg (Desember 2026)."
+        },
+        {
+          "id": "kelengkeng",
+          "nama": "Kelengkeng",
+          "sub": "Impor & lokal",
+          "harga_min": 30000,
+          "harga_max": 40000,
+          "satuan": "per kg",
+          "desc": "Kisaran ritel kelengkeng per kg Desember 2026; di pasar lokal tercatat sekitar Rp38.000/kg. Varietas matalada, itoh, dan new kristal yang umum dijual. Pasokan terbanyak biasanya menjelang akhir tahun."
+        },
+        {
+          "id": "matoa",
+          "nama": "Matoa",
+          "sub": "Lokal Kalimantan & Papua",
+          "harga_min": 60000,
+          "harga_max": 70000,
+          "satuan": "per kg",
+          "desc": "Matoa besar di pasar Kalimantan sekitar Rp62.000–Rp65.000/kg (Desember 2026). Musim puncak matoa biasanya pertengahan hingga akhir tahun."
+        },
+        {
+          "id": "kawista",
+          "nama": "Kawista",
+          "sub": "Lokal (Rembang) · musiman",
+          "harga_min": 30000,
+          "harga_max": 55000,
+          "satuan": "per kg",
+          "desc": "Kawista segar Rp33.800–Rp54.800/kg di marketplace; per buah sekitar Rp5.000–Rp10.000 (Desember 2026). Musimnya biasanya menjelang akhir tahun."
+        },
+        {
+          "id": "gandaria",
+          "nama": "Gandaria/jatake",
+          "sub": "Lokal · langka",
+          "harga_min": 15000,
+          "harga_max": 40000,
+          "satuan": "per kg",
+          "desc": "Gandaria (jatake) muda Rp11.000–Rp26.000/kg; yang matang langka dijual sekitar Rp30.000/kg (Desember 2026)."
+        },
+        {
+          "id": "abiu",
+          "nama": "Abiu (sawo Australia)",
+          "sub": "Langka · Papua & Indonesia timur",
+          "harga_min": 50000,
+          "harga_max": 100000,
+          "satuan": "per kg",
+          "desc": "Abiu segar dijual Rp50.000–Rp65.000/kg di marketplace; di Papua harga pasaran bisa Rp80.000–Rp150.000/kg karena produksi masih terbatas (Desember 2026)."
+        },
+        {
+          "id": "carica",
+          "nama": "Carica",
+          "sub": "Khas Dieng (Wonosobo)",
+          "harga_min": 10000,
+          "harga_max": 25000,
+          "satuan": "per kg",
+          "desc": "Carica Dieng segar Rp9.950–Rp22.000/kg; sirup dan manisan carica kemasan mulai Rp12.500 (Desember 2026)."
+        },
+        {
+          "id": "kluwih",
+          "nama": "Kluwih & sukun",
+          "sub": "Sayur-buah · dijual per buah",
+          "harga_min": 5000,
+          "harga_max": 17500,
+          "satuan": "per buah",
+          "desc": "Kluwih/sukun dijual per buah mulai Rp5.000–Rp7.000 di pasar; sukun grade ritel online sekitar Rp17.500 per buah (Desember 2026). Berat satu buah bisa 1–3 kg."
+        },
+        {
+          "id": "lontar",
+          "nama": "Lontar/siwalan & kolang-kaling",
+          "sub": "Khas Pantura · musiman",
+          "harga_min": 12500,
+          "harga_max": 30000,
+          "satuan": "per buah",
+          "desc": "Buah lontar siwalan dijual Rp12.500–Rp25.000 per buah; kolang-kaling bersih Rp15.000–Rp30.000/kg (Desember 2026). Musim lontar biasanya saat kemarau."
+        },
+        {
+          "id": "terong-belanda",
+          "nama": "Terong belanda (sawo walanda)",
+          "sub": "Dataran tinggi (Dieng/Berastagi)",
+          "harga_min": 15000,
+          "harga_max": 30000,
+          "satuan": "per kg",
+          "desc": "Terong belanda/sawo walanda umumnya dijual Rp15.000–Rp30.000/kg di daerah sentra seperti Dieng dan Berastagi (kisaran indikatif Desember 2026).",
+          "jenis": "Kisaran indikatif"
+        }
+      ]
+    },
+    {
+      "judul": "Buah impor & premium",
+      "warna": "#3E7BFA",
+      "catatan": "Impor · kurs & grade menentukan harga",
+      "items": [
+        {
+          "id": "anggur-merah",
+          "nama": "Anggur merah",
+          "sub": "Impor · variasi jenis besar",
+          "harga_min": 33000,
+          "harga_max": 60000,
+          "satuan": "per kg",
+          "desc": "Anggur redglobe impor sekitar Rp60.000/kg; jenis RRC biasa bisa Rp33.000/kg (per 20 Desember 2026). Anggur shine muscat hijau sekitar Rp80.000/kg setara."
+        },
+        {
+          "id": "stroberi",
+          "nama": "Stroberi",
+          "sub": "Lokal (Lembang/Berastagi)",
+          "harga_min": 50000,
+          "harga_max": 125000,
+          "satuan": "per kg",
+          "desc": "Stroberi Lembang grade pasar sekitar Rp60.000–Rp125.000/kg (Desember 2026); di agrowisata harga petik sendiri bisa Rp280.000/kg."
+        },
+        {
+          "id": "blueberry",
+          "nama": "Blueberry",
+          "sub": "Impor · beku & segar",
+          "harga_min": 65000,
+          "harga_max": 95000,
+          "satuan": "per kg",
+          "desc": "Blueberry beku 1 kg di ritel Rp65.000–Rp95.000 (Desember 2026). Blueberry segar premium di supermarket sekitar Rp45.500 per 125 gram (≈Rp364.000/kg)."
+        },
+        {
+          "id": "ceri",
+          "nama": "Ceri (cherry)",
+          "sub": "Impor (Australia/USA)",
+          "harga_min": 300000,
+          "harga_max": 800000,
+          "satuan": "per kg",
+          "desc": "Ceri segar impor sekitar Rp300.000–Rp750.000/kg — ceri Australia 2 kg sekitar Rp1,5 juta (Desember 2026). Ceri USA premium bisa di atas Rp2 juta/kg."
+        },
+        {
+          "id": "delima",
+          "nama": "Delima",
+          "sub": "Impor & lokal",
+          "harga_min": 25000,
+          "harga_max": 100000,
+          "satuan": "per kg",
+          "desc": "Delima spanyol Rp26.000–Rp28.000/kg; delima putih kecil Rp20.000/kg; grade impor kemasan dus (4 kg) setara Rp95.000/kg (Desember 2026)."
+        },
+        {
+          "id": "leci",
+          "nama": "Leci",
+          "sub": "Impor (Tiongkok) · musiman",
+          "harga_min": 20000,
+          "harga_max": 60000,
+          "satuan": "per kg",
+          "desc": "Saat musim, leci di pasar Rp15.000–Rp20.000/kg; di ritel online Rp24.000–Rp120.000/kg tergantung kemasan; leci kaleng jauh lebih murah (Desember 2026)."
+        },
+        {
+          "id": "kismis",
+          "nama": "Kismis",
+          "sub": "Impor · anggur kering",
+          "harga_min": 45000,
+          "harga_max": 100000,
+          "satuan": "per kg",
+          "desc": "Kismis hitam grosir Rp76.000–Rp80.000/kg; kismis simin/golden Rp45.000–Rp100.000/kg (Desember 2026)."
+        },
+        {
+          "id": "plum",
+          "nama": "Plum",
+          "sub": "Impor",
+          "harga_min": 50000,
+          "harga_max": 100000,
+          "satuan": "per kg",
+          "desc": "Plum merah segar sekitar Rp55.000/kg (Bali); plum hitam impor Rp70.000–Rp99.500/kg (Desember 2026)."
+        },
+        {
+          "id": "peach",
+          "nama": "Peach/persik",
+          "sub": "Impor premium",
+          "harga_min": 400000,
+          "harga_max": 750000,
+          "satuan": "per kg",
+          "desc": "Peach putih USA premium sekitar Rp735.000/kg; gift pack 454 gram sekitar Rp188.000 (≈Rp414.000/kg) (Desember 2026). Peach beku IQF jauh lebih murah, Rp27.000–Rp47.000/kg."
+        },
+        {
+          "id": "kiwi",
+          "nama": "Kiwi",
+          "sub": "Impor (Selandia Baru/Italia)",
+          "harga_min": 35000,
+          "harga_max": 130000,
+          "satuan": "per kg",
+          "desc": "Kiwi green keras Rp25.500–Rp45.000/kg di marketplace; kiwi NZ impor Rp75.000/kg; premium (Zespri) hingga Rp130.000/kg (Desember 2026)."
+        },
+        {
+          "id": "tin",
+          "nama": "Buah tin (fig)",
+          "sub": "Impor & lokal",
+          "harga_min": 60000,
+          "harga_max": 220000,
+          "satuan": "per kg",
+          "desc": "Buah tin segar Rp60.000–Rp220.000/kg di marketplace; umumnya Rp50.000–Rp150.000/kg; manisan/sale tin sekitar Rp110.000/kg. Varietas brown turkey dan kadota yang paling umum dijual (Desember 2026)."
+        },
+        {
+          "id": "zuriat",
+          "nama": "Zuriat",
+          "sub": "Impor Mesir · populer untuk promil",
+          "harga_min": 25000,
+          "harga_max": 75000,
+          "satuan": "per kg",
+          "desc": "Buah zuriat 1 kg Rp25.000–Rp45.000; grade premium/frozen hingga Rp75.000/kg (Desember 2026)."
+        },
+        {
+          "id": "jenitri",
+          "nama": "Jenitri (rudraksha)",
+          "sub": "Lokal · konsumsi & kerajinan",
+          "harga_min": 15000,
+          "harga_max": 50000,
+          "satuan": "per kg",
+          "desc": "Biji jenitri kering Rp15.000–Rp17.500/kg untuk grade biasa; grade kerajinan besar jauh lebih mahal, hingga ratusan ribu per kg (Desember 2026)."
+        },
+        {
+          "id": "bisbul",
+          "nama": "Bisbul (apel bludru)",
+          "sub": "Lokal · langka",
+          "harga_min": 25000,
+          "harga_max": 60000,
+          "satuan": "per kg",
+          "desc": "Bisbul/mentega segar Rp23.000–Rp53.000/kg; buah samollo premium sekitar Rp50.000/kg (Desember 2026)."
+        },
+        {
+          "id": "black-sapote",
+          "nama": "Black sapote (sawo hitam)",
+          "sub": "Langka · dijual online",
+          "harga_min": 35000,
+          "harga_max": 150000,
+          "satuan": "per kg",
+          "desc": "Black sapote di Indonesia Rp35.000–Rp150.000/kg; grade matang premium di marketplace hingga Rp237.900/kg (Desember 2026)."
+        },
+        {
+          "id": "mamey-sapote",
+          "nama": "Mamey sapote",
+          "sub": "Langka · premium",
+          "harga_min": 60000,
+          "harga_max": 100000,
+          "satuan": "per kg",
+          "desc": "Mamey sapote (buah sultan) sekitar Rp95.000 per buah (1–1,5 kg) atau ±Rp100.000/kg; buah jumbo per pcs hingga Rp399.000 (Desember 2026)."
+        },
+        {
+          "id": "miracle-fruit",
+          "nama": "Miracle fruit",
+          "sub": "Sangat langka",
+          "harga_min": 50000,
+          "harga_max": 150000,
+          "satuan": "per kg",
+          "desc": "Miracle fruit jarang dijual segar; yang umum diperdagangkan adalah bibit/tanamannya. Kisaran indikatif buah segar Rp50.000–Rp150.000/kg saat tersedia (Desember 2026).",
+          "jenis": "Kisaran indikatif"
+        }
+      ]
+    },
+    {
+      "judul": "Komoditas lain yang sering dicari",
+      "warna": "#8E8E93",
+      "catatan": "Sering dicari bersama buah · sebagian bukan buah botani",
+      "items": [
+        {
+          "id": "buah-bit",
+          "nama": "Buah bit",
+          "sub": "Umbi sayur · untuk jus",
+          "harga_min": 10000,
+          "harga_max": 25000,
+          "satuan": "per kg",
+          "desc": "Bit merah/ungu dijual Rp10.000–Rp25.000/kg di pasar dan ritel (kisaran indikatif Desember 2026). Sering dicari untuk campuran jus buah meski secara botani adalah umbi.",
+          "jenis": "Kisaran indikatif"
+        },
+        {
+          "id": "kelapa-muda",
+          "nama": "Kelapa muda (degan)",
+          "sub": "Lokal · dijual per butir",
+          "harga_min": 8000,
+          "harga_max": 18000,
+          "satuan": "per butir",
+          "desc": "Kelapa muda/degan Rp8.000–Rp18.000 per butir tergantung ukuran dan daerah (Desember 2026). Kelapa kopyor dan pandan wangi lebih mahal."
+        },
+        {
+          "id": "porang",
+          "nama": "Porang",
+          "sub": "Umbi industri · fluktuatif",
+          "harga_min": 2000,
+          "harga_max": 7000,
+          "satuan": "per kg",
+          "desc": "Porang bukan buah konsumsi; yang dicari biasanya harga umbinya. Kisaran indikatif umbi basah di tingkat petani Rp2.000–Rp7.000/kg, sangat fluktuatif mengikuti permintaan ekspor; olahan kering/tepung jauh lebih mahal (Desember 2026).",
+          "jenis": "Kisaran indikatif"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Berapa harga apel per kg hari ini?",
+      "a": "Kisaran harga apel fuji per {tanggal} adalah <b>Rp30.000–50.000 per kg</b> di pasar dan toko buah. Apel premium seperti envy jumbo bisa di atas Rp100.000 per kg."
+    },
+    {
+      "q": "Berapa harga jeruk santang per kg?",
+      "a": "Kisaran harga jeruk santang/mandarin per {tanggal} adalah <b>Rp25.000–40.000 per kg</b>. Harga biasanya naik menjelang Imlek karena permintaan meningkat."
+    },
+    {
+      "q": "Berapa harga alpukat mentega per kg?",
+      "a": "Kisaran harga alpukat mentega grade super per {tanggal} adalah <b>Rp23.000–35.000 per kg</b> (1 kg berisi sekitar 4–5 buah)."
+    },
+    {
+      "q": "Berapa harga durian montong per kg?",
+      "a": "Kisaran harga durian montong per {tanggal} adalah <b>Rp75.000–90.000 per kg</b>, tergantung ukuran buah dan penjualnya. Durian lokal biasanya lebih murah."
+    },
+    {
+      "q": "Berapa harga buah naga per kg?",
+      "a": "Kisaran harga buah naga merah per {tanggal} adalah <b>Rp15.000–25.000 per kg</b>. Buah naga kuning umumnya lebih mahal dari yang merah."
+    },
+    {
+      "q": "Berapa harga kurma per kg?",
+      "a": "Kisaran harga kurma per {bulan}: <b>kurma sukari Rp45.000–120.000 per kg</b>, <b>kurma ajwa Rp85.000–250.000 per kg</b>, dan <b>kurma medjool Rp170.000–400.000 per kg</b>."
+    },
+    {
+      "q": "Berapa harga manggis per kg?",
+      "a": "Kisaran harga manggis per {tanggal} adalah <b>Rp15.000–35.000 per kg</b>. Saat musimnya di sentra, manggis lokal bisa serendah Rp15.000 per kg."
+    },
+    {
+      "q": "Berapa kisaran harga parcel buah?",
+      "a": "Parcel buah umumnya mulai kisaran <b>Rp30 ribu</b> untuk ukuran mini, <b>Rp50–100 ribu</b> untuk ukuran menengah, dan <b>Rp150–200 ribu ke atas</b> untuk parcel premium besar, tergantung jenis buah dan kemasannya."
+    },
+    {
+      "q": "Kenapa harga buah berbeda-beda antar tempat?",
+      "a": "Harga buah dipengaruhi musim panen, cuaca, biaya distribusi antar daerah, grade/kualitas, dan kurs untuk buah impor. Ritel online juga biasanya lebih mahal daripada pasar tradisional."
+    },
+    {
+      "q": "Dari mana data harga buah Tarifharga?",
+      "a": "Data di halaman ini adalah kisaran harga hasil pemantauan pasar tradisional, toko buah, dan ritel online pada {bulan}, mencakup {n} komoditas dalam {k} kategori. PIHPS Bank Indonesia belum memantau komoditas buah-buahan. Tanggal pembaruan terakhir: {tanggal}."
+    }
+  ]
+}
