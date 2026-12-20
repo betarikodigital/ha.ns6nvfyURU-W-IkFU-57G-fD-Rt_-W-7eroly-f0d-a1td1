@@ -2,8 +2,8 @@ name: Update harga
 
 on:
   schedule:
-    - cron: "30 5 * * *"
-    - cron: "30 10 * * *"
+    - cron: "1 17 * * *"   # 00:01 WIB
+    - cron: "30 5 * * *"   # 12:30 WIB
   push:
     paths:
       - data.json
