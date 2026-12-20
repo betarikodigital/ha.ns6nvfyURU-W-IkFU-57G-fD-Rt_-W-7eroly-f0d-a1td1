@@ -3,10 +3,11 @@ name: Update harga
 on:
   schedule:
     - cron: "1 17 * * *"   # 00:01 WIB
-    - cron: "30 5 * * *"   # 12:30 WIB
+    - cron: "30 5 * * *"    # 12:30 WIB
   push:
     paths:
       - data.json
+      - data-paket.json
       - "*.html"
       - "**/*.html"
       - sitemap.xml
@@ -55,7 +56,11 @@ jobs:
       - if: github.event_name != 'push'
         run: python fetch_iphone.py || true
 
-      # BARU: generate halaman harga per wilayah (sembako 32 provinsi,
+      # BARU: paket internet (update tanggal dicek harian + hook API opsional)
+      - if: github.event_name != 'push'
+        run: python fetch_paket.py || true
+
+      # generate halaman harga per wilayah (sembako 32 provinsi,
       # BBM 40 wilayah, LPG 31 wilayah, tol 24 rute) + sitemap + link.
       # Dijalankan di semua event (termasuk push) supaya halaman langsung
       # ada begitu file di-upload. Idempotent: aman dijalankan berulang.
