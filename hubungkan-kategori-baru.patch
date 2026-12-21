@@ -1,0 +1,190 @@
+diff --git a/fix_kategori_baru.py b/fix_kategori_baru.py
+new file mode 100644
+index 0000000..88bf718
+--- /dev/null
++++ b/fix_kategori_baru.py
+@@ -0,0 +1,126 @@
++#!/usr/bin/env python3
++"""Hubungkan kategori baru ke beranda + sitemap.
++
++MASALAH
++=======
++Halaman kategori baru (/harga-buah/, /harga-ikan/, /paket-internet/,
++/produk-terlaris-shopee/) sudah ada di repo, tapi:
++1. Tidak ada link-nya di "Jelajahi kategori" pada index.html — update.py
++   hanya chain-replace angka harga/tanggal yang sudah ada, tidak pernah
++   menambah elemen baru, jadi kategori baru tidak akan pernah muncul
++   sendiri di halaman utama.
++2. Tidak ada URL-nya di sitemap.xml — patch_sitemap() di update.py hanya
++   mengubah <lastmod> URL yang sudah terdaftar; update_sitemap() di
++   generate_wilayah.py hanya dipanggil untuk halaman wilayah
++   (sembako/bbm/lpg/tol per provinsi). /kurs-rupiah/ dan
++   /harga-kartu-pokemon/ juga belum terdaftar.
++
++SKRIP INI
++=========
++1. Menambahkan link kategori yang belum ada ke div "Jelajahi kategori"
++   di index.html (sisip setelah link anchor yang ditentukan).
++2. Menambahkan entri <url> kategori yang belum terdaftar ke sitemap.xml.
++
++Idempotent: aman dijalankan berulang — link/URL yang sudah ada dilewati.
++Setelah URL masuk sitemap, lastmod-nya otomatis dijaga tetap segar oleh
++patch_sitemap() di update.py pada setiap run.
++
++Jalankan dari root repo: python fix_kategori_baru.py
++"""
++
++from datetime import date
++from pathlib import Path
++import xml.etree.ElementTree as ET
++
++ROOT = Path(__file__).resolve().parent
++BASE = "https://tarifharga.com"
++TODAY = date.today().isoformat()
++
++# (href, label, href_anchor) — link disisip tepat setelah anchor </a>.
++# Hanya dipakai bila href belum ada di index.html DAN foldernya ada.
++NEW_LINKS = [
++    ("/harga-buah/", "Harga Buah", "/harga-sembako/"),
++    ("/harga-ikan/", "Harga Ikan", "/harga-buah/"),
++    ("/paket-internet/", "Paket Internet", "/biaya-kuliah/"),
++    ("/produk-terlaris-shopee/", "Produk Terlaris Shopee", "/paket-internet/"),
++]
++
++# Kategori yang harus terdaftar di sitemap: 4 kategori orphan di atas
++# + 2 yang sudah di-link dari beranda tapi belum masuk sitemap.
++# (folder, prioritas) — changefreq mengikuti gaya kategori lain: daily.
++SITEMAP_NEW = [
++    ("harga-buah", "0.8"),
++    ("harga-ikan", "0.8"),
++    ("paket-internet", "0.8"),
++    ("produk-terlaris-shopee", "0.7"),
++    ("kurs-rupiah", "0.9"),
++    ("harga-kartu-pokemon", "0.8"),
++]
++
++
++def fix_homepage_links() -> None:
++    idx = ROOT / "index.html"
++    text = idx.read_text(encoding="utf-8")
++    changed = False
++    for href, label, anchor_href in NEW_LINKS:
++        if f'href="{href}"' in text:
++            print(f"[LEWATI] beranda sudah punya link {href}")
++            continue
++        folder = ROOT / href.strip("/")
++        if not (folder / "index.html").exists():
++            print(f"[LEWATI] folder {href} tidak ditemukan — link tidak ditambah")
++            continue
++        anchor = f'<a href="{anchor_href}">'
++        pos = text.find(anchor)
++        if pos == -1:
++            print(f"[GAGAL] anchor {anchor_href!r} tidak ada di index.html — {href} dilewati")
++            continue
++        end = text.index("</a>", pos) + len("</a>")
++        link = f'<a href="{href}">{label}</a>'
++        text = text[:end] + link + text[end:]
++        changed = True
++        print(f"[OK] beranda: tambah link {label} ({href}) setelah {anchor_href}")
++    if changed:
++        idx.write_text(text, encoding="utf-8")
++
++
++def fix_sitemap() -> None:
++    smp = ROOT / "sitemap.xml"
++    text = smp.read_text(encoding="utf-8")
++    changed = False
++    for folder, prio in SITEMAP_NEW:
++        loc = f"{BASE}/{folder}/"
++        if loc in text:
++            print(f"[LEWATI] sitemap sudah punya {loc}")
++            continue
++        if not (ROOT / folder / "index.html").exists():
++            print(f"[LEWATI] folder /{folder}/ tidak ditemukan — URL tidak ditambah")
++            continue
++        block = (
++            f"  <url>\n"
++            f"    <loc>{loc}</loc>\n"
++            f"    <lastmod>{TODAY}</lastmod>\n"
++            f"    <changefreq>daily</changefreq>\n"
++            f"    <priority>{prio}</priority>\n"
++            f"  </url>\n"
++        )
++        text = text.replace("</urlset>", block + "</urlset>")
++        changed = True
++        print(f"[OK] sitemap: tambah {loc}")
++    if changed:
++        smp.write_text(text, encoding="utf-8")
++        # pastikan XML tetap valid sebelum disimpan — parse dari string akhir
++        ET.fromstring(text)
++        print("[OK] sitemap.xml masih well-formed")
++
++
++def main() -> None:
++    fix_homepage_links()
++    print()
++    fix_sitemap()
++    print("\nSelesai. Commit + push hasilnya; update.py berikutnya akan "
++          "menjaga lastmod URL baru tetap segar.")
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/index.html b/index.html
+index 8032f5b..c57be73 100644
+--- a/index.html
++++ b/index.html
+@@ -362,7 +362,7 @@ a.lr:active,button.lr:active{background:var(--soft)}
+ 
+ 
+ 
+-<h3 style="margin-top:16px">Jelajahi kategori</h3><div class="links"><a href="/harga-emas/">Harga Emas</a><a href="/harga-bbm/">Harga BBM Pertamina</a><a href="/tarif-listrik/">Tarif Listrik PLN</a><a href="/harga-lpg/">Harga LPG 3 kg dan 12 kg</a><a href="/kurs-dolar/">Kurs Dolar (USD) ke Rupiah</a><a href="/tarif-tol/">Tarif Tol</a><a href="/harga-sembako/">Harga Sembako</a><a href="/harga-iphone-second/">Harga iPhone Bekas</a><a href="/harga-kartu-pokemon/">Harga Kartu Pokemon</a><a href="/umr/">UMR Terbaru</a><a href="/gaji/">Gaji</a><a href="/biaya-kuliah/">Biaya Kuliah</a><a href="/promo/">Promo Minimarket</a><a href="#hitung">Kalkulator</a><a href="#faq">FAQ</a></div><h3 style="margin-top:16px">Harga per wilayah</h3><p class="gm">Halaman gabungan per provinsi: harga sembako, BBM, emas, kurs, listrik, dan LPG tiap wilayah.</p><div class="links"><a href="/harga/bali/">Bali</a><a href="/harga/banten/">Banten</a><a href="/harga/bengkulu/">Bengkulu</a><a href="/harga/di-yogyakarta/">DI Yogyakarta</a><a href="/harga/gorontalo/">Gorontalo</a><a href="/harga/jambi/">Jambi</a><a href="/harga/jawa-barat/">Jawa Barat</a><a href="/harga/jawa-tengah/">Jawa Tengah</a><a href="/harga/jawa-timur/">Jawa Timur</a><a href="/harga/kalimantan-barat/">Kalimantan Barat</a><a href="/harga/kalimantan-selatan/">Kalimantan Selatan</a><a href="/harga/kalimantan-tengah/">Kalimantan Tengah</a><a href="/harga/kalimantan-timur/">Kalimantan Timur</a><a href="/harga/kalimantan-utara/">Kalimantan Utara</a><a href="/harga/kepulauan-bangka-belitung/">Kep. Bangka Belitung</a><a href="/harga/kepulauan-riau/">Kep. Riau</a><a href="/harga/lampung/">Lampung</a><a href="/harga/maluku/">Maluku</a><a href="/harga/maluku-utara/">Maluku Utara</a><a href="/harga/nusa-tenggara-barat/">Nusa Tenggara Barat</a><a href="/harga/nusa-tenggara-timur/">Nusa Tenggara Timur</a><a href="/harga/papua/">Papua</a><a href="/harga/riau/">Riau</a><a href="/harga/sulawesi-barat/">Sulawesi Barat</a><a href="/harga/sulawesi-selatan/">Sulawesi Selatan</a><a href="/harga/sulawesi-tengah/">Sulawesi Tengah</a><a href="/harga/sulawesi-tenggara/">Sulawesi Tenggara</a><a href="/harga/sulawesi-utara/">Sulawesi Utara</a><a href="/harga/sumatera-selatan/">Sumatera Selatan</a><a href="/harga/sumatera-utara/">Sumatera Utara</a><a href="/harga-sembako/">Semua provinsi &rsaquo;</a></div>
++<h3 style="margin-top:16px">Jelajahi kategori</h3><div class="links"><a href="/harga-emas/">Harga Emas</a><a href="/harga-bbm/">Harga BBM Pertamina</a><a href="/tarif-listrik/">Tarif Listrik PLN</a><a href="/harga-lpg/">Harga LPG 3 kg dan 12 kg</a><a href="/kurs-dolar/">Kurs Dolar (USD) ke Rupiah</a><a href="/tarif-tol/">Tarif Tol</a><a href="/harga-sembako/">Harga Sembako</a><a href="/harga-buah/">Harga Buah</a><a href="/harga-ikan/">Harga Ikan</a><a href="/harga-iphone-second/">Harga iPhone Bekas</a><a href="/harga-kartu-pokemon/">Harga Kartu Pokemon</a><a href="/umr/">UMR Terbaru</a><a href="/gaji/">Gaji</a><a href="/biaya-kuliah/">Biaya Kuliah</a><a href="/paket-internet/">Paket Internet</a><a href="/produk-terlaris-shopee/">Produk Terlaris Shopee</a><a href="/promo/">Promo Minimarket</a><a href="#hitung">Kalkulator</a><a href="#faq">FAQ</a></div><h3 style="margin-top:16px">Harga per wilayah</h3><p class="gm">Halaman gabungan per provinsi: harga sembako, BBM, emas, kurs, listrik, dan LPG tiap wilayah.</p><div class="links"><a href="/harga/bali/">Bali</a><a href="/harga/banten/">Banten</a><a href="/harga/bengkulu/">Bengkulu</a><a href="/harga/di-yogyakarta/">DI Yogyakarta</a><a href="/harga/gorontalo/">Gorontalo</a><a href="/harga/jambi/">Jambi</a><a href="/harga/jawa-barat/">Jawa Barat</a><a href="/harga/jawa-tengah/">Jawa Tengah</a><a href="/harga/jawa-timur/">Jawa Timur</a><a href="/harga/kalimantan-barat/">Kalimantan Barat</a><a href="/harga/kalimantan-selatan/">Kalimantan Selatan</a><a href="/harga/kalimantan-tengah/">Kalimantan Tengah</a><a href="/harga/kalimantan-timur/">Kalimantan Timur</a><a href="/harga/kalimantan-utara/">Kalimantan Utara</a><a href="/harga/kepulauan-bangka-belitung/">Kep. Bangka Belitung</a><a href="/harga/kepulauan-riau/">Kep. Riau</a><a href="/harga/lampung/">Lampung</a><a href="/harga/maluku/">Maluku</a><a href="/harga/maluku-utara/">Maluku Utara</a><a href="/harga/nusa-tenggara-barat/">Nusa Tenggara Barat</a><a href="/harga/nusa-tenggara-timur/">Nusa Tenggara Timur</a><a href="/harga/papua/">Papua</a><a href="/harga/riau/">Riau</a><a href="/harga/sulawesi-barat/">Sulawesi Barat</a><a href="/harga/sulawesi-selatan/">Sulawesi Selatan</a><a href="/harga/sulawesi-tengah/">Sulawesi Tengah</a><a href="/harga/sulawesi-tenggara/">Sulawesi Tenggara</a><a href="/harga/sulawesi-utara/">Sulawesi Utara</a><a href="/harga/sumatera-selatan/">Sumatera Selatan</a><a href="/harga/sumatera-utara/">Sumatera Utara</a><a href="/harga-sembako/">Semua provinsi &rsaquo;</a></div>
+ </div>
+ <div class="txt" id="panduan">
+ <h2>Cara membaca harga di halaman ini</h2>
+diff --git a/sitemap.xml b/sitemap.xml
+index e7ecc70..036ea1e 100644
+--- a/sitemap.xml
++++ b/sitemap.xml
+@@ -864,4 +864,40 @@
+     <changefreq>daily</changefreq>
+     <priority>0.6</priority>
+   </url>
++  <url>
++    <loc>https://tarifharga.com/harga-buah/</loc>
++    <lastmod>2026-12-21</lastmod>
++    <changefreq>daily</changefreq>
++    <priority>0.8</priority>
++  </url>
++  <url>
++    <loc>https://tarifharga.com/harga-ikan/</loc>
++    <lastmod>2026-12-21</lastmod>
++    <changefreq>daily</changefreq>
++    <priority>0.8</priority>
++  </url>
++  <url>
++    <loc>https://tarifharga.com/paket-internet/</loc>
++    <lastmod>2026-12-21</lastmod>
++    <changefreq>daily</changefreq>
++    <priority>0.8</priority>
++  </url>
++  <url>
++    <loc>https://tarifharga.com/produk-terlaris-shopee/</loc>
++    <lastmod>2026-12-21</lastmod>
++    <changefreq>daily</changefreq>
++    <priority>0.7</priority>
++  </url>
++  <url>
++    <loc>https://tarifharga.com/kurs-rupiah/</loc>
++    <lastmod>2026-12-21</lastmod>
++    <changefreq>daily</changefreq>
++    <priority>0.9</priority>
++  </url>
++  <url>
++    <loc>https://tarifharga.com/harga-kartu-pokemon/</loc>
++    <lastmod>2026-12-21</lastmod>
++    <changefreq>daily</changefreq>
++    <priority>0.8</priority>
++  </url>
+ </urlset>
