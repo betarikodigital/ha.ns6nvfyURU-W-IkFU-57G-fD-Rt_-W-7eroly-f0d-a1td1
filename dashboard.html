@@ -139,7 +139,8 @@ h2.sub{font-size:15px;font-weight:800;margin:18px 0 2px}
     <div class="brand">TARIFHARGA</div>
     <input type="password" id="pin" placeholder="Kode akses" autofocus required>
     <button type="submit">Masuk</button>
-    <div class="e" id="lerr" hidden>Kode salah</div> 
+    <div class="e" id="lerr" hidden>Kode salah</div>
+    <div class="hint">Dashboard internal — data harga live dari tarifharga.com</div>
   </form>
 </div>
 
@@ -180,6 +181,7 @@ h2.sub{font-size:15px;font-weight:800;margin:18px 0 2px}
       <div class="it"><span>Naik sejak update lalu</span><b id="vi-up">-</b></div>
       <div class="it"><span>Turun sejak update lalu</span><b id="vi-down">-</b></div>
       <div class="it"><span>Tetap</span><b id="vi-same">-</b></div>
+      <div class="it"><span>Kategori belum update</span><b id="vi-stale">-</b></div>
       <div class="it"><span id="vi-next-l">Update berikutnya</span><b id="vi-next">-</b></div>
     </div>
     <div class="dist" id="dist"></div>
@@ -219,7 +221,7 @@ h2.sub{font-size:15px;font-weight:800;margin:18px 0 2px}
   <!-- Sumber -->
   <section class="view" id="v-src" hidden>
     <h2 class="sec">Sumber &amp; tanggal</h2>
-    <div class="subsec">Asal data tiap kategori</div>
+    <div class="subsec">Asal data tiap kategori · hijau = terbaru, oranye = belum update</div>
     <div class="card list" id="l-src"></div>
     <h2 class="sub">Emas batangan (jual · buyback)</h2>
     <div class="card list" id="l-gold"></div>
@@ -255,6 +257,11 @@ const MON = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','
 const fmtDate = s => { const m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(s || '')); return m ? (+m[3]) + ' ' + MON[(+m[2]) - 1] + ' ' + m[1] : (s || '-'); };
 const PAL = ['#2e6db4','#17a589','#e8a021','#8e6bd6','#d6598e','#5aa832','#c0553d','#3aa6c9','#7d8a2e'];
 const UP = '#e8a021', DOWN = '#17a589', SAME = 'var(--a)';
+/* Berapa hari sebuah kategori tertinggal dari tanggal data utama (belum update) */
+const lagOf = ds => {
+  const t = Date.parse(ds), r = Date.parse((current || {}).tanggal || '');
+  return isNaN(t) || isNaN(r) ? null : Math.max(0, Math.round((r - t) / 86400000));
+};
 
 function get(o, p){ return String(p).split('.').reduce((a, k) => (a == null ? undefined : a[k]), o); }
 
@@ -331,6 +338,9 @@ function render(){
   $("vi-up").textContent = ups.length;
   $("vi-down").textContent = downs.length;
   $("vi-same").textContent = same.length;
+  const staleN = CATS.filter(c => (lagOf(c.date) || 0) > 0).length;
+  $("vi-stale").textContent = staleN;
+  $("vi-stale").style.color = staleN ? 'var(--c)' : '';
   if (news.length){ $("vi-next-l").textContent = 'Item baru'; $("vi-next").textContent = news.length; }
   else { $("vi-next-l").textContent = 'Update berikutnya'; $("vi-next").textContent = '00.01 / 12.30 WIB'; }
 
@@ -340,10 +350,14 @@ function render(){
 
   $("groups").innerHTML = CATS.map((c, i) => {
     const pct = c.items.length / all.length * 100;
+    const lag = lagOf(c.date);
     const cu = c.items.filter(x => x.d > 0).length, cd = c.items.filter(x => x.d < 0).length;
     const st = cu ? ["hi", '+' + cu] : cd ? ["ok", '\u2212' + cd] : ["na", 'Stabil'];
     return `<div class="card load"><div class="hd"><div class="badge" style="color:${PAL[c.pal]}">${i + 1}</div>` +
-      `<div class="t"><b>${esc(c.name)}</b><small>${pct.toFixed(0)}% dari total · ${esc(fmtDate(c.date))}</small></div>` +
+      `<div class="t"><b>${esc(c.name)}</b><small>${pct.toFixed(0)}% dari total · ` +
+      (lag > 0
+        ? `${esc(fmtDate(c.date))} · <span style="color:var(--c);font-weight:700">belum update ${lag} hari</span>`
+        : esc(fmtDate(c.date))) + `</small></div>` +
       `<span class="st ${st[0]}">${st[1]}</span><div class="v">${c.items.length}</div></div>` +
       `<div class="meter"><i style="width:${pct.toFixed(1)}%;background:${PAL[c.pal]}"></i></div></div>`;
   }).join("");
@@ -376,7 +390,9 @@ function render(){
   $("all").innerHTML = CATS.map(c => {
     const its = c.items.filter(x => filter === 'all' ? true : filter === 'up' ? x.d > 0 : filter === 'down' ? x.d < 0 : x.d === 0);
     if (!its.length) return '';
-    return `<h2 class="sub">${esc(c.name)} <span style="color:var(--mute);font-weight:600;font-size:12px">(${its.length})</span></h2>` +
+    const lg = lagOf(c.date);
+    const mark = lg > 0 ? ` <span style="color:var(--c);font-weight:700;font-size:12px">· belum update ${lg} hari</span>` : '';
+    return `<h2 class="sub">${esc(c.name)} <span style="color:var(--mute);font-weight:600;font-size:12px">(${its.length})</span>${mark}</h2>` +
       `<div class="card list">` + its.map(x => {
         const chg = x.d == null ? '<span class="chg new">Baru</span>' : x.d > 0
           ? `<span class="chg up">\u25B2${(x.pct).toFixed(1).replace('.', ',')}%</span>` : x.d < 0
@@ -386,8 +402,11 @@ function render(){
   }).join("") || '<div class="card"><div class="empty">Tidak ada item pada filter ini</div></div>';
 
   /* sumber */
-  $("l-src").innerHTML = CATS.map(c =>
-    `<div class="it"><span>${esc(c.name)}<small> · ${esc(c.src)}</small></span><b>${esc(fmtDate(c.date))}</b></div>`).join("");
+  $("l-src").innerHTML = CATS.map(c => {
+    const lg = lagOf(c.date);
+    const chip = lg == null ? '' : lg === 0 ? '<span class="st ok">Terbaru</span>' : `<span class="st hi">${lg} hari lalu</span>`;
+    return `<div class="it"><span>${esc(c.name)}<small> · ${esc(c.src)}</small></span><b>${esc(fmtDate(c.date))}&nbsp;&nbsp;${chip}</b></div>`;
+  }).join("");
   const G = [['Antam', 'harga.antam'], ['UBS', 'harga.ubs'], ['Galeri24', 'harga.galeri24']];
   $("l-gold").innerHTML = G.map(([n, p]) => {
     const o = get(current, p) || {};
