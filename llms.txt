@@ -12,6 +12,10 @@
 - [Tarif Listrik PLN](https://tarifharga.com/tarif-listrik/): Tarif listrik per kWh untuk 900 VA, 1.300 VA, 2.200 VA, dan simulasi token listrik.
 - [Tarif Tol](https://tarifharga.com/tarif-tol/): Tarif tol terbaru per ruas dan golongan kendaraan di seluruh Indonesia.
 - [Harga iPhone Bekas](https://tarifharga.com/harga-iphone-second/): Harga pasaran iPhone second semua tipe dan kapasitas.
+- [Harga Buah](https://tarifharga.com/harga-buah/): Kisaran harga 91 jenis buah per kg (jeruk, apel, alpukat, durian, kurma, mangga, pisang) hasil pemantauan pasar dan ritel online.
+- [Harga Ikan](https://tarifharga.com/harga-ikan/): Harga ikan kembung, bandeng, tongkol, teri, dan udang (rata-rata nasional SP2KP Kemendag) plus harga pelabuhan PIPP KKP.
+- [Paket Internet](https://tarifharga.com/paket-internet/): Paket internet rumah dan HP murah per bulan: Internet Rakyat, IndiHome, Orbit, Biznet, First Media, XL, Tri, dan Smartfren.
+- [Produk Terlaris Shopee](https://tarifharga.com/produk-terlaris-shopee/): Kurasi produk terlaris di Shopee beserta harga dan tautan tokonya.
 - [Promo Minimarket](https://tarifharga.com/promo/): Jadwal promo minimarket dan supermarket Indonesia: JSM akhir pean, PTW Indomaret, PSM Alfamart, HAP dan RPM Alfamidi, promo weekday Superindo, Harga Heran Yogya, Tebus Murah Lottemart, dan katalog mingguan lain beserta kanal resminya.
 
 ## Harga kartu Pokemon
