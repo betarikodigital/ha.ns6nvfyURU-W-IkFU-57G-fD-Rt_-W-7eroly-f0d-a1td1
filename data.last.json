@@ -1811,5 +1811,27 @@
         "harga": 2796417
       }
     ]
+  },
+  "pupuk": {
+    "tanggal": "2026-12-22",
+    "diperbarui": "2026-12-22",
+    "global_per": "2026-03",
+    "kurs_usd": 18406.25,
+    "usd_ton": {
+      "gb-urea": 725.63,
+      "gb-kcl": 380.63,
+      "gb-dap": 658.25,
+      "gb-tsp": 558.13,
+      "gb-rp": 152.5
+    },
+    "het": {
+      "pp-urea-subsidi": 1800,
+      "pp-npk-subsidi": 1840,
+      "pp-npk-kakao": 2640,
+      "pp-za-tebu": 1360,
+      "pp-organik-subsidi": 640
+    },
+    "sumber": "Kepmentan 1117/2025 + World Bank Pink Sheet (IndexMundi)",
+    "sumber_url": "https://tarifharga.com/harga-pupuk/"
   }
 }
