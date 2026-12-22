@@ -40,7 +40,7 @@ jobs:
         if: github.event_name != 'push'
         run: |
           failed=""
-          for s in emas bbm kurs sembako listrik lpg tol iphone paket; do
+          for s in emas bbm kurs sembako listrik lpg tol iphone paket pupuk; do
             echo "::group::fetch_${s}.py"
             if ! python "fetch_${s}.py"; then
               failed="$failed ${s}"
@@ -102,6 +102,7 @@ jobs:
               ("bbm_update",      "BBM",            35),
               ("tol.tanggal",     "Tol",            35),
               ("iphone.tanggal",  "iPhone (manual)", 25),
+              ("pupuk.tanggal",   "Pupuk",           3),
           ]
 
           basi = False
