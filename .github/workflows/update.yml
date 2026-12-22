@@ -3,7 +3,7 @@ name: Update harga
 on:
   schedule:
     - cron: "1 17 * * *"   # 00:01 WIB
-    - cron: "30 5 * * *"    # 12:30 WIB
+    - cron: "30 5 * * *"   # 12:30 WIB
   push:
     paths:
       - data.json
@@ -15,6 +15,10 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: update-harga
+  cancel-in-progress: false
 
 jobs:
   update:
@@ -31,47 +35,92 @@ jobs:
         with:
           python-version: "3.12"
 
-      # === Fetch data ===
-      - if: github.event_name != 'push'
-        run: python fetch_emas.py
+      # === Fetch semua data: gagal DICATAT, tidak menghentikan job ===
+      - name: Fetch data
+        if: github.event_name != 'push'
+        run: |
+          failed=""
+          for s in emas bbm kurs sembako listrik lpg tol iphone paket; do
+            echo "::group::fetch_${s}.py"
+            if ! python "fetch_${s}.py"; then
+              failed="$failed ${s}"
+              echo "::warning::fetch_${s}.py gagal"
+            fi
+            echo "::endgroup::"
+          done
+          if [ -n "$failed" ]; then
+            echo "FAILED_FETCHERS=${failed}" >> "$GITHUB_ENV"
+          fi
 
-      - if: github.event_name != 'push'
-        run: python fetch_bbm.py || true
+      - name: Generate halaman wilayah
+        run: python generate_wilayah.py
 
-      - if: github.event_name != 'push'
-        run: python fetch_kurs.py || true
+      - name: Update HTML dari data.json
+        run: python update.py
 
-      - if: github.event_name != 'push'
-        run: python fetch_sembako.py || true
-
-      - if: github.event_name != 'push'
-        run: python fetch_listrik.py || true
-
-      - if: github.event_name != 'push'
-        run: python fetch_lpg.py || true
-
-      - if: github.event_name != 'push'
-        run: python fetch_tol.py || true
-
-      - if: github.event_name != 'push'
-        run: python fetch_iphone.py || true
-
-      # BARU: paket internet (update tanggal dicek harian + hook API opsional)
-      - if: github.event_name != 'push'
-        run: python fetch_paket.py || true
-
-      # generate halaman harga per wilayah (sembako 32 provinsi,
-      # BBM 40 wilayah, LPG 31 wilayah, tol 24 rute) + sitemap + link.
-      # Dijalankan di semua event (termasuk push) supaya halaman langsung
-      # ada begitu file di-upload. Idempotent: aman dijalankan berulang.
-      - run: python generate_wilayah.py || true
-
-      - run: python update.py
-
-      - run: |
+      - name: Commit & push
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git diff --cached --quiet || git commit -m "Update harga"
+          git diff --cached --quiet || git commit -m "Update harga $(date -u '+%Y-%m-%d %H:%M UTC')"
           git pull --rebase origin "${{ github.ref_name }}"
           git push origin HEAD:"${{ github.ref_name }}"
+
+      # === Penjaga: commit sudah terlanjur jalan, tapi run tetap MERAH
+      #     kalau ada fetcher gagal atau data basi -> email notifikasi masuk ===
+      - name: Verifikasi hasil
+        if: always() && github.event_name != 'push'
+        run: |
+          if [ -n "${FAILED_FETCHERS:-}" ]; then
+            echo "::error::Fetcher gagal:${FAILED_FETCHERS}"
+            exit 1
+          fi
+          python - <<'EOF'
+          import json, sys
+          from datetime import date, datetime
+
+          with open("data.json") as f:
+              d = json.load(f)
+          today = date.today()
+
+          def get(path):
+              cur = d
+              for key in path.split("."):
+                  if not isinstance(cur, dict) or key not in cur:
+                      return None
+                  cur = cur[key]
+              return cur
+
+          # (path di data.json, label, batas usia hari) — sesuaikan batasnya
+          CEK = [
+              ("tanggal_emas",    "Emas",            3),
+              ("kurs.diperbarui", "Kurs",            3),
+              ("sembako.tanggal", "Sembako (PIHPS)", 5),   # PIHPS wajar lag 1-3 hari
+              ("tanggal_listrik", "Listrik",        35),
+              ("tanggal_lpg",     "LPG",            35),
+              ("bbm_update",      "BBM",            35),
+              ("tol.tanggal",     "Tol",            35),
+              ("iphone.tanggal",  "iPhone (manual)", 25),
+          ]
+
+          basi = False
+          for path, label, maks in CEK:
+              v = get(path)
+              if not v:
+                  print(f"::warning::{label}: tanggal kosong ({path})")
+                  continue
+              try:
+                  t = datetime.strptime(str(v)[:10], "%Y-%m-%d").date()
+              except ValueError:
+                  print(f"::warning::{label}: format tanggal tak terbaca: {v!r}")
+                  continue
+              usia = (today - t).days
+              if usia > maks:
+                  print(f"::error::{label} basi: data per {t} ({usia} hari, batas {maks})")
+                  basi = True
+              else:
+                  print(f"OK: {label} per {t} ({usia} hari)")
+
+          sys.exit(1 if basi else 0)
+          EOF
