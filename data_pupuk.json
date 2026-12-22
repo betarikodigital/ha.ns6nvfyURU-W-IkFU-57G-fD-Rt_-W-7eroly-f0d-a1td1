@@ -1,0 +1,480 @@
+{
+ "tanggal": "2026-12-22",
+ "diperbarui": "2026-12-22",
+ "judul": "Harga Pupuk",
+ "slug": "harga-pupuk",
+ "sumber_ringkas": [
+  "Keputusan Menteri Pertanian No. 1117/Kpts./SR.310/M/10/2025 (HET pupuk subsidi, efektif 22 Oktober 2025)",
+  "World Bank Commodity Price Data (Pink Sheet) via IndexMundi (benchmark dunia, per Maret 2026)",
+  "Kurs JISDOR Bank Indonesia (data.json tarifharga, harian)",
+  "Listing Tokopedia/Shopee/Lazada/Blibli/BigGo untuk harga non-subsidi (Desember 2026)"
+ ],
+ "het": {
+  "sumber": "Keputusan Menteri Pertanian No. 1117/Kpts./SR.310/M/10/2025",
+  "berlaku": "2025-10-22",
+  "catatan": "HET berlaku nasional; penjualan hanya lewat kios resmi ber-RDKK. Alokasi pupuk subsidi 2026: 9,55 juta ton untuk ±12,7 juta petani (Urea 4,42 juta ton, NPK 4,47 juta ton).",
+  "items": [
+   {
+    "id": "pp-urea-subsidi",
+    "nama": "Pupuk Urea subsidi (N 46%)",
+    "small": "HET nasional · sak 50 kg",
+    "harga_kg": 1800,
+    "harga_sak": 90000,
+    "harga_lama_kg": 2250,
+    "harga_lama_sak": 112500,
+    "satuan": "per kg",
+    "tampil": "Rp1.800",
+    "prosa": "HET urea subsidi turun dari Rp2.250/kg (Rp112.500/sak) menjadi <b>Rp1.800/kg atau Rp90.000 per sak 50 kg</b> sejak 22 Oktober 2025 lewat Kepmentan 1117/Kpts./SR.310/M/10/2025. Ini patokan termurah urea di Indonesia, berlaku nasional untuk padi, jagung, kedelai, dan tanaman pangan lain yang terdaftar di e-RDKK. Alokasi urea subsidi 2026 sekitar 4,42 juta ton.",
+    "sumber": "Kepmentan 1117/2025 · Kementerian Pertanian",
+    "kw": "harga pupuk urea subsidi 50 kg, harga pupuk urea, urea subsidi, harga pupuk subsidi"
+   },
+   {
+    "id": "pp-npk-subsidi",
+    "nama": "Pupuk NPK subsidi (Phonska 15-15-15)",
+    "small": "HET nasional · sak 50 kg",
+    "harga_kg": 1840,
+    "harga_sak": 92000,
+    "harga_lama_kg": 2300,
+    "harga_lama_sak": 115000,
+    "satuan": "per kg",
+    "tampil": "Rp1.840",
+    "prosa": "NPK Phonska subsidi dipatok <b>Rp1.840/kg (Rp92.000/sak 50 kg)</b>, turun dari Rp2.300/kg. Phonska adalah pupuk majemuk paling dipakai untuk padi dan jagung karena satu sak sudah mengandung nitrogen, fosfor, dan kalium seimbang. Alokasi NPK subsidi 2026 sekitar 4,47 juta ton — terbesar kedua setelah urea.",
+    "sumber": "Kepmentan 1117/2025 · Kementerian Pertanian",
+    "kw": "harga pupuk npk, harga pupuk phonska, pupuk phonska subsidi, harga pupuk subsidi"
+   },
+   {
+    "id": "pp-npk-kakao",
+    "nama": "NPK Kakao/Kebomas subsidi",
+    "small": "Formula khusus kebun kakao · sak 50 kg",
+    "harga_kg": 2640,
+    "harga_sak": 132000,
+    "harga_lama_kg": 3300,
+    "harga_lama_sak": 165000,
+    "satuan": "per kg",
+    "tampil": "Rp2.640",
+    "prosa": "NPK formula khusus kakao (merek Kebomas produksi Petrokimia Gresik) sekarang <b>Rp2.640/kg (Rp132.000/sak)</b>, dari Rp3.300/kg. Hanya bisa dibeli petani kakao terdaftar e-RDKK di kios resmi. Kata kunci 'harga pupuk kebomas 50 kg' dan 'daftar harga pupuk kakao' paling sering mencari harga ini.",
+    "sumber": "Kepmentan 1117/2025 · Kementerian Pertanian",
+    "kw": "harga pupuk kebomas, npk kakao subsidi, daftar harga pupuk kakao"
+   },
+   {
+    "id": "pp-za-tebu",
+    "nama": "Pupuk ZA subsidi (khusus tebu)",
+    "small": "HET khusus · tebu rakyat · sak 50 kg",
+    "harga_kg": 1360,
+    "harga_sak": 68000,
+    "harga_lama_kg": 1700,
+    "harga_lama_sak": 85000,
+    "satuan": "per kg",
+    "tampil": "Rp1.360",
+    "prosa": "ZA (amonium sulfat) subsidi hanya untuk petani tebu rakyat: <b>Rp1.360/kg (Rp68.000/sak)</b>, dari Rp1.700/kg. Di luar program tebu, ZA dijual non-subsidi sebagai 'ZA Plus' dengan harga pasar bebas — lihat bagian pupuk tunggal.",
+    "sumber": "Kepmentan 1117/2025 · Kementerian Pertanian",
+    "kw": "harga pupuk za, harga pupuk za 50 kg, pupuk za subsidi tebu"
+   },
+   {
+    "id": "pp-organik-subsidi",
+    "nama": "Pupuk organik subsidi (Petroganik dll)",
+    "small": "HET nasional · karung 50 kg",
+    "harga_kg": 640,
+    "harga_sak": 32000,
+    "harga_lama_kg": 800,
+    "harga_lama_sak": 40000,
+    "satuan": "per kg",
+    "tampil": "Rp640",
+    "prosa": "Pupuk organik bersubsidi (Petroganik dan merek BUMN lain) dipatok <b>Rp640/kg (Rp32.000/karung 50 kg)</b>, dari Rp800/kg. Dipakai untuk perbaikan tanah bersama pupuk kimia. Di marketplace, Petroganik repack 1 kg dijual Rp4.899-5.820 — per kg-nya jauh lebih mahal dari karungan resmi.",
+    "sumber": "Kepmentan 1117/2025 · Kementerian Pertanian",
+    "kw": "harga pupuk organik, petroganik, harga petroganik, pupuk organik subsidi"
+   }
+  ]
+ },
+ "kategori": {
+  "urea_non_subsidi": [
+   {
+    "id": "pp-nitrea-50",
+    "nama": "Urea Nitrea non-subsidi 50 kg",
+    "small": "Petrokimia Gresik · kemasan pabrik",
+    "harga_low": 500000,
+    "harga_high": 560000,
+    "tampil": "Rp500.000–560.000",
+    "satuan": "per sak 50 kg",
+    "prosa": "Urea non-subsidi merek Nitrea (Petrokimia Gresik) beredar Rp500.000-560.000 per sak 50 kg (contoh listing Lazada Sidoarjo Rp501.500, Desember 2026) — sekitar Rp10.000-11.200/kg. Kualitas sama dengan urea subsidi (N 46%), bedanya tanpa subsidi dan bebas dibeli siapa saja tanpa e-RDKK.",
+    "sumber": "Lazada/kios pupuk · Dicek Desember 2026",
+    "kw": "harga pupuk urea non subsidi, harga pupuk urea non subsidi 50 kg, pupuk urea non subsidi, harga urea non subsidi"
+   },
+   {
+    "id": "pp-kaltimbo-50",
+    "nama": "Kaltimbo urea 50 kg",
+    "small": "Pupuk Kaltim · non-subsidi",
+    "harga_low": 480000,
+    "harga_high": 560000,
+    "tampil": "±Rp500.000",
+    "satuan": "per sak 50 kg",
+    "prosa": "Urea Pupuk Kaltim (Kaltimbo) non-subsidi umumnya Rp480.000-560.000 per sak di luar Jawa sedikit lebih mahal karena ongkos kirim. Listing marketplace untuk urea kemasan pabrik 50 kg berkisar Rp500.000-an; harga eceran repack lebih tinggi per kg-nya.",
+    "sumber": "marketplace (Lazada/Shopee) · Dicek Desember 2026",
+    "kw": "harga pupuk urea 50 kg, harga pupuk kaltimbo, urea non subsidi 50 kg"
+   },
+   {
+    "id": "pp-urea-repack",
+    "nama": "Urea putih repack 500 g - 1 kg",
+    "small": "Eceran untuk tanaman rumah",
+    "harga_low": 6500,
+    "harga_high": 15000,
+    "tampil": "Rp6.500–15.000",
+    "satuan": "per kg (repack)",
+    "prosa": "Eceran urea untuk kebun rumahan dijual Rp6.500 per repack 500 g (≈Rp13.000/kg) sampai Rp10.000-15.000/kg untuk kemasan 1 kg. Jauh lebih mahal per kg dibanding karungan — untuk kebutuhan di atas 10 kg selalu lebih hemat beli per sak.",
+    "sumber": "Lazada (Bogor) & marketplace · Dicek Desember 2026",
+    "kw": "harga urea 1 kg, harga 1 sak pupuk urea, harga pupuk eceran"
+   }
+  ],
+  "npk_non_subsidi": [
+   {
+    "id": "pp-phonska-nonsub-5",
+    "nama": "Phonska non-subsidi repack 5 kg",
+    "small": "Petrokimia Gresik · granul merah",
+    "harga_low": 34000,
+    "harga_high": 40000,
+    "tampil": "Rp34.999",
+    "satuan": "per 5 kg",
+    "prosa": "NPK Phonska non-subsidi kemasan repack 5 kg dijual Rp34.999 (≈Rp7.000/kg) di Tokopedia. Kemasan kecil seperti ini cocok untuk kebun pekarangan; untuk lahan satu hektar lebih hemat membeli kemasan pabrik 25-50 kg atau memakai kuota subsidi.",
+    "sumber": "Tokopedia · Dicek Desember 2026",
+    "kw": "harga phonska, harga pupuk phonska 5 kg, daftar harga pupuk phonska"
+   },
+   {
+    "id": "pp-phonska-plus-25",
+    "nama": "Phonska Plus 15-15-15 (25 kg)",
+    "small": "Kemasan pabrik · via cargo",
+    "harga_low": 700000,
+    "harga_high": 720000,
+    "tampil": "Rp703.115",
+    "satuan": "per sak 25 kg",
+    "prosa": "NPK Phonska Plus 15-15-15 kemasan pabrik 25 kg sekitar Rp703.115 (≈Rp28.125/kg) via cargo. Formula Plus punya tambahan magnesium dan belerang, populer untuk hortikultura dan tembakau. Harga per kg-nya sekitar 15x lipat NPK subsidi (Rp1.840/kg) — itulah selisih subsidi nyata.",
+    "sumber": "Tokopedia (via cargo) · Dicek Desember 2026",
+    "kw": "harga phonska plus, harga npk 15 15 15, harga pupuk npk phonska"
+   },
+   {
+    "id": "pp-mutiara-16-50",
+    "nama": "NPK Mutiara 16-16-16 (Meroke) 50 kg",
+    "small": "Kemasan pabrik · importir umum",
+    "harga_low": 1045800,
+    "harga_high": 1569000,
+    "tampil": "Rp1,04–1,57 juta",
+    "satuan": "per sak 50 kg",
+    "prosa": "Pupuk NPK Mutiara 16-16-16 (produksi PT Meroke) 50 kg kemasan pabrik kini Rp1.045.800-1.569.000 per sak (≈Rp20.900-31.380/kg) — naik signifikan mengikuti harga NPK dunia. Setahun lalu harga Mutiara masih Rp700-900 ribuan. Kata kunci 'harga pupuk npk mutiara 50 kg' termasuk yang paling banyak dicari (±5.000/bulan).",
+    "sumber": "Shopee/Tokopedia/Blibli · Dicek Desember 2026",
+    "kw": "harga pupuk npk mutiara 50 kg, harga pupuk mutiara 16 16 16, daftar harga pupuk npk mutiara 50 kg, pupuk mutiara 16 16 16, harga pupuk mutiara, harga pupuk npk 16 16 16"
+   },
+   {
+    "id": "pp-nitrophoska-1",
+    "nama": "Nitrophoska 15-15-15 (BASF) 1 kg",
+    "small": "Pupuk kristal impor",
+    "harga_low": 35000,
+    "harga_high": 36538,
+    "tampil": "Rp35.000–36.538",
+    "satuan": "per kg",
+    "prosa": "Nitrophoska 15-15-15 dari BASF (Jerman) beredar Rp35.000-36.538/kg. Pupuk kristal fully water soluble, favorit untuk kocor dan hidroponik. 25 kg-nya (Kalinitra/KNO3 dan Nitrophoska Blue) dijual importir di kisaran Rp1,5 juta.",
+    "sumber": "Shopee/Tokopedia · Dicek Desember 2026",
+    "kw": "harga pupuk nitrophoska, nitrophoska 15 15 15, harga npk kristal"
+   },
+   {
+    "id": "pp-mutiara-repack-1",
+    "nama": "NPK Mutiara repack 1 kg",
+    "small": "Eceran kemasan ulang",
+    "harga_low": 12350,
+    "harga_high": 23000,
+    "tampil": "Rp12.350–23.000",
+    "satuan": "per kg",
+    "prosa": "Repack 1 kg Mutiara 16-16-16 dijual Rp12.350-23.000 tergantung penjual dan ongkir. Sama seperti pupuk lain: eceran memang praktis untuk pot dan kebun kecil, tapi per kg-nya 30-90% lebih mahal dari kemasan pabrik.",
+    "sumber": "Lazada/Shopee · Dicek Desember 2026",
+    "kw": "harga pupuk npk 1 kg, npk mutiara repack, harga pupuk eceran npk"
+   }
+  ],
+  "pupuk_tunggal": [
+   {
+    "id": "pp-kcl-mahkota-50",
+    "nama": "KCL/MOP Mahkota 50 kg",
+    "small": "Kalium klorida · impor Kanada",
+    "harga_low": 485000,
+    "harga_high": 900000,
+    "tampil": "Rp485.000–900.000",
+    "satuan": "per sak 50 kg",
+    "prosa": "Pupuk KCL merek Mahkota 50 kg beredar Rp485.000-900.000 per sak (listing Blibli 'impor Kanada' Rp485.000; Tokopedia via cargo Rp645.000-900.000). Kios umumnya menjual Rp550.000-650.000. KCL adalah sumber kalium utama untuk sawit, kopi, dan buah-buahan. Bentuk cairnya (KCL cair/kalium cair untuk kocor dan semprot) dijual per liter 500 ml-1 liter di marketplace dengan harga beragam per merek.",
+    "sumber": "Blibli/Tokopedia · Dicek Desember 2026",
+    "kw": "harga pupuk kcl, harga pupuk kcl 50 kg, harga pupuk kcl mahkota 50 kg, harga kcl, kcl cair, harga pupuk mahkota"
+   },
+   {
+    "id": "pp-sp36-tsp-50",
+    "nama": "SP-36 / TSP 50 kg",
+    "small": "Superfosfat · Meroke",
+    "harga_low": 1370000,
+    "harga_high": 1642000,
+    "tampil": "Rp1,37–1,64 juta",
+    "satuan": "per sak 50 kg",
+    "prosa": "Pupuk TSP 46% (Meroke) kemasan pabrik 50 kg kini Rp1.370.000-1.642.000 per sak — salah satu yang naik paling tajam, sejalan harga TSP dunia yang naik ke US$558/ton. TSP/SP-36 dipakai untuk penguatan akar dan fase awal tanaman. Alternatif lebih murah: Fertiphos atau Rock Phosphate di bawah.",
+    "sumber": "Tokopedia (via cargo) · Dicek Desember 2026",
+    "kw": "harga pupuk sp 36, harga pupuk sp36, harga pupuk tsp, harga pupuk tsp 50 kg"
+   },
+   {
+    "id": "pp-fertiphos-50",
+    "nama": "Fertiphos 50 kg",
+    "small": "Fosfat alam · Petrokimia Gresik",
+    "harga_low": 237250,
+    "harga_high": 370000,
+    "tampil": "Rp237.250–370.000",
+    "satuan": "per sak 50 kg",
+    "prosa": "Fertiphos (fosfat alam Petrokimia Gresik) 50 kg dijual Rp237.250-370.000 tergantung varian warna (abu-abu Rp237.250-280.000; hitam 'TSP Fertiphos' merek Pak Tani Rp370.000). Kandungan P2O5 lebih rendah dari TSP tapi jauh lebih murah — pilihan populer untuk pembenah tanah sawit dan perkebunan.",
+    "sumber": "Tokopedia/Shopee · Dicek Desember 2026",
+    "kw": "harga pupuk fertiphos, harga pupuk fertiphos 50 kg, daftar harga pupuk fertiphos"
+   },
+   {
+    "id": "pp-rp-50",
+    "nama": "Rock Phosphate (RP) 50 kg",
+    "small": "Fosfat alam impor (daun sawit)",
+    "harga_low": 223600,
+    "harga_high": 260000,
+    "tampil": "Rp223.600–260.000",
+    "satuan": "per sak 50 kg",
+    "prosa": "Pupuk RP (rock phosphate) merek Daun Sawit 50 kg: Rp223.600-260.000 per sak (Blibli rata-rata Rp246.500; repack 1 kg Rp10.000). Larut lambat, cocok untuk tanaman tahunan. Harga rock phosphate dunia stabil di US$152,50/ton sejak November 2025.",
+    "sumber": "Tokopedia/Blibli/Shopee · Dicek Desember 2026",
+    "kw": "harga pupuk rp, harga pupuk rp 50 kg, rock phosphate harga, daftar harga pupuk rock phosphate"
+   },
+   {
+    "id": "pp-za-plus-50",
+    "nama": "ZA Plus non-subsidi 50 kg",
+    "small": "Amonium sulfat + Zn · Petrokimia",
+    "harga_low": 455000,
+    "harga_high": 595000,
+    "tampil": "Rp455.000–595.000",
+    "satuan": "per sak 50 kg",
+    "prosa": "Petro ZA Plus (N 21%, S 24%, plus Zn) non-subsidi 50 kg: Rp455.000-595.000 per sak. Repack 1 kg Rp13.500. ZA Plus dipakai untuk tanaman yang butuh belerang seperti sawit, tebu, dan hortikultura — sedangkan ZA subsidi Rp1.360/kg hanya untuk tebu rakyat.",
+    "sumber": "Tokopedia/Blibli/PadiUMKM · Dicek Desember 2026",
+    "kw": "harga pupuk za, harga pupuk za 50 kg, za plus harga, harga za non subsidi"
+   },
+   {
+    "id": "pp-dolomit-50",
+    "nama": "Dolomit / kapur pertanian 50 kg",
+    "small": "Penetral pH tanah · kemasan pabrik",
+    "harga_low": 44202,
+    "harga_high": 135000,
+    "tampil": "Rp44.000–135.000",
+    "satuan": "per sak 50 kg",
+    "prosa": "Kapur dolomit 50 kg kemasan pabrik Rp44.202-135.000 per sak (Lazada karungan Rp44.202; Batumas kemasan pabrik Rp135.000 di Blibli; kios umumnya Rp50-60 ribuan). Repack 1 kg Rp3.500-9.899. Dolomit menaikkan pH tanah masam dan menambah kalsium-magnesium — wajib untuk lahan sawah dan kebun setelah panen.",
+    "sumber": "Lazada/Blibli/Tokopedia · Dicek Desember 2026",
+    "kw": "harga dolomit, harga dolomit 50 kg, harga kapur dolomit, harga kapur dolomit 50 kg, harga pupuk dolomit, harga pupuk dolomit 50 kg, harga dolomit per sak, harga dolomit per kg"
+   },
+   {
+    "id": "pp-kno3-25",
+    "nama": "KNO3 putih (kalium nitrat) 25 kg",
+    "small": "Meroke Kalinitra / impor",
+    "harga_low": 1444250,
+    "harga_high": 2337500,
+    "tampil": "Rp1,44–2,34 juta",
+    "satuan": "per sak 25 kg",
+    "prosa": "KNO3 putih 25 kg kemasan pabrik: Rp1.444.250-2.337.500 (BigGo Desember 2026; Kalinitra Meroke Rp1.501.500-1.550.000). KNO3 adalah pupuk generatif (nitrat + kalium tinggi) untuk memacu bunga dan buah — topper durian, mangga, dan cabai. Eceran: repack 1 kg (PN Pak Tani) Rp42.500; 100 g Rp10.000; KNO3 cair 1 liter Rp15.360.",
+    "sumber": "BigGo/Tokopedia/Lazada · Dicek Desember 2026",
+    "kw": "harga kno3 putih, harga kno3, harga pupuk kno3, kno3 25 kg"
+   },
+   {
+    "id": "pp-mkp-1",
+    "nama": "MKP (monokalium fosfat) 1 kg",
+    "small": "Pak Tani / HX · kristal",
+    "harga_low": 41900,
+    "harga_high": 72000,
+    "tampil": "Rp41.900–72.000",
+    "satuan": "per kg",
+    "prosa": "Pupuk MKP merek Pak Tani 1 kg Rp41.900; merek HX Rp72.000; repack 100 g Rp11.250. MKP (0-52-34) adalah pupuk fosfor-kalium larut air untuk fase generatif — memacu bunga, mengisi buah, dan mengurangi keguguran bunga. Sangat populer di komunitas tanaman buah.",
+    "sumber": "Tokopedia/Lazada · Dicek Desember 2026",
+    "kw": "harga pupuk mkp, harga pupuk mkp 1 kg, harga mkp pak tani 1kg, mkp harga, harga pupuk mkp pak tani"
+   },
+   {
+    "id": "pp-ultradap-1",
+    "nama": "Ultradap (MAP) 1 kg",
+    "small": "Pak Tani · monoammonium fosfat",
+    "harga_low": 66832,
+    "harga_high": 79680,
+    "tampil": "Rp66.832–79.680",
+    "satuan": "per kg",
+    "prosa": "Ultradap Pak Tani 1 kg (monoammonium phosphate 11-44-0) Rp66.832-79.680; repack 200 g Rp14.500. MAP memacu pertumbuhan akar dan batang di fase awal — pasangan MKP yang justru untuk fase generatif. Keduanya paling sering dicari berpasangan oleh petani hortikultura.",
+    "sumber": "Shopee/Tokopedia/Lazada · Dicek Desember 2026",
+    "kw": "harga ultradap, harga ultradap 1 kg, ultradap pak tani, harga pupuk ultradap"
+   },
+   {
+    "id": "pp-asam-humat-25",
+    "nama": "Asam humat 85% (25 kg)",
+    "small": "Sloan / Mudanjiang · sodium humate",
+    "harga_low": 234000,
+    "harga_high": 500000,
+    "tampil": "Rp234.000–500.000",
+    "satuan": "per sak 25 kg",
+    "prosa": "Asam humat 85% 25 kg (merek Sloan Rp250.000; Mudanjiang Rp320.000; kisaran pasar Rp234.000-500.000). Pembenah tanah dari bahan organik terlarut yang memperbaiki struktur tanah dan penyerapan hara — sering dikombinasikan dengan pupuk kocor untuk durian dan sawit. Asam humat cair kemasan 1 liter dijual Rp50-150 ribuan.",
+    "sumber": "Tokopedia · Dicek Desember 2026",
+    "kw": "harga asam humat, asam humat 25 kg, harga asam humat 1 kg, asam humat cair"
+   }
+  ],
+  "organik_cair": [
+   {
+    "id": "pp-petroganik-1",
+    "nama": "Petroganik repack 1 kg",
+    "small": "Pupuk organik Petrokimia Gresik",
+    "harga_low": 4899,
+    "harga_high": 5820,
+    "tampil": "Rp4.899–5.820",
+    "satuan": "per kg (repack)",
+    "prosa": "Petroganik repack 1 kg Rp4.899-5.820 di Shopee. Karung 50 kg versi subsidi jauh lebih murah: Rp640/kg (Rp32.000/karung). Petroganik adalah pupuk organik BUMN berbahan baku limbah organik terolah yang paling mudah ditemui di kios resmi.",
+    "sumber": "Shopee · Dicek Desember 2026",
+    "kw": "harga petroganik, petroganik harga, harga pupuk organik, daftar harga pupuk organik"
+   },
+   {
+    "id": "pp-organik-cair-1l",
+    "nama": "Pupuk organik cair (POC) 1 liter",
+    "small": "Aneka merek lokal",
+    "harga_low": 32000,
+    "harga_high": 58000,
+    "tampil": "Rp32.000–58.000",
+    "satuan": "per liter",
+    "prosa": "Pupuk cair organik 1 liter dari merek lokal beredar Rp32.000-58.181. POC dipakai untuk semprot daun dan kocor — kadar hara lebih rendah dari pupuk kimia tapi aman untuk tanah. Untuk skala besar, membuat POC sendiri dengan EM4 jauh lebih murah (±Rp10-20 ribu/liter bahan).",
+    "sumber": "Tokopedia · Dicek Desember 2026",
+    "kw": "pupuk cair organik, harga pupuk cair organik, harga pupuk organik cair, daftar harga pupuk cair"
+   },
+   {
+    "id": "pp-em4-1l",
+    "nama": "EM4 pertanian 1 liter",
+    "small": "Bakteri pengurai · fermentasi",
+    "harga_low": 35500,
+    "harga_high": 63000,
+    "tampil": "Rp35.500–63.000",
+    "satuan": "per liter",
+    "prosa": "EM4 pertanian 1 liter Rp35.500-63.000 (Blibli Songgolangit Rp43.500; EM4 kuning plus molase Rp22.000-an; EM4 pink perikanan Rp47.700). EM4 berisi mikroorganisme efektif untuk fermentasi kompos, MOL, dan pakan ternak — satu botol bisa membuat puluhan liter larutan kerja.",
+    "sumber": "Blibli/Tokopedia/Lazada · Dicek Desember 2026",
+    "kw": "harga em4, harga em4 pertanian, harga em4 per liter, harga 1 botol em4, em4 untuk pupuk"
+   },
+   {
+    "id": "pp-eco-farming",
+    "nama": "Eco Farming (PT Best) per kemasan",
+    "small": "Pupuk organik cair premium",
+    "harga_low": 95000,
+    "harga_high": 155000,
+    "tampil": "Rp95.000–155.000",
+    "satuan": "per kemasan",
+    "prosa": "Pupuk organik cair Eco Farming (PT Best) dijual Rp95.000-155.000 per kemasan (tube 30 g Rp95.000-100.000; botol premium Rp125.000-155.000, Lazada Rp129.000) — sebagian besar lewat jaringan member/distributor resmi, sehingga harga retail bisa bervariasi. Untuk harga terbaru dan pendaftaran member, hubungi distributor resmi PT Best.",
+    "sumber": "Lazada/Shopee · Dicek Desember 2026",
+    "kw": "harga eco farming, harga pupuk eco farming, pupuk eco farming, harga eco farming 1 botol, daftar harga eco farming, eco farming pupuk organik"
+   },
+   {
+    "id": "pp-gandasil-b",
+    "nama": "Gandasil B 500 gram",
+    "small": "Pupuk daun fase generatif",
+    "harga_low": 55000,
+    "harga_high": 83500,
+    "tampil": "Rp55.000–83.500",
+    "satuan": "per 500 g",
+    "prosa": "Gandasil B 500 g kemasan pabrik Rp55.000-83.500 (repack Rp20.000-35.000). Gandasil B untuk pembentukan bunga dan buah, sedangkan Gandasil D untuk fase vegetatif daun. Takaran umum 30 g per 10 liter air. Dua-duanya termasuk 'pupuk paten' paling laris di toko pertanian.",
+    "sumber": "Tokopedia/Lazada/Blibli · Dicek Desember 2026",
+    "kw": "harga gandasil b, gandasil b 500 gram, harga gandasil, harga pupuk gandasil b 500 gram"
+   }
+  ],
+  "sawit_slow_release": [
+   {
+    "id": "pp-pillow-box",
+    "nama": "Pillow slow release 1 box (10 sachet)",
+    "small": "Pupuk bantal sawit",
+    "harga_low": 62500,
+    "harga_high": 75000,
+    "tampil": "Rp62.500",
+    "satuan": "per box isi 10",
+    "prosa": "Pupuk Pillow slow release 1 box isi 10 sachet Rp62.500 (Lazada). Pupuk 'bantal' ini ditanam di pangkal pelepah sawit dan melepas hara 3-6 bulan — menghemat tenaga pemupukan sampai 50%. Kata kunci 'harga pupuk pillow slow release' dan 'harga pupuk pillow slow release untuk sawit' ramai dicari pekebun swadaya.",
+    "sumber": "Lazada · Dicek Desember 2026",
+    "kw": "harga pupuk pillow slow release, harga pupuk pillow slow release untuk sawit, harga pillow slow release, jual pupuk pillow slow release"
+   },
+   {
+    "id": "pp-pillow-dus",
+    "nama": "Pillow slow release 1 dus (12 box)",
+    "small": "120 sachet · untuk ±6 ha",
+    "harga_low": 960000,
+    "harga_high": 1150000,
+    "tampil": "Rp960.000–1,15 juta",
+    "satuan": "per dus isi 120",
+    "prosa": "Satu dus besar isi 12 box (120 sachet) Rp960.000-1.150.000 (Tokopedia Rp960.000; Shopee Rp1.150.000). Umumnya dipakai pekebun swadaya untuk substitusi sebagian pemupukan NPK konvensional — 2-3 sachet per pohon dewasa per tahun.",
+    "sumber": "Tokopedia/Shopee · Dicek Desember 2026",
+    "kw": "harga pupuk pillow slow release dus, pupuk sawit pillow, harga pupuk slow release"
+   },
+   {
+    "id": "pp-borat-25",
+    "nama": "Pupuk borat sawit 25 kg",
+    "small": "Boron 46% (B2O3) · Mahkota",
+    "harga_low": 875000,
+    "harga_high": 1200000,
+    "tampil": "Rp875.000–1,2 juta",
+    "satuan": "per sak 25 kg",
+    "prosa": "Pupuk borat (boron) untuk sawit 25 kg: Rp875.000-1.200.000 (Mahkota Rp1.200.000; listing sawit 25 kg Rp875.000-934.499). Boron mencegah gejala kerdil dan 'pecah pelapah'. Alternatif eceran: Boron Cap Tawon 1 kg Rp70.000 atau repack 1 kg Rp5.900-13.500. Harga borat naik ±Rp100 ribu/sak dibanding 2025.",
+    "sumber": "Tokopedia/Lazada · Dicek Desember 2026",
+    "kw": "harga pupuk borat, harga pupuk borat sawit, daftar harga pupuk borat, harga borat mahkota"
+   },
+   {
+    "id": "pp-dekastar",
+    "nama": "Dekastar (Osmocote) slow release",
+    "small": "Media tanam & tanaman hias",
+    "harga_low": 28000,
+    "harga_high": 109000,
+    "tampil": "Rp28.000–109.000",
+    "satuan": "per kemasan",
+    "prosa": "Dekastar 13-13-13 (teknologi Osmocote) untuk tanaman hias dan bibit: 500 g Rp109.000; 100 g Rp28.000-35.500. Pupuk bersalut slow release standar industri pembibitan — lepas hara 3-4 bulan sesuai suhu tanah.",
+    "sumber": "Blibli · Dicek Desember 2026",
+    "kw": "harga dekastar, dekastar plus, pupuk slow release tanaman hias"
+   }
+  ]
+ },
+ "global": {
+  "sumber": "World Bank Commodity Price Data (Pink Sheet) via IndexMundi",
+  "sumber_url": "https://www.indexmundi.com/commodities/?commodity=urea&months=12",
+  "data_per": "2026-03",
+  "satuan": "USD per metrik ton",
+  "kurs_usd": 18406.25,
+  "items": [
+   {
+    "id": "gb-urea",
+    "nama": "Urea (Black Sea, FOB)",
+    "usd": 725.63,
+    "per": "2026-03",
+    "per_bulan": "+53,7%",
+    "vs_des": "+85%",
+    "idr_kg": 13356
+   },
+   {
+    "id": "gb-kcl",
+    "nama": "KCL / MOP (kalium klorida)",
+    "usd": 380.63,
+    "per": "2026-03",
+    "per_bulan": "+2,2%",
+    "vs_des": "+7%",
+    "idr_kg": 7006
+   },
+   {
+    "id": "gb-dap",
+    "nama": "DAP",
+    "usd": 658.25,
+    "per": "2026-03",
+    "per_bulan": "+5,1%",
+    "vs_des": "+5%",
+    "idr_kg": 12116
+   },
+   {
+    "id": "gb-tsp",
+    "nama": "TSP (triplesuperfosfat)",
+    "usd": 558.13,
+    "per": "2026-03",
+    "per_bulan": "+4,1%",
+    "vs_des": "-12%",
+    "idr_kg": 10273
+   },
+   {
+    "id": "gb-rp",
+    "nama": "Rock phosphate",
+    "usd": 152.5,
+    "per": "2026-03",
+    "per_bulan": "0,0%",
+    "vs_des": "0%",
+    "idr_kg": 2807
+   }
+  ]
+ },
+ "catatan": "HET pupuk subsidi mengikuti SK Menteri Pertanian (berubah tidak teratur). Harga non-subsidi adalah kisaran retail marketplace/kios Desember 2026 dan bergeser mengikuti harga dunia + kurs. Halaman diperiksa otomatis setiap hari oleh fetch_pupuk.py."
+}
