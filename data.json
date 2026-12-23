@@ -1,40 +1,40 @@
 {
-  "tanggal": "2026-12-22",
+  "tanggal": "2026-12-23",
   "harga": {
     "antam": {
-      "jual": 2475000,
-      "buyback": 2158000
+      "jual": 2467000,
+      "buyback": 2156000
     },
     "ubs": {
-      "jual": 2340000,
-      "buyback": 2158000
+      "jual": 2336000,
+      "buyback": 2156000
     },
     "galeri24": {
-      "jual": 2317000,
-      "buyback": 2182000
+      "jual": 2314000,
+      "buyback": 2180000
     },
     "pertalite": 10000,
     "pertamax": 15950,
     "pertamax_turbo": 19600,
     "dexlite": 23700,
     "pertamina_dex": 25200,
-    "usd": 18406.25,
-    "beras_bawah": 15085,
-    "beras_medium": 16841,
-    "beras_premium": 18237,
-    "daging_ayam": 41569,
-    "daging_sapi": 153750,
-    "telur_ayam": 30691,
-    "bawang_merah": 42932,
-    "bawang_putih": 38568,
-    "cabai_merah_besar": 82694,
-    "cabai_merah_keriting": 97240,
-    "cabai_rawit_hijau": 74898,
-    "cabai_rawit_merah": 105289,
-    "minyak_goreng_curah": 20215,
-    "minyak_goreng_kemasan": 24278,
-    "gula_premium": 20788,
-    "gula_lokal": 19890,
+    "usd": 18424.27,
+    "beras_bawah": 15175,
+    "beras_medium": 16902,
+    "beras_premium": 18274,
+    "daging_ayam": 41541,
+    "daging_sapi": 153848,
+    "telur_ayam": 30639,
+    "bawang_merah": 43224,
+    "bawang_putih": 38833,
+    "cabai_merah_besar": 85262,
+    "cabai_merah_keriting": 96976,
+    "cabai_rawit_hijau": 75676,
+    "cabai_rawit_merah": 107545,
+    "minyak_goreng_curah": 20222,
+    "minyak_goreng_kemasan": 24402,
+    "gula_premium": 20859,
+    "gula_lokal": 20030,
     "listrik_900": 1352,
     "listrik_1300": 1445,
     "listrik_2200": 1445,
@@ -43,150 +43,150 @@
     "lpg_5_5kg": 107000,
     "tol_jakarta_cikampek": 27000
   },
-  "tanggal_emas": "2026-12-22",
-  "bbm_sumber": "Kompas",
-  "bbm_sumber_url": "https://otomotif.kompas.com/read/2026/12/16/071200015/daftar-harga-bbm-pertamina-16-desember-2026",
-  "bbm_update": "2026-12-22",
+  "tanggal_emas": "2026-12-23",
+  "bbm_sumber": "CNBC Indonesia",
+  "bbm_sumber_url": "https://www.cnbcindonesia.com/news/20261214082218-4-793808/resmi-daftar-harga-bbm-di-seluruh-spbu-ri-berlaku-14-desember-2026",
+  "bbm_update": "2026-12-23",
   "bbm_validated": true,
   "kurs": {
     "usd": {
-      "tengah": 18406.25
+      "tengah": 18424.27
     },
     "sumber": "ExchangeRate-API",
     "sumber_url": "https://open.er-api.com/v6/latest/USD",
     "jenis_kurs": "Mid-market rate",
-    "tanggal_kurs": "Tue, 22 De",
-    "diperbarui": "2026-12-22",
+    "tanggal_kurs": "Wed, 23 De",
+    "diperbarui": "2026-12-23",
     "validated": true,
     "sumber_lain": []
   },
   "sembako": {
     "harga": {
-      "bawang_merah": 42932,
-      "bawang_putih": 38568,
-      "beras_bawah": 15085,
-      "beras_medium": 16841,
-      "beras_premium": 18237,
-      "cabai_merah_besar": 82694,
-      "cabai_merah_keriting": 97240,
-      "cabai_rawit_hijau": 74898,
-      "cabai_rawit_merah": 105289,
-      "daging_ayam": 41569,
-      "daging_sapi": 153750,
-      "gula_lokal": 19890,
-      "gula_premium": 20788,
-      "minyak_goreng_curah": 20215,
-      "minyak_goreng_kemasan": 24278,
-      "telur_ayam": 30691
+      "bawang_merah": 43224,
+      "bawang_putih": 38833,
+      "beras_bawah": 15175,
+      "beras_medium": 16902,
+      "beras_premium": 18274,
+      "cabai_merah_besar": 85262,
+      "cabai_merah_keriting": 96976,
+      "cabai_rawit_hijau": 75676,
+      "cabai_rawit_merah": 107545,
+      "daging_ayam": 41541,
+      "daging_sapi": 153848,
+      "gula_lokal": 20030,
+      "gula_premium": 20859,
+      "minyak_goreng_curah": 20222,
+      "minyak_goreng_kemasan": 24402,
+      "telur_ayam": 30639
     },
     "detail": {
       "beras_bawah": {
-        "harga": 15085,
+        "harga": 15175,
         "label": "Beras kualitas bawah",
         "satuan": "kg",
         "sumber_id": "com_1",
         "nama_sumber": "Beras Kualitas Bawah I"
       },
       "beras_medium": {
-        "harga": 16841,
+        "harga": 16902,
         "label": "Beras medium",
         "satuan": "kg",
         "sumber_id": "com_3",
         "nama_sumber": "Beras Kualitas Medium I"
       },
       "beras_premium": {
-        "harga": 18237,
+        "harga": 18274,
         "label": "Beras premium",
         "satuan": "kg",
         "sumber_id": "com_5",
         "nama_sumber": "Beras Kualitas Super I"
       },
       "daging_ayam": {
-        "harga": 41569,
+        "harga": 41541,
         "label": "Daging ayam ras",
         "satuan": "kg",
         "sumber_id": "com_7",
         "nama_sumber": "Daging Ayam Ras Segar"
       },
       "daging_sapi": {
-        "harga": 153750,
+        "harga": 153848,
         "label": "Daging sapi kualitas 1",
         "satuan": "kg",
         "sumber_id": "com_8",
         "nama_sumber": "Daging Sapi Kualitas 1"
       },
       "telur_ayam": {
-        "harga": 30691,
+        "harga": 30639,
         "label": "Telur ayam ras",
         "satuan": "kg",
         "sumber_id": "com_10",
         "nama_sumber": "Telur Ayam Ras Segar"
       },
       "bawang_merah": {
-        "harga": 42932,
+        "harga": 43224,
         "label": "Bawang merah",
         "satuan": "kg",
         "sumber_id": "com_11",
         "nama_sumber": "Bawang Merah Ukuran Sedang"
       },
       "bawang_putih": {
-        "harga": 38568,
+        "harga": 38833,
         "label": "Bawang putih",
         "satuan": "kg",
         "sumber_id": "com_12",
         "nama_sumber": "Bawang Putih Ukuran Sedang"
       },
       "cabai_merah_besar": {
-        "harga": 82694,
+        "harga": 85262,
         "label": "Cabai merah besar",
         "satuan": "kg",
         "sumber_id": "com_13",
         "nama_sumber": "Cabai Merah Besar"
       },
       "cabai_merah_keriting": {
-        "harga": 97240,
+        "harga": 96976,
         "label": "Cabai merah keriting",
         "satuan": "kg",
         "sumber_id": "com_14",
         "nama_sumber": "Cabai Merah Keriting"
       },
       "cabai_rawit_hijau": {
-        "harga": 74898,
+        "harga": 75676,
         "label": "Cabai rawit hijau",
         "satuan": "kg",
         "sumber_id": "com_15",
         "nama_sumber": "Cabai Rawit Hijau"
       },
       "cabai_rawit_merah": {
-        "harga": 105289,
+        "harga": 107545,
         "label": "Cabai rawit merah",
         "satuan": "kg",
         "sumber_id": "com_16",
         "nama_sumber": "Cabai Rawit Merah"
       },
       "minyak_goreng_curah": {
-        "harga": 20215,
+        "harga": 20222,
         "label": "Minyak goreng curah",
         "satuan": "liter",
         "sumber_id": "com_17",
         "nama_sumber": "Minyak Goreng Curah"
       },
       "minyak_goreng_kemasan": {
-        "harga": 24278,
+        "harga": 24402,
         "label": "Minyak goreng kemasan",
         "satuan": "liter",
         "sumber_id": "com_18",
         "nama_sumber": "Minyak Goreng Kemasan Bermerk 1"
       },
       "gula_premium": {
-        "harga": 20788,
+        "harga": 20859,
         "label": "Gula pasir premium",
         "satuan": "kg",
         "sumber_id": "com_20",
         "nama_sumber": "Gula Pasir Kualitas Premium"
       },
       "gula_lokal": {
-        "harga": 19890,
+        "harga": 20030,
         "label": "Gula pasir lokal",
         "satuan": "kg",
         "sumber_id": "com_21",
@@ -194,18 +194,18 @@
       }
     },
     "highlight": {
-      "beras_premium": 18237,
-      "cabai_rawit_merah": 105289,
-      "bawang_merah": 42932
+      "beras_premium": 18274,
+      "cabai_rawit_merah": 107545,
+      "bawang_merah": 43224
     },
-    "tanggal": "2026-12-22",
-    "diperbarui": "2026-12-22",
+    "tanggal": "2026-12-23",
+    "diperbarui": "2026-12-23",
     "sumber": "PIHPS Bank Indonesia (via harga-pangan.fly.dev)",
     "sumber_url": "https://www.bi.go.id/hargapangan",
     "validated": true,
     "jumlah_komoditas": 16
   },
-  "tanggal_sembako": "2026-12-22",
+  "tanggal_sembako": "2026-12-23",
   "iphone": {
     "tanggal": "2026-12-16",
     "sumber": "Manual / pricelist toko + pantauan pasar",
@@ -1233,7 +1233,7 @@
         ]
       }
     ],
-    "diperbarui": "2026-12-22",
+    "diperbarui": "2026-12-23",
     "note": "Update otomatis nonaktif (mode aman). Ubah models secara manual bila ada perubahan harga."
   },
   "listrik": {
@@ -1281,15 +1281,15 @@
       "r1_1300": 1445,
       "r1_2200": 1445
     },
-    "tanggal": "2026-12-22",
-    "diperbarui": "2026-12-22",
+    "tanggal": "2026-12-23",
+    "diperbarui": "2026-12-23",
     "sumber": "CNBC Indonesia",
     "sumber_url": "https://www.cnbcindonesia.com/news/20261214085312-4-793818/tarif-listrik-resmi-pelanggan-pln-per-kwh-berlaku-14-desember-2026",
     "validated": true,
     "jumlah_golongan": 5,
     "catatan": "Tarif nonsubsidi Triwulan IV 2026. Belum termasuk PPJ/PBJT dan biaya admin token."
   },
-  "tanggal_listrik": "2026-12-22",
+  "tanggal_listrik": "2026-12-23",
   "lpg": {
     "harga": {
       "lpg_12kg": 230000,
@@ -1317,15 +1317,15 @@
       "lpg_3kg": 19000,
       "lpg_12kg": 230000
     },
-    "tanggal": "2026-12-22",
-    "diperbarui": "2026-12-22",
+    "tanggal": "2026-12-23",
+    "diperbarui": "2026-12-23",
     "sumber": "Industry.co.id",
     "sumber_url": "https://www.industry.co.id/read/160822/harga-lpg-dan-gas-alam-dunia-hari-ini-16-desember-2026-lpg-3-kg-tetap-rp19000",
     "validated": true,
     "jumlah_produk": 3,
     "catatan": "LPG 3 kg = HET pangkalan (harga pengecer bisa lebih tinggi). Bright Gas 5,5 kg & 12 kg = harga agen wilayah Jawa/Bali/NTB."
   },
-  "tanggal_lpg": "2026-12-22",
+  "tanggal_lpg": "2026-12-23",
   "tol": {
     "harga": {
       "bandung_jakarta": 74500,
@@ -1392,15 +1392,15 @@
       "bogor_jakarta": 7500,
       "semarang_solo": 92000
     },
-    "tanggal": "2026-12-22",
-    "diperbarui": "2026-12-22",
+    "tanggal": "2026-12-23",
+    "diperbarui": "2026-12-23",
     "sumber": "TarifTol.com (data BPJT)",
     "sumber_url": "https://tariftol.com/",
     "validated": true,
     "jumlah_rute": 8,
     "catatan": "Tarif Golongan I (sedan/jip/pikap/bus kecil). Tarif sebenarnya tergantung gerbang asal-tujuan."
   },
-  "tanggal_tol": "2026-12-22",
+  "tanggal_tol": "2026-12-23",
   "umr": {
     "tanggal": "2026-12-17",
     "tahun": 2027,
@@ -1813,10 +1813,10 @@
     ]
   },
   "pupuk": {
-    "tanggal": "2026-12-22",
-    "diperbarui": "2026-12-22",
+    "tanggal": "2026-12-23",
+    "diperbarui": "2026-12-23",
     "global_per": "2026-03",
-    "kurs_usd": 18406.25,
+    "kurs_usd": 18424.27,
     "usd_ton": {
       "gb-urea": 725.63,
       "gb-kcl": 380.63,

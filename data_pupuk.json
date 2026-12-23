@@ -1,6 +1,6 @@
 {
- "tanggal": "2026-12-22",
- "diperbarui": "2026-12-22",
+ "tanggal": "2026-12-23",
+ "diperbarui": "2026-12-23",
  "judul": "Harga Pupuk",
  "slug": "harga-pupuk",
  "sumber_ringkas": [
@@ -427,7 +427,7 @@
   "sumber_url": "https://www.indexmundi.com/commodities/?commodity=urea&months=12",
   "data_per": "2026-03",
   "satuan": "USD per metrik ton",
-  "kurs_usd": 18406.25,
+  "kurs_usd": 18424.27,
   "items": [
    {
     "id": "gb-urea",
@@ -435,7 +435,7 @@
     "usd": 725.63,
     "per": "2026-03",
     "per_bulan": "+53,7%",
-    "idr_kg": 13356
+    "idr_kg": 13369
    },
    {
     "id": "gb-kcl",
@@ -443,7 +443,7 @@
     "usd": 380.63,
     "per": "2026-03",
     "per_bulan": "+2,2%",
-    "idr_kg": 7006
+    "idr_kg": 7013
    },
    {
     "id": "gb-dap",
@@ -451,7 +451,7 @@
     "usd": 658.25,
     "per": "2026-03",
     "per_bulan": "+5,1%",
-    "idr_kg": 12116
+    "idr_kg": 12128
    },
    {
     "id": "gb-tsp",
@@ -459,7 +459,7 @@
     "usd": 558.13,
     "per": "2026-03",
     "per_bulan": "+4,1%",
-    "idr_kg": 10273
+    "idr_kg": 10283
    },
    {
     "id": "gb-rp",
@@ -467,7 +467,7 @@
     "usd": 152.5,
     "per": "2026-03",
     "per_bulan": "+0,0%",
-    "idr_kg": 2807
+    "idr_kg": 2810
    }
   ]
  },
