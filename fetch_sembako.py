@@ -2,11 +2,16 @@
 """
 fetch_sembako.py
 Mengambil rata-rata nasional harga sembako (PIHPS Bank Indonesia)
-via API agregator publik, validasi range + lonjakan, lalu update data.json.
+via API agregator publik, validasi range + lonjakan.
+
+PRINSIP: data HARUS tampil apapun yang terjadi.
+- Validasi gagal  -> data tetap diupdate, ditandai validated=false + daftar peringatan.
+- Komoditas hilang dari API -> pakai harga lama (fallback), situs tidak kehilangan item.
+- API mati total  -> data lama dipertahankan, exit 0 (penjaga usia data di workflow
+  yang akan menandai kalau data basi > 5 hari).
+Exit 1 hanya jika data.json sendiri tidak ada/rusak (tidak ada yang bisa ditampilkan).
 """
-
 from __future__ import annotations
-
 import json
 import statistics
 import sys
@@ -21,20 +26,17 @@ TODAY = datetime.now().strftime("%Y-%m-%d")
 API_URL = "https://harga-pangan.fly.dev/harga/terbaru"
 API_SUMBER = "PIHPS Bank Indonesia (via harga-pangan.fly.dev)"
 API_SUMBER_URL = "https://www.bi.go.id/hargapangan"
-
-# Maksimal perubahan vs data lama tanpa review manual (%)
+# Ambang perubahan vs data lama (%) -> sekarang hanya jadi PERINGATAN, bukan pemblokir
 MAX_CHANGE_PCT = 25
-
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) "
     "Chrome/120.0.0.0 Safari/537.36"
 )
 
-# Mapping id PIHPS → key internal + label + rentang wajar (Rp)
-# Rentang longgar supaya lonjakan musiman (cabai, bawang) tetap lolos.
+# Mapping id PIHPS -> key internal + label + rentang wajar (Rp)
 COMMODITIES = {
-    "com_5": {  # Beras Kualitas Super I → dipakai sebagai "beras premium"
+    "com_5": {  # Beras Kualitas Super I -> dipakai sebagai "beras premium"
         "key": "beras_premium",
         "label": "Beras premium",
         "satuan": "kg",
@@ -132,14 +134,13 @@ COMMODITIES = {
     },
 }
 
-# Komoditas yang wajib ada agar update dianggap sukses
+# Komoditas yang sebaiknya ada (jika hilang -> peringatan + fallback data lama)
 REQUIRED_KEYS = {
     "beras_premium",
     "cabai_rawit_merah",
     "bawang_merah",
     "telur_ayam",
 }
-
 
 # ====================== HELPER ======================
 def download_json(url: str, timeout: int = 30) -> dict | None:
@@ -148,7 +149,7 @@ def download_json(url: str, timeout: int = 30) -> dict | None:
         with urlopen(req, timeout=timeout) as resp:
             return json.loads(resp.read().decode("utf-8"))
     except (URLError, HTTPError, TimeoutError, json.JSONDecodeError, Exception) as e:
-        print(f"  [GAGAL] {url} → {e}")
+        print(f"  [GAGAL] {url} -> {e}")
         return None
 
 
@@ -170,8 +171,8 @@ def validate(
     new_prices: dict[str, int],
     old_prices: dict | None,
 ) -> tuple[bool, list[str]]:
+    """Validasi range + lonjakan. Hasilnya PERINGATAN saja, bukan pemblokir."""
     errors: list[str] = []
-
     for key, meta in COMMODITIES.items():
         k = meta["key"]
         if k not in new_prices:
@@ -179,8 +180,7 @@ def validate(
         val = new_prices[k]
         low, high = meta["range"]
         if not (low <= val <= high):
-            errors.append(f"{k}: {val:,} di luar rentang wajar ({low:,}–{high:,})")
-
+            errors.append(f"{k}: {val:,} di luar rentang wajar ({low:,}-{high:,})")
     if old_prices:
         for k, new_val in new_prices.items():
             old_val = old_prices.get(k)
@@ -192,9 +192,8 @@ def validate(
             if change > MAX_CHANGE_PCT:
                 errors.append(
                     f"{k}: perubahan {change:.1f}% "
-                    f"(dari {old_val:,.0f} → {new_val:,}) terlalu besar"
+                    f"(dari {old_val:,.0f} ke {new_val:,}) di atas ambang {MAX_CHANGE_PCT}%"
                 )
-
     return len(errors) == 0, errors
 
 
@@ -205,7 +204,9 @@ def main() -> None:
     print("=" * 55)
 
     if not DATA_FILE.exists():
-        print("data.json tidak ditemukan!")
+        # Kasus ekstrem: tidak ada data.json sama sekali -> tidak ada yang bisa
+        # ditampilkan, biarkan job merah supaya ada notifikasi.
+        print("[GAGAL TOTAL] data.json tidak ditemukan!")
         sys.exit(1)
 
     with open(DATA_FILE, encoding="utf-8") as f:
@@ -213,18 +214,38 @@ def main() -> None:
 
     old_block = data.get("sembako") or {}
     old_prices = old_block.get("harga") if isinstance(old_block, dict) else {}
+    old_detail = old_block.get("detail") if isinstance(old_block, dict) else {}
+    if not isinstance(old_prices, dict):
+        old_prices = {}
+    if not isinstance(old_detail, dict):
+        old_detail = {}
 
-    print(f"→ Mengambil data dari {API_URL}")
+    print(f"-> Mengambil data dari {API_URL}")
     payload = download_json(API_URL)
+
+    # ---- KASUS 1: API mati / respons tidak valid ----
+    # Data lama DIPERTAHANKAN, exit 0. Penjaga "usia data" di workflow
+    # (sembako.tanggal > 5 hari) yang akan menandai kalau ini berlarut-larut.
     if not payload or "data" not in payload:
-        print("\n[GAGAL] Respons API kosong / tidak valid.")
-        sys.exit(1)
+        print("::warning::API sembako tidak merespons; data lama dipertahankan")
+        print("\n[PERINGATAN] Respons API kosong / tidak valid. "
+              "Data lama dipertahankan supaya situs tetap menampilkan harga.")
+        if isinstance(old_block, dict) and old_block.get("harga"):
+            old_block["diperbarui"] = old_block.get("diperbarui") or TODAY
+            data["sembako"] = old_block
+            with open(DATA_FILE, "w", encoding="utf-8") as f:
+                json.dump(data, f, indent=2, ensure_ascii=False)
+            print(f"[OK] Data lama tetap tampil (per {old_block.get('tanggal')}).")
+        else:
+            print("[OK] Tidak ada data lama; data.json tidak diubah.")
+        return
 
     tanggal = payload.get("tanggal") or TODAY
     print(f"  Tanggal data sumber: {tanggal}")
 
     new_prices: dict[str, int] = {}
     detail: dict[str, dict] = {}
+    peringatan: list[str] = []
 
     for item in payload["data"]:
         kom = item.get("komoditas") or {}
@@ -234,7 +255,8 @@ def main() -> None:
         meta = COMMODITIES[cid]
         avg = national_avg(item.get("harga") or [])
         if avg is None:
-            print(f"  ✗ {meta['label']}: data provinsi kurang")
+            print(f"  [!] {meta['label']}: data provinsi kurang")
+            peringatan.append(f"{meta['key']}: data provinsi kurang di API")
             continue
         new_prices[meta["key"]] = avg
         detail[meta["key"]] = {
@@ -244,20 +266,49 @@ def main() -> None:
             "sumber_id": cid,
             "nama_sumber": kom.get("nama"),
         }
-        print(f"  ✓ {meta['label']}: Rp {avg:,}/{meta['satuan']}")
+        print(f"  [v] {meta['label']}: Rp {avg:,}/{meta['satuan']}")
 
-    missing = REQUIRED_KEYS - set(new_prices)
-    if missing:
-        print(f"\n[GAGAL] Komoditas wajib hilang: {', '.join(sorted(missing))}")
-        sys.exit(1)
+    # ---- KASUS 2: komoditas hilang dari API -> fallback harga lama ----
+    # Supaya item tidak lenyap dari situs hanya karena API bocor satu-dua item.
+    for meta in COMMODITIES.values():
+        k = meta["key"]
+        if k in new_prices:
+            continue
+        old_val = old_prices.get(k)
+        if isinstance(old_val, int) and old_val > 0:
+            new_prices[k] = old_val
+            detail[k] = old_detail.get(k) or {
+                "harga": old_val,
+                "label": meta["label"],
+                "satuan": meta["satuan"],
+                "sumber_id": None,
+                "nama_sumber": "data hari sebelumnya",
+            }
+            peringatan.append(f"{k}: tidak ada di API, memakai data lama ({old_val:,})")
+            print(f"  [~] {meta['label']}: pakai data lama Rp {old_val:,}")
+        elif k in REQUIRED_KEYS:
+            peringatan.append(f"{k}: hilang dari API dan tidak ada data lama")
 
+    # ---- KASUS 3: API hidup tapi 0 komoditas dikenali (skema berubah?) ----
+    if not new_prices:
+        print("::warning::API sembako hidup tetapi tidak ada komoditas yang dikenali")
+        print("\n[PERINGATAN] Tidak ada komoditas dikenali (skema API berubah?). "
+              "Data lama dipertahankan.")
+        if isinstance(old_block, dict) and old_block.get("harga"):
+            data["sembako"] = old_block
+            with open(DATA_FILE, "w", encoding="utf-8") as f:
+                json.dump(data, f, indent=2, ensure_ascii=False)
+        return
+
+    # ---- Validasi: hasilnya catat sebagai peringatan, TIDAK memblokir ----
     ok, errors = validate(new_prices, old_prices if isinstance(old_prices, dict) else None)
+    peringatan.extend(errors)
     if not ok:
-        print("\n[PERINGATAN] Validasi gagal:")
+        print("\n[PERINGATAN] Validasi terflag:")
         for e in errors:
             print(f"  - {e}")
-        print("Data TIDAK diupdate. Periksa manual.")
-        sys.exit(1)
+            print(f"::warning::{e}")
+        print("Data TETAP diupdate (validated=false) supaya situs selalu menampilkan harga terbaru.")
 
     # Ringkasan highlight (untuk meta/deskripsi halaman)
     highlight = {
@@ -274,7 +325,8 @@ def main() -> None:
         "diperbarui": TODAY,
         "sumber": API_SUMBER,
         "sumber_url": API_SUMBER_URL,
-        "validated": True,
+        "validated": ok,
+        "peringatan": peringatan,
         "jumlah_komoditas": len(new_prices),
     }
 
@@ -288,14 +340,17 @@ def main() -> None:
     with open(DATA_FILE, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
 
-    print("\n[SUKSES] data.json berhasil diupdate.")
+    print(f"\n[SUKSES] data.json diupdate (validated={'ya' if ok else 'TIDAK - lihat peringatan'}).")
     print(f"Tanggal  : {tanggal}")
     print(f"Komoditas: {len(new_prices)}")
-    print(
-        f"Highlight : beras premium Rp{highlight['beras_premium']:,}, "
-        f"cabai rawit merah Rp{highlight['cabai_rawit_merah']:,}, "
-        f"bawang merah Rp{highlight['bawang_merah']:,}"
-    )
+    if highlight.get("beras_premium") and highlight.get("cabai_rawit_merah") and highlight.get("bawang_merah"):
+        print(
+            f"Highlight : beras premium Rp{highlight['beras_premium']:,}, "
+            f"cabai rawit merah Rp{highlight['cabai_rawit_merah']:,}, "
+            f"bawang merah Rp{highlight['bawang_merah']:,}"
+        )
+    if peringatan:
+        print(f"Peringatan: {len(peringatan)} (tersimpan di data.json -> sembako.peringatan)")
 
 
 if __name__ == "__main__":
