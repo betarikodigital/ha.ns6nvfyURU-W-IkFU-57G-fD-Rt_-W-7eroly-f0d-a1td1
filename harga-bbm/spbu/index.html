@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F6FA">
+<script>(function(){var t;try{t=localStorage.getItem("th-theme");}catch(e){}if(t!=="light"&&t!=="dark"){t="light";}document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js");})();</script>
+<title>Cari SPBU Terdekat dari Lokasi Anda | Tarifharga</title>
+<meta name="description" content="Cari SPBU terdekat dari posisi Anda: Pertamina, Shell, BP-AKR, dan Vivo. Lihat jarak, jam buka, dan rute Google Maps. Data dari OpenStreetMap, diproses di perangkat.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="author" content="Tarifharga">
+<meta name="geo.region" content="ID">
+<link rel="canonical" href="https://tarifharga.com/harga-bbm/spbu/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:type" content="website"><meta property="og:locale" content="id_ID"><meta property="og:site_name" content="Tarifharga">
+<meta property="og:title" content="Cari SPBU Terdekat dari Lokasi Anda | Tarifharga">
+<meta property="og:description" content="Cari SPBU terdekat dari posisi Anda: Pertamina, Shell, BP-AKR, dan Vivo. Jarak, jam buka, dan rute Google Maps.">
+<meta property="og:url" content="https://tarifharga.com/harga-bbm/spbu/">
+<meta property="og:image" content="https://tarifharga.com/img/og-tarifharga.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://tarifharga.com/harga-bbm/spbu/#webpage","name":"Cari SPBU Terdekat","url":"https://tarifharga.com/harga-bbm/spbu/","inLanguage":"id-ID","dateModified":"2026-12-25","description":"Cari SPBU terdekat dari posisi Anda: Pertamina, Shell, BP-AKR, dan Vivo, lengkap dengan jarak, jam buka, dan rute.","isPartOf":{"@id":"https://tarifharga.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://tarifharga.com/"},{"@type":"ListItem","position":2,"name":"Harga BBM","item":"https://tarifharga.com/harga-bbm/"},{"@type":"ListItem","position":3,"name":"Cari SPBU Terdekat","item":"https://tarifharga.com/harga-bbm/spbu/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Bagaimana cara mencari SPBU terdekat?","acceptedAnswer":{"@type":"Answer","text":"Ketuk Gunakan lokasi saya untuk memakai GPS perangkat, atau ketik nama kota di kolom pencarian. Sistem akan menampilkan SPBU di sekitar lokasi tersebut, diurutkan dari yang terdekat, lengkap dengan jarak, jam buka, dan tautan rute Google Maps."}},{"@type":"Question","name":"Dari mana data SPBU diambil?","acceptedAnswer":{"@type":"Answer","text":"Data SPBU berasal dari OpenStreetMap dan dikueri langsung saat Anda mencari. Karena itu daftarnya hidup mengikuti data OpenStreetMap, tetapi bisa jadi belum lengkap untuk beberapa daerah."}},{"@type":"Question","name":"Apakah jarak yang ditampilkan akurat?","acceptedAnswer":{"@type":"Answer","text":"Jarak dihitung sebagai garis lurus (haversine) dari titik Anda ke SPBU, bersifat indikatif. Jarak tempuh sebenarnya bisa lebih jauh karena mengikuti jalan."}},{"@type":"Question","name":"Apakah lokasi saya disimpan?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Posisi hanya dipakai di browser Anda untuk menghitung jarak dan tidak dikirim atau disimpan oleh tarifharga.com."}}]}</script>
+<style>:root{--w:420px;--sh:0 1px 2px rgba(31,34,51,.06),0 4px 14px -8px rgba(31,34,51,.2);--ink:#1F2233;--leaf:#FF4D2E;--paper:#F5F6FA;--surf:#fff;--soft:#EEF0F6;--line:#E3E6EF;--mute:#585D76;--steel:#464B63;--up:#D23B2A;--down:#13875B;--on:#fff;color-scheme:light}
+:root[data-theme="dark"]{--sh:none;--ink:#EEF0F8;--paper:#12131C;--surf:#1B1D2A;--soft:#252838;--line:#2F3347;--mute:#A9AFCA;--steel:#C3C8DE;--up:#FF8F80;--down:#6FD6A0;--on:#12131C;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper);line-height:1.45;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-align:left}
+a{text-decoration:none;color:inherit}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid #FFB020;outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+.top{position:sticky;top:0;z-index:20;background:var(--paper);display:flex;align-items:center;gap:8px;max-width:var(--w);margin:0 auto;padding:calc(8px + env(safe-area-inset-top)) 14px 8px}
+.brand{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:800;letter-spacing:-.045em;flex:1}
+.logo{width:26px;height:26px}.logo rect{fill:var(--leaf);stroke:none}.logo .lb{fill:#fff}
+:root[data-theme="dark"] .logo .lb{fill:#12131C}
+.date{font-size:12px;font-weight:700;color:var(--mute);background:var(--soft);padding:5px 10px;border-radius:99px}
+.sq{width:34px;height:34px;border-radius:11px;background:var(--soft);display:grid;place-items:center}.sq svg{width:18px;height:18px}
+.i-sun{display:none}:root[data-theme="dark"] .i-sun{display:block}:root[data-theme="dark"] .i-moon{display:none}
+main{max-width:var(--w);margin:0 auto;padding:6px 14px calc(96px + env(safe-area-inset-bottom))}
+h1{font-size:22px;line-height:1.3;letter-spacing:-.02em;margin:8px 0 12px;text-wrap:balance}h1 span{color:var(--leaf)}
+h2{font-size:18px;letter-spacing:-.01em;margin-bottom:4px}
+.sub{font-size:13.5px;color:var(--steel);margin-bottom:12px}
+section{margin-bottom:16px}
+.crumb{font-size:12.5px;color:var(--mute);margin:8px 4px 0}.crumb a{color:var(--leaf);font-weight:700}
+.lead{font-size:13.5px;line-height:1.6;color:var(--steel);margin:0 4px 8px}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 4px}
+.kc{display:flex;flex-direction:column;gap:1px;background:var(--soft);border-radius:14px;padding:12px 14px}
+.kc small{font-size:12.5px;font-weight:700;color:var(--mute)}.kc b{font-size:20px;letter-spacing:-.02em}
+.card{background:var(--surf);box-shadow:var(--sh);border-radius:18px;padding:16px;margin-bottom:10px}
+.lbl{display:block;font-size:13px;font-weight:700;margin:0 0 5px}
+.field{margin-bottom:11px}
+.note{font-size:12.5px;color:var(--mute);margin-top:8px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:40px;display:inline-flex;align-items:center;padding:0 15px;border-radius:99px;background:var(--surf);box-shadow:var(--sh);font-size:13.5px;font-weight:700}
+.chips button[aria-pressed=true]{background:var(--leaf);color:var(--on)}
+.chipbar{margin:0 0 8px}
+.chipbar .cl{display:block;font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin:2px 4px 6px}
+/* panel pencarian */
+.findcard{position:relative}
+.locwrap{display:grid;grid-template-columns:1fr auto;gap:8px}
+.sb{position:relative}
+.sb svg{position:absolute;left:12px;top:16px;width:18px;height:18px;color:var(--mute)}
+.input{width:100%;border:0;box-shadow:var(--sh);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;background:var(--surf);color:var(--ink);outline:none}
+.sb .input{min-height:50px;padding:13px 40px 13px 40px;box-shadow:0 2px 12px -4px rgba(31,34,51,.28)}
+.input:focus{box-shadow:0 0 0 2px var(--leaf)}
+.sb input::-webkit-search-cancel-button{display:none}
+.clr{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;display:grid;place-items:center;border-radius:11px;color:var(--mute)}
+.clr[hidden]{display:none}.clr svg{position:static;width:18px;height:18px}
+.gobtn{min-height:50px;padding:0 18px;border-radius:12px;background:var(--leaf);color:#fff;font-weight:800;font-size:15px;box-shadow:0 2px 12px -4px rgba(255,77,46,.5)}
+.or{display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--mute);font-size:12px;font-weight:700}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.mebtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:12px;font-weight:800;font-size:15px;background:var(--surf)}
+.mebtn svg{width:20px;height:20px;color:var(--leaf)}
+.mebtn:active{background:var(--soft)}
+.privacy{font-size:12.5px;color:var(--mute);margin-top:10px;line-height:1.5}
+/* saran kota */
+.sugmenu{position:absolute;left:16px;right:16px;top:calc(100% + 4px);z-index:40;background:var(--surf);border-radius:12px;box-shadow:0 12px 32px -12px rgba(31,34,51,.45);overflow:hidden}
+.sugmenu[hidden]{display:none}
+.sugmenu button{display:block;width:100%;padding:11px 14px;font-size:13.5px;font-weight:600;border-bottom:1px solid var(--line)}
+.sugmenu button:last-child{border-bottom:0}
+.sugmenu button:hover,.sugmenu button:focus-visible{background:var(--soft)}
+.sugmenu em{font-style:normal;color:var(--mute);font-size:12px}
+/* status */
+.status{font-size:13.5px;color:var(--steel);margin:2px 4px 12px;line-height:1.5}
+.status.warn{background:var(--soft);border-radius:12px;padding:11px 12px;color:var(--mute)}
+.status .btn{margin-top:10px}
+.btn{display:block;width:100%;text-align:center;margin-top:10px;padding:12px;border-radius:12px;background:var(--soft);font-weight:700;font-size:14px}
+/* peta */
+#map{height:300px;border-radius:14px;overflow:hidden;border:1px solid var(--line);margin:0 0 12px;z-index:1}
+#map[hidden]{display:none}
+.leaflet-container{background:var(--soft)}
+.leaflet-container a{color:#2563eb}
+/* daftar hasil */
+.reshead{font-size:13px;color:var(--mute);margin:0 4px 8px}
+.grp{background:var(--surf);box-shadow:var(--sh);border-radius:16px;overflow:hidden}
+.grp[hidden]{display:none}
+.sprow{display:grid;grid-template-columns:6px 1fr auto;gap:12px;padding:12px 14px;align-items:start;cursor:pointer}
+.sprow:not(:last-child){border-top:0}
+.sprow+.sprow{border-top:1px solid var(--line)}
+.spstripe{width:6px;height:40px;border-radius:3px;background:var(--bc,--mute)}
+.spn b{display:block;font-size:15px;font-weight:600;line-height:1.3;padding-right:2px}
+.spn small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
+.sptags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.sptags span{font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;background:var(--soft);color:var(--steel)}
+.sptags span.h24{background:#13875B;color:#fff}
+.spside{text-align:right;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.spdist{font-size:16px;font-weight:800;white-space:nowrap}
+.spgo{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;color:var(--leaf);padding:6px 10px;border-radius:99px;background:var(--soft);white-space:nowrap}
+.empty{padding:26px;text-align:center;color:var(--mute);font-size:14px}
+.txt{margin-top:24px}
+.txt h2{font-size:16px;margin:0 4px 8px}
+.txt p{font-size:13.5px;line-height:1.6;color:var(--steel);margin:0 4px 10px}
+.txt ol{margin:0 4px 10px 22px;font-size:13.5px;line-height:1.6;color:var(--steel)}
+.txt li{margin-bottom:4px}
+.txt a{color:var(--leaf);font-weight:700}
+.txt ul{list-style:none;margin:0 4px 10px}
+.txt li{position:relative;padding-left:16px;margin-bottom:4px;font-size:13.5px;line-height:1.6;color:var(--steel)}
+.txt li::before{content:"•";position:absolute;left:0;color:var(--leaf)}
+details.q{background:var(--surf);box-shadow:var(--sh);border-radius:12px;margin-bottom:6px}
+.q summary{list-style:none;cursor:pointer;padding:12px;font-size:14px;font-weight:700;display:flex;justify-content:space-between;gap:10px}
+.q summary::-webkit-details-marker{display:none}.q summary::after{content:"+";color:var(--leaf);font-size:18px;line-height:1}
+.q[open] summary::after{content:"\2212"}.q p{padding:0 12px 12px;font-size:13.5px;color:var(--steel)}
+.hub{margin-top:24px}.hub h3{font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin:0 4px 8px}
+.links{display:flex;flex-wrap:wrap;gap:6px}
+.links a{padding:7px 13px;border-radius:99px;background:var(--surf);box-shadow:var(--sh);font-size:13.5px;font-weight:700}
+.legal{font-size:12.5px;line-height:1.5;color:var(--mute);text-align:center;margin:14px 4px 0}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:max(10px,env(safe-area-inset-bottom));z-index:30;width:calc(100% - 28px);max-width:392px;background:var(--surf);border-radius:22px;box-shadow:0 10px 28px -10px rgba(31,34,51,.4);padding:6px}
+.nav ul{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:11px;color:var(--mute);font-size:11.5px;font-weight:700}
+.tab svg{width:22px;height:22px}.tab[aria-current=true]{color:var(--leaf);background:var(--soft)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="ic-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol><symbol id="ic-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></symbol><symbol id="ic-tag" viewBox="0 0 24 24"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8zM7.5 7.5h.01"/></symbol><symbol id="ic-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol><symbol id="ic-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol><symbol id="ic-find" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol><symbol id="ic-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 115 0c0 1.7-2.5 2-2.5 3.5M12 17h.01"/></symbol><symbol id="ic-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="ic-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></symbol><symbol id="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="ic-pump" viewBox="0 0 24 24"><path d="M4 21V6a2 2 0 012-2h6a2 2 0 012 2v15M4 21h10M6 7h6M14 10h1.5a1.5 1.5 0 011.5 1.5V17a2 2 0 004 0v-6l-3-3"/><path d="M7 13h4"/></symbol></defs></svg>
+<header class="top"><a class="brand" href="/" aria-label="Tarifharga"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16"/><rect class="lb" x="15" y="32" width="7" height="16"/><rect class="lb" x="28.5" y="24" width="7" height="24"/><rect class="lb" x="42" y="16" width="7" height="32"/></svg><span class="wm">tarifharga</span></a><time class="date num" datetime="2026-12-25">25 Desember 2026</time><button class="sq" id="theme" type="button" aria-label="Ganti tema"><svg class="i-moon"><use href="#ic-moon"/></svg><svg class="i-sun"><use href="#ic-sun"/></svg></button></header>
+<main>
+<section>
+  <p class="crumb"><a href="/">Beranda</a> › <a href="/harga-bbm/">Harga BBM</a> › Cari SPBU</p>
+
+  <h1>Cari SPBU <span>Terdekat</span></h1>
+  <p class="lead">Temukan SPBU di sekitar Anda — Pertamina, Shell, BP-AKR, dan Vivo — lengkap dengan jarak, jam buka, jenis bahan bakar, dan rute Google Maps. Data dari OpenStreetMap.</p>
+
+  <div class="keys" aria-label="Ringkasan fitur">
+    <div class="kc"><small>Merek</small><b>4+</b></div>
+    <div class="kc"><small>Sumber data</small><b>OSM</b></div>
+  </div>
+
+  <div class="card findcard">
+    <form id="f" autocomplete="off">
+      <label class="lbl" for="q">Kota atau koordinat (lat, lon)</label>
+      <div class="locwrap">
+        <div class="sb">
+          <svg aria-hidden="true"><use href="#ic-find"/></svg>
+          <input class="input" id="q" type="search" placeholder="Ketik kota, mis. Bandung" aria-label="Kota atau koordinat, mis. Bandung atau -6,2, 106,8" autocomplete="off">
+          <button class="clr" type="button" id="clr" hidden aria-label="Hapus"><svg aria-hidden="true"><use href="#ic-x"/></svg></button>
+        </div>
+        <button class="gobtn" type="submit" id="go">Cari</button>
+      </div>
+      <div class="sugmenu" id="sug" hidden></div>
+    </form>
+    <div class="or"><span>atau</span></div>
+    <button class="mebtn" type="button" id="me"><svg aria-hidden="true"><use href="#ic-pump"/></svg>Gunakan lokasi saya</button>
+    <p class="privacy">Lokasi hanya dipakai di perangkat Anda untuk menghitung jarak — tidak dikirim ke server kami.</p>
+    <noscript><p class="status warn">Fitur ini memerlukan JavaScript. Aktifkan JavaScript lalu muat ulang halaman.</p></noscript>
+  </div>
+
+  <div class="chipbar">
+    <span class="cl">Radius pencarian</span>
+    <div class="chips" role="group" aria-label="Radius pencarian" id="rad">
+      <button type="button" data-r="2">2 km</button>
+      <button type="button" data-r="5" aria-pressed="true">5 km</button>
+      <button type="button" data-r="10">10 km</button>
+      <button type="button" data-r="30">30 km</button>
+    </div>
+  </div>
+  <div class="chipbar">
+    <span class="cl">Merek</span>
+    <div class="chips" role="group" aria-label="Filter merek" id="brd">
+      <button type="button" data-b="all" aria-pressed="true">Semua</button>
+      <button type="button" data-b="pertamina">Pertamina</button>
+      <button type="button" data-b="shell">Shell</button>
+      <button type="button" data-b="bp">BP-AKR</button>
+      <button type="button" data-b="vivo">Vivo</button>
+      <button type="button" data-b="lainnya">Lainnya</button>
+    </div>
+  </div>
+
+  <p class="status" id="status" aria-live="polite">Izinkan akses lokasi atau ketik nama kota untuk mulai mencari SPBU terdekat.</p>
+
+  <div id="map" hidden></div>
+  <p class="reshead" id="reshead" hidden></p>
+  <div class="grp" id="res" hidden></div>
+
+  <div class="txt">
+    <h2>Cara mencari SPBU terdekat</h2>
+    <ol>
+      <li>Ketuk <strong>Gunakan lokasi saya</strong> — browser akan meminta izin akses GPS. Posisi dipakai langsung di perangkat.</li>
+      <li>Atau ketik nama kota (mis. <strong>Bandung</strong>) atau koordinat <strong>lat, lon</strong>, lalu ketuk <strong>Cari</strong>.</li>
+      <li>Pilih radius (2–30 km) dan saring merek bila perlu. Daftar SPBU tampil dari yang terdekat beserta peta.</li>
+      <li>Ketuk <strong>Rute</strong> untuk membuka rute Google Maps ke SPBU pilihan Anda.</li>
+    </ol>
+  </div>
+
+  <div class="txt">
+    <h2>Tentang data SPBU</h2>
+    <p>Daftar SPBU dikueri langsung dari <a href="https://www.openstreetmap.org" rel="noopener">OpenStreetMap</a> (© kontributor OSM, lisensi ODbL). Data terdiri dari titik yang dipetakan sukarelawan, sehingga daftar bisa jadi belum lengkap di sebagian daerah dan atribut (jam buka, jenis BBM) tidak selalu terisi. Jam buka ditampilkan bila tersedia; keterangan <strong>24 jam</strong> berarti SPBU tercatat buka sepanjang hari.</p>
+    <p>Jarak dihitung garis lurus (haversine) dari titik Anda ke SPBU, bersifat indikatif — jarak tempuh sebenarnya bisa lebih jauh karena mengikuti jalan. Gunakan tombol <strong>Rute</strong> untuk estimasi perjalanan di Google Maps.</p>
+    <p>Cocokkan harga BBM sebelum membeli di <a href="/harga-bbm/">harga BBM hari ini</a> atau <a href="/harga-bbm/jakarta/">harga per wilayah</a>.</p>
+  </div>
+
+  <div class="txt">
+    <h2>Pertanyaan yang sering dicari</h2>
+    <details class="q"><summary>Bagaimana cara mencari SPBU terdekat?</summary><p>Ketuk <strong>Gunakan lokasi saya</strong> untuk memakai GPS perangkat, atau ketik nama kota di kolom pencarian. Daftar SPBU di sekitar lokasi akan tampil diurutkan dari yang terdekat, lengkap dengan jarak, jam buka, dan tautan rute Google Maps.</p></details>
+    <details class="q"><summary>Dari mana data SPBU diambil?</summary><p>Dari OpenStreetMap dan dikueri langsung saat Anda mencari. Daftarnya hidup mengikuti data OpenStreetMap, tetapi bisa jadi belum lengkap untuk beberapa daerah.</p></details>
+    <details class="q"><summary>Apakah jarak yang ditampilkan akurat?</summary><p>Jarak dihitung sebagai garis lurus dari titik Anda ke SPBU, bersifat indikatif. Jarak tempuh sebenarnya bisa lebih jauh karena mengikuti jalan.</p></details>
+    <details class="q"><summary>Apakah lokasi saya disimpan?</summary><p>Tidak. Posisi hanya dipakai di browser Anda untuk menghitung jarak dan tidak dikirim atau disimpan oleh tarifharga.com.</p></details>
+    <details class="q"><summary>Merek SPBU apa saja yang muncul?</summary><p>Semua SPBU yang terdata di OpenStreetMap, termasuk Pertamina, Shell, BP-AKR, Vivo, dan penyedia lain. Gunakan filter merek untuk menyaring.</p></details>
+    <details class="q"><summary>Berapa radius pencarian maksimum?</summary><p>Radius bisa dipilih 2 km, 5 km, 10 km, hingga 30 km. Jika tidak ada SPBU dalam radius terpilih, perbesar radius lalu cari ulang.</p></details>
+  </div>
+
+  <div class="hub">
+    <h3>Alat BBM lain</h3>
+    <div class="links">
+      <a href="/harga-bbm/kalkulator/">Hitung Biaya Isi Tangki</a>
+      <a href="/harga-bbm/">Harga BBM Hari Ini</a>
+    </div>
+    <h3 style="margin-top:14px">Kategori lain</h3>
+    <div class="links">
+      <a href="/">Beranda</a>
+      <a href="/harga-emas/">Harga Emas</a>
+      <a href="/kurs-dolar/">Kurs Dolar</a>
+      <a href="/tarif-listrik/">Tarif Listrik</a>
+      <a href="/harga-lpg/">Harga LPG</a>
+      <a href="/harga-sembako/">Harga Sembako</a>
+      <a href="/tarif-tol/">Tarif Tol</a>
+    </div>
+    <p class="legal">Tarifharga.com adalah situs informasi independen. Data SPBU dari OpenStreetMap (© kontributor OSM). Jarak bersifat indikatif; daftar bisa jadi belum lengkap.</p>
+  </div>
+</section>
+</main>
+<nav class="nav" aria-label="Menu utama"><ul><li><a class="tab" href="/" data-s="harga"><svg aria-hidden="true"><use href="#ic-list"/></svg>Harga</a></li><li><a class="tab" href="/#hitung" data-s="hitung"><svg aria-hidden="true"><use href="#ic-calc"/></svg>Hitung</a></li><li><a class="tab" href="/#promo" data-s="promo"><svg aria-hidden="true"><use href="#ic-tag"/></svg>Promo</a></li><li><a class="tab" href="/#faq" data-s="faq"><svg aria-hidden="true"><use href="#ic-help"/></svg>FAQ</a></li><li><a class="tab" href="/#info" data-s="info"><svg aria-hidden="true"><use href="#ic-info"/></svg>Info</a></li></ul></nav>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+(function(){
+"use strict";
+/* ---------- konfigurasi ---------- */
+var BRANDS={
+  pertamina:{label:"Pertamina",color:"#E31E24",stripe:"#E31E24"},
+  shell:{label:"Shell",color:"#F7D500",stripe:"#E6C400"},
+  bp:{label:"BP-AKR",color:"#009A44",stripe:"#009A44"},
+  vivo:{label:"Vivo",color:"#2563EB",stripe:"#2563EB"},
+  lainnya:{label:"Lainnya",color:"#585D76",stripe:"#585D76"}
+};
+var YOU={color:"#FF4D2E"};
+var EPS=[
+  "https://overpass-api.de/api/interpreter",
+  "https://overpass.kumi.systems/api/interpreter",
+  "https://overpass.private.coffee/api/interpreter"
+];
+var MAX_ROWS=30;
+
+/* ---------- elemen ---------- */
+var $=function(id){return document.getElementById(id)};
+var q=$("q"),f=$("f"),go=$("go"),clr=$("clr"),me=$("me"),sug=$("sug"),
+    statusEl=$("status"),mapEl=$("map"),resEl=$("res"),reshead=$("reshead"),
+    radEl=$("rad"),brdEl=$("brd");
+
+var state={lat:null,lon:null,label:null,radius:5,brand:"all",busy:false,busyLoc:false};
+var stations=[];      /* hasil terakhir */
+var map=null,mLayer=null,mYou=null,markerIndex={};
+
+/* ---------- util ---------- */
+function fmtKm(km){
+  if(km<1){return Math.round(km*1000)+" m";}
+  return km.toLocaleString("id-ID",{maximumFractionDigits:1})+" km";
+}
+function rp(n){return "Rp"+Math.round(n).toLocaleString("id-ID")}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function setStatus(text,warn,retryFn){
+  statusEl.className="status"+(warn?" warn":"");
+  statusEl.replaceChildren(el("p",null,text));
+  if(retryFn){var b=el("button","btn","Coba lagi");b.type="button";b.onclick=retryFn;statusEl.appendChild(b);}
+}
+function hideResults(){resEl.hidden=true;resEl.replaceChildren();reshead.hidden=true;if(mLayer)mLayer.clearLayers();if(map){mapEl.hidden=true;map.remove();map=null;}}
+
+/* ---------- tema ---------- */
+var tb=$("theme");
+if(tb){tb.onclick=function(){var t=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("th-theme",t);}catch(e){}};}
+
+/* ---------- chips ---------- */
+function chipHandler(box,attr,fn){
+  box.addEventListener("click",function(e){
+    var b=e.target.closest("button");if(!b)return;
+    box.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+    fn(b.getAttribute(attr));
+  });
+}
+chipHandler(radEl,"data-r",function(v){state.radius=+v;rerun();});
+chipHandler(brdEl,"data-b",function(v){state.brand=v;renderList();});
+
+function rerun(){
+  if(state.lat!=null){searchAround(state.lat,state.lon,state.label,{noScroll:true});}
+}
+
+/* ---------- deteksi merek dari tag OSM ---------- */
+function detectBrand(t){
+  var b=((t.brand||"")+" "+(t.operator||"")).toLowerCase();
+  var n=(t.name||"").toLowerCase();
+  if(/shell/.test(b)||/shell/.test(n))return "shell";
+  if(/vivo/.test(b)||/vivo/.test(n))return "vivo";
+  if(/\bbp\b|bp-akr|\bakr\b/.test(b)||/\bbp\b/.test(n))return "bp";
+  if(/pertamina/.test(b))return "pertamina";
+  if(/spbu|pertamina/.test(n))return "pertamina";
+  return "lainnya";
+}
+function hoursLabel(h){
+  if(!h)return null;
+  if(/closed/i.test(h))return null;
+  var s=String(h).trim().replace(/^Mo-Su /,"");
+  if(/24\/7|00:00-24:00/.test(s))return "24 jam";
+  var m=s.match(/^(\d{1,2}):(\d{2})-(\d{1,2}):(\d{2})$/);
+  if(m){
+    var a=+m[1],b2=+m[2],c=+m[3],d=+m[4];
+    if(a<=24&&b2<=59&&c<=24&&d<=59)return s.replace(/:/g,".");
+  }
+  return null;
+}
+function fuelTags(t){
+  var out=[],map={"fuel:diesel":"Diesel","fuel:lpg":"LPG","fuel:octane_98":"RON 98","fuel:octane_95":"RON 95","fuel:octane_92":"RON 92","fuel:octane_91":"RON 91","fuel:octane_90":"RON 90","fuel:cng":"CNG"};
+  Object.keys(map).forEach(function(k){if(t[k]&&t[k].toLowerCase()==="yes")out.push(map[k]);});
+  return out;
+}
+function address(t){
+  var a=[];var street=[t["addr:housenumber"],t["addr:street"]].filter(Boolean).join(" ");
+  if(street)a.push(street);
+  var city=t["addr:city"]||t["addr:suburb"]||t["addr:village"]||t["addr:regency"];
+  if(city)a.push(city);
+  return a.join(" · ");
+}
+function hav(lat1,lon1,lat2,lon2){
+  var R=6371,p=Math.PI/180;
+  var dLat=(lat2-lat1)*p,dLon=(lon2-lon1)*p;
+  var x=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(lat1*p)*Math.cos(lat2*p)*Math.sin(dLon/2)*Math.sin(dLon/2);
+  return 2*R*Math.asin(Math.sqrt(x));
+}
+
+/* ---------- geocoding kota ---------- */
+var sugTimer=null,sugCtl=null;
+function parseCoord(s){
+  var m=String(s).trim().match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/);
+  if(m&&Math.abs(+m[1])<=90&&Math.abs(+m[2])<=180)return{lat:+m[1],lon:+m[2]};
+  return null;
+}
+function closeSug(){if(sugCtl)sugCtl.abort();sug.hidden=true;sug.replaceChildren();}
+async function nominatim(text,limit,signal){
+  var url="https://nominatim.openstreetmap.org/search?format=jsonv2&limit="+limit+"&countrycodes=id&accept-language=id&q="+encodeURIComponent(text);
+  var r=await fetch(url,{signal:signal,headers:{"Accept":"application/json"}});
+  if(!r.ok)throw new Error("nominatim "+r.status);
+  return r.json();
+}
+function showSuggestions(list){
+  if(!list.length){closeSug();return;}
+  var box=el("div");
+  list.forEach(function(it){
+    var b=el("button",null,null);b.type="button";
+    var nm=String(it.display_name||"").replace(/, Indonesia$/,"");
+    b.appendChild(el("span",null,nm));
+    b.addEventListener("click",function(){
+      q.value=nm;closeSug();
+      searchAround(+it.lat,+it.lon,nm,{});
+    });
+    box.appendChild(b);
+  });
+  sug.replaceChildren(box);sug.hidden=false;
+}
+q.addEventListener("input",function(){
+  var v=q.value.trim();
+  clr.hidden=!v;
+  clearTimeout(sugTimer);
+  if(v.length<3||parseCoord(v)){closeSug();return;}
+  sugTimer=setTimeout(async function(){
+    if(q.value.trim()!==v)return;
+    sugCtl=new AbortController();
+    try{showSuggestions(await nominatim(v,5,sugCtl.signal));}catch(e){closeSug();}
+  },400);
+});
+q.addEventListener("keydown",function(e){if(e.key==="Escape"){closeSug();q.blur();}});
+document.addEventListener("click",function(e){if(!f.contains(e.target))closeSug();});
+clr.addEventListener("click",function(){q.value="";clr.hidden=true;closeSug();q.focus();});
+f.addEventListener("submit",function(e){
+  e.preventDefault();clearTimeout(sugTimer);closeSug();
+  var v=q.value.trim();if(!v)return;
+  var c=parseCoord(v);
+  if(c){searchAround(c.lat,c.lon,"Koordinat "+v,{});return;}
+  searchCity(v);
+});
+async function searchCity(v){
+  if(state.busy||state.busyLoc)return;
+  state.busy=true;setStatus("Mencari lokasi \u201c"+v+"\u201d\u2026",false);
+  try{
+    var list=await nominatim(v,1,null);
+    if(!list.length){setStatus("Lokasi tidak ditemukan. Coba nama kota lain, atau ketik koordinat \u201clat, lon\u201d (mis. -6,2, 106,8).",true,function(){searchCity(v);});state.busy=false;return;}
+    var it=list[0],nm=String(it.display_name||"").replace(/, Indonesia$/,"");
+    q.value=nm;
+    state.busy=false; /* lepas kunci agar searchAround bisa berjalan */
+    await searchAround(+it.lat,+it.lon,nm,{});
+  }catch(err){
+    setStatus("Gagal mencari lokasi. Periksa koneksi lalu coba lagi.",true,function(){searchCity(v);});
+  }
+  state.busy=false;
+}
+
+/* ---------- geolokasi ---------- */
+me.addEventListener("click",async function(){
+  if(state.busyLoc)return;
+  if(!("geolocation" in navigator)){setStatus("Perangkat ini tidak mendukung geolokasi. Ketik nama kota di kolom pencarian.",false);return;}
+  var meHtml=me.innerHTML;
+  state.busyLoc=true;me.setAttribute("aria-disabled","true");me.textContent="Mencari lokasi Anda\u2026";
+  setStatus("Mencari SPBU terdekat\u2026",false);
+  try{
+    var pos=await new Promise(function(res,rej){
+      navigator.geolocation.getCurrentPosition(res,rej,{enableHighAccuracy:true,timeout:15000,maximumAge:300000});
+    });
+    var acc=pos.coords.accuracy;
+    await searchAround(pos.coords.latitude,pos.coords.longitude,"Lokasi Anda (menurut browser)",{accuracy:acc});
+    if(acc&&acc>5000){
+      statusEl.appendChild(el("p",null,"Posisi dari browser hanya perkiraan (±"+fmtKm(acc/1000)+"). Bila hasil meleset, periksa VPN, gunakan perangkat dengan GPS, atau ketik nama kota di kolom pencarian."));
+    }
+  }catch(err){
+    var c=err&&err.code;
+    if(c===1)setStatus("Izin lokasi ditolak. Aktifkan izin lokasi di pengaturan browser, atau ketik nama kota di kolom pencarian.",false);
+    else if(c===2||c===3)setStatus("Gagal mendapatkan lokasi Anda. Coba lagi, atau ketik nama kota di kolom pencarian.",true,function(){me.click()});
+    else setStatus("Gagal memuat data SPBU. Coba lagi nanti.",true,function(){me.click()});
+  }
+  state.busyLoc=false;me.removeAttribute("aria-disabled");me.innerHTML=meHtml;
+});
+
+/* ---------- Overpass ---------- */
+function ovQuery(radius,lat,lon){
+  var r=Math.round(radius*1000);
+  return "[out:json][timeout:25];(node[\"amenity\"=\"fuel\"](around:"+r+","+lat+","+lon+");way[\"amenity\"=\"fuel\"](around:"+r+","+lat+","+lon+"););out center tags 250;";
+}
+async function overpass(query){
+  var lastErr=null;
+  /* dua putaran: mirror Overpass memang kadang sibuk sesaat (429/504) */
+  for(var pass=0;pass<2;pass++){
+    for(var i=0;i<EPS.length;i++){
+      var ctl=new AbortController();
+      var timer=setTimeout(function(){ctl.abort();},25000);
+      try{
+        var r=await fetch(EPS[i],{
+          method:"POST",
+          body:"data="+encodeURIComponent(query),
+          headers:{"Content-Type":"application/x-www-form-urlencoded"},
+          signal:ctl.signal
+        });
+        clearTimeout(timer);
+        if(r.status===429||r.status===504){lastErr=new Error("busy "+EPS[i]);continue;}
+        if(!r.ok){lastErr=new Error("http "+r.status);continue;}
+        var d=await r.json();
+        return d;
+      }catch(e){clearTimeout(timer);lastErr=e;continue;}
+    }
+    if(pass===0){await new Promise(function(res){setTimeout(res,2000);});}
+  }
+  throw lastErr||new Error("overpass gagal");
+}
+
+/* ---------- pencarian utama ---------- */
+async function searchAround(lat,lon,label,opt){
+  opt=opt||{};
+  if(state.busy)return;
+  state.busy=true;
+  hideResults();
+  setStatus("Mencari SPBU dalam "+state.radius+" km dari "+(label||"lokasi")+"\u2026",false);
+  try{
+    var d=await overpass(ovQuery(state.radius,lat,lon));
+    stations=(d.elements||[]).map(function(e){
+      var t=e.tags||{};
+      var c=e.lat!=null?{lat:e.lat,lon:e.lon}:e.center;
+      if(!c)return null;
+      var brand=detectBrand(t);
+      return{
+        name:t.name||(BRANDS[brand]?BRANDS[brand].label+" (tanpa nama)":"SPBU (tanpa nama)"),
+        brand:brand,
+        lat:c.lat,lon:c.lon,
+        addr:address(t),
+        hours:hoursLabel(t.opening_hours),
+        fuels:fuelTags(t),
+        rawhours:t.opening_hours||null,
+        osm:e.type+"/"+e.id
+      };
+    }).filter(Boolean);
+    stations.forEach(function(s){s.d=hav(lat,lon,s.lat,s.lon);});
+    stations=stations.filter(function(s){return s.d<=state.radius*1.02;});
+    stations.sort(function(a,b){return a.d-b.d;});
+    state.lat=lat;state.lon=lon;state.label=label;
+    if(!stations.length){
+      setStatus("Tidak ada SPBU dalam radius "+state.radius+" km dari lokasi tersebut. Perbesar radius lalu cari ulang.",false);
+      var b=el("button","btn","Perbesar ke 30 km");
+      b.type="button";b.onclick=function(){bumpRadius(30);};
+      statusEl.appendChild(b);
+      state.busy=false;return;
+    }
+    renderList();
+    drawMap(opt.accuracy);
+    setStatus(stations.length+" SPBU ditemukan dalam "+state.radius+" km · terdekat "+fmtKm(stations[0].d)+".",false);
+    if(!opt.noScroll){resEl.scrollIntoView({behavior:"smooth",block:"start"});}
+  }catch(err){
+    setStatus("Gagal memuat data SPBU (server data sementara sibuk). Coba lagi sebentar.",true,function(){searchAround(lat,lon,label,opt);});
+  }
+  state.busy=false;
+}
+function bumpRadius(r){
+  state.radius=r;
+  radEl.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-r")==String(r)?"true":"false")});
+  rerun();
+}
+
+/* ---------- render daftar ---------- */
+function visibleStations(){
+  return stations.filter(function(s){return state.brand==="all"||s.brand===state.brand;});
+}
+function renderList(){
+  var list=visibleStations().slice(0,MAX_ROWS);
+  resEl.replaceChildren();
+  markerIndex={};
+  list.forEach(function(s,i){
+    var row=el("div","sprow");
+    row.style.setProperty("--bc",BRANDS[s.brand].stripe);
+    row.setAttribute("role","button");row.tabIndex=0;
+    row.setAttribute("aria-label",s.name+", "+fmtKm(s.d));
+    var stripe=el("i","spstripe");stripe.style.background=BRANDS[s.brand].stripe;
+    var n=el("div","spn");
+    n.appendChild(el("b",null,s.name));
+    n.appendChild(el("small",null,s.addr||(BRANDS[s.brand].label)));
+    var tags=el("div","sptags");
+    if(s.hours){tags.appendChild(el("span",s.hours==="24 jam"?"h24":null,s.hours));}
+    s.fuels.slice(0,4).forEach(function(f){tags.appendChild(el("span",null,f));});
+    if(tags.childNodes.length)n.appendChild(tags);
+    var side=el("div","spside");
+    side.appendChild(el("span","spdist num",fmtKm(s.d)));
+    var go=el("a","spgo","Rute \u2197");
+    go.href="https://www.google.com/maps/dir/?api=1&destination="+s.lat+","+s.lon;
+    go.target="_blank";go.rel="noopener noreferrer";
+    go.setAttribute("aria-label","Rute ke "+s.name);
+    go.addEventListener("click",function(e){e.stopPropagation();});
+    side.appendChild(go);
+    row.appendChild(stripe);row.appendChild(n);row.appendChild(side);
+    row.addEventListener("click",function(){focusStation(s);});
+    row.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();focusStation(s);}});
+    resEl.appendChild(row);
+    markerIndex[i]=s;
+  });
+  var shown=list.length,total=visibleStations().length;
+  reshead.hidden=false;
+  reshead.textContent=total+" SPBU"+(total>MAX_ROWS?" (menampilkan "+MAX_ROWS+" terdekat)":"")+" · diurutkan dari terdekat · "+state.radius+" km dari "+(state.label||"lokasi");
+  resEl.hidden=!list.length;
+}
+function focusStation(s){
+  if(!map){return;}
+  map.flyTo([s.lat,s.lon],15,{duration:.6});
+  if(s._mk){s._mk.openPopup();}
+}
+
+/* ---------- peta ---------- */
+function drawMap(){
+  if(typeof L==="undefined"){mapEl.hidden=true;return;}
+  mapEl.hidden=false;
+  map=L.map(mapEl,{scrollWheelZoom:false,attributionControl:true});
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors"}).addTo(map);
+  mLayer=L.layerGroup().addTo(map);
+  mYou=L.circleMarker([state.lat,state.lon],{radius:7,weight:3,color:"#fff",fillColor:YOU.color,fillOpacity:1});
+  mYou.bindPopup(el("div",null,state.label||"Lokasi Anda"));
+  mYou.addTo(mLayer);
+  var list=visibleStations().slice(0,MAX_ROWS);
+  list.forEach(function(s,i){
+    var mk=L.circleMarker([s.lat,s.lon],{radius:8,weight:2,color:"#fff",fillColor:BRANDS[s.brand].color,fillOpacity:.95});
+    var pop=el("div");
+    pop.appendChild(el("strong",null,s.name));
+    pop.appendChild(el("div",null,BRANDS[s.brand].label+" · "+fmtKm(s.d)));
+    var a=el("a",null,"Rute \u2197");
+    a.href="https://www.google.com/maps/dir/?api=1&destination="+s.lat+","+s.lon;
+    a.target="_blank";a.rel="noopener noreferrer";
+    pop.appendChild(a);
+    if(s.osm){var o=el("div");var l=el("a",null,"OpenStreetMap \u2197");l.href="https://www.openstreetmap.org/"+s.osm;l.target="_blank";l.rel="noopener noreferrer";o.appendChild(l);pop.appendChild(o);}
+    mk.bindPopup(pop);
+    mk.addTo(mLayer);
+    s._mk=mk;
+  });
+  var bounds=L.latLngBounds([[state.lat,state.lon]].concat(list.map(function(s){return [s.lat,s.lon];})));
+  if(list.length){map.fitBounds(bounds.pad(.2));}
+  else{map.setView([state.lat,state.lon],13);}
+  mYou.openPopup();
+  setTimeout(function(){if(map)map.invalidateSize();},80);
+}
+
+/* ---------- deep-link sederhana ---------- */
+try{
+  var p=new URLSearchParams(location.search);
+  if(p.get("lat")&&p.get("lon")){
+    searchAround(+p.get("lat"),+p.get("lon"),p.get("label")||"Koordinat",{});
+  }else if(p.get("q")){
+    q.value=p.get("q");searchCity(p.get("q"));
+  }
+}catch(e){}
+})();
+</script>
+</body>
+</html>
