@@ -44,8 +44,8 @@
     "tol_jakarta_cikampek": 27000
   },
   "tanggal_emas": "2026-12-25",
-  "bbm_sumber": "CNBC Indonesia",
-  "bbm_sumber_url": "https://www.cnbcindonesia.com/news/20261214082218-4-793808/resmi-daftar-harga-bbm-di-seluruh-spbu-ri-berlaku-14-desember-2026",
+  "bbm_sumber": "Kompas",
+  "bbm_sumber_url": "https://otomotif.kompas.com/read/2026/12/16/071200015/daftar-harga-bbm-pertamina-16-desember-2026",
   "bbm_update": "2026-12-25",
   "bbm_validated": true,
   "kurs": {
@@ -202,10 +202,8 @@
     "diperbarui": "2026-12-25",
     "sumber": "PIHPS Bank Indonesia (via harga-pangan.fly.dev)",
     "sumber_url": "https://www.bi.go.id/hargapangan",
-    "validated": false,
-    "peringatan": [
-      "cabai_rawit_hijau: perubahan 30.9% (dari 75,676 ke 52,312) di atas ambang 25%"
-    ],
+    "validated": true,
+    "peringatan": [],
     "jumlah_komoditas": 16
   },
   "tanggal_sembako": "2026-12-25",
