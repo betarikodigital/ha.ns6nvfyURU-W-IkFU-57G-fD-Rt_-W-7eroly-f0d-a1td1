@@ -1,13 +1,13 @@
 {
-  "tanggal": "2026-12-25",
+  "tanggal": "2026-12-26",
   "harga": {
     "antam": {
-      "jual": 2477000,
-      "buyback": 2171000
+      "jual": 2479000,
+      "buyback": 2170000
     },
     "ubs": {
       "jual": 2351000,
-      "buyback": 2171000
+      "buyback": 2170000
     },
     "galeri24": {
       "jual": 2329000,
@@ -18,7 +18,7 @@
     "pertamax_turbo": 19600,
     "dexlite": 23700,
     "pertamina_dex": 25200,
-    "usd": 18428.69,
+    "usd": 18430.88,
     "beras_bawah": 14736,
     "beras_medium": 16181,
     "beras_premium": 17650,
@@ -43,20 +43,20 @@
     "lpg_5_5kg": 107000,
     "tol_jakarta_cikampek": 27000
   },
-  "tanggal_emas": "2026-12-25",
-  "bbm_sumber": "Kompas",
-  "bbm_sumber_url": "https://otomotif.kompas.com/read/2026/12/16/071200015/daftar-harga-bbm-pertamina-16-desember-2026",
-  "bbm_update": "2026-12-25",
+  "tanggal_emas": "2026-12-26",
+  "bbm_sumber": "CNBC Indonesia",
+  "bbm_sumber_url": "https://www.cnbcindonesia.com/news/20261214082218-4-793808/resmi-daftar-harga-bbm-di-seluruh-spbu-ri-berlaku-14-desember-2026",
+  "bbm_update": "2026-12-26",
   "bbm_validated": true,
   "kurs": {
     "usd": {
-      "tengah": 18428.69
+      "tengah": 18430.88
     },
     "sumber": "ExchangeRate-API",
     "sumber_url": "https://open.er-api.com/v6/latest/USD",
     "jenis_kurs": "Mid-market rate",
-    "tanggal_kurs": "Fri, 25 De",
-    "diperbarui": "2026-12-25",
+    "tanggal_kurs": "Sat, 26 De",
+    "diperbarui": "2026-12-26",
     "validated": true,
     "sumber_lain": []
   },
@@ -199,7 +199,7 @@
       "bawang_merah": 41194
     },
     "tanggal": "2026-12-25",
-    "diperbarui": "2026-12-25",
+    "diperbarui": "2026-12-26",
     "sumber": "PIHPS Bank Indonesia (via harga-pangan.fly.dev)",
     "sumber_url": "https://www.bi.go.id/hargapangan",
     "validated": true,
@@ -1234,7 +1234,7 @@
         ]
       }
     ],
-    "diperbarui": "2026-12-25",
+    "diperbarui": "2026-12-26",
     "note": "Update otomatis nonaktif (mode aman). Ubah models secara manual bila ada perubahan harga."
   },
   "listrik": {
@@ -1282,15 +1282,15 @@
       "r1_1300": 1445,
       "r1_2200": 1445
     },
-    "tanggal": "2026-12-25",
-    "diperbarui": "2026-12-25",
+    "tanggal": "2026-12-26",
+    "diperbarui": "2026-12-26",
     "sumber": "CNBC Indonesia",
     "sumber_url": "https://www.cnbcindonesia.com/news/20261214085312-4-793818/tarif-listrik-resmi-pelanggan-pln-per-kwh-berlaku-14-desember-2026",
     "validated": true,
     "jumlah_golongan": 5,
     "catatan": "Tarif nonsubsidi Triwulan IV 2026. Belum termasuk PPJ/PBJT dan biaya admin token."
   },
-  "tanggal_listrik": "2026-12-25",
+  "tanggal_listrik": "2026-12-26",
   "lpg": {
     "harga": {
       "lpg_12kg": 230000,
@@ -1318,15 +1318,15 @@
       "lpg_3kg": 19000,
       "lpg_12kg": 230000
     },
-    "tanggal": "2026-12-25",
-    "diperbarui": "2026-12-25",
+    "tanggal": "2026-12-26",
+    "diperbarui": "2026-12-26",
     "sumber": "Industry.co.id",
     "sumber_url": "https://www.industry.co.id/read/160822/harga-lpg-dan-gas-alam-dunia-hari-ini-16-desember-2026-lpg-3-kg-tetap-rp19000",
     "validated": true,
     "jumlah_produk": 3,
     "catatan": "LPG 3 kg = HET pangkalan (harga pengecer bisa lebih tinggi). Bright Gas 5,5 kg & 12 kg = harga agen wilayah Jawa/Bali/NTB."
   },
-  "tanggal_lpg": "2026-12-25",
+  "tanggal_lpg": "2026-12-26",
   "tol": {
     "harga": {
       "bandung_jakarta": 74500,
@@ -1379,15 +1379,15 @@
       "bogor_jakarta": 7500,
       "semarang_solo": 92000
     },
-    "tanggal": "2026-12-25",
-    "diperbarui": "2026-12-25",
+    "tanggal": "2026-12-26",
+    "diperbarui": "2026-12-26",
     "sumber": "TarifTol.com (data BPJT)",
     "sumber_url": "https://tariftol.com/",
     "validated": true,
     "jumlah_rute": 6,
     "catatan": "Tarif Golongan I (sedan/jip/pikap/bus kecil). Tarif sebenarnya tergantung gerbang asal-tujuan."
   },
-  "tanggal_tol": "2026-12-25",
+  "tanggal_tol": "2026-12-26",
   "umr": {
     "tanggal": "2026-12-17",
     "tahun": 2027,
@@ -1800,10 +1800,10 @@
     ]
   },
   "pupuk": {
-    "tanggal": "2026-12-25",
-    "diperbarui": "2026-12-25",
+    "tanggal": "2026-12-26",
+    "diperbarui": "2026-12-26",
     "global_per": "2026-03",
-    "kurs_usd": 18428.69,
+    "kurs_usd": 18430.88,
     "usd_ton": {
       "gb-urea": 725.63,
       "gb-kcl": 380.63,
