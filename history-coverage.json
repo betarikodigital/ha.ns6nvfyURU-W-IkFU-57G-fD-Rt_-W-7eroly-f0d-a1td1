@@ -1,0 +1,424 @@
+{
+  "dibuat_pada": "2026-12-27T13:18:19+07:00",
+  "rentang": {
+    "dari": "2025-12-28",
+    "sampai": "2026-12-27"
+  },
+  "total_titik_baru": 0,
+  "total_titik": 5631,
+  "konflik_dilewati": 0,
+  "kategori": {
+    "Emas": {
+      "item": 6,
+      "titik": 1113
+    },
+    "BBM": {
+      "item": 6,
+      "titik": 66
+    },
+    "Kurs": {
+      "item": 1,
+      "titik": 240
+    },
+    "Listrik": {
+      "item": 5,
+      "titik": 25
+    },
+    "LPG": {
+      "item": 3,
+      "titik": 3
+    },
+    "Sembako": {
+      "item": 16,
+      "titik": 4176
+    },
+    "Tol": {
+      "item": 6,
+      "titik": 8
+    }
+  },
+  "item": {
+    "emas.antam_buyback": {
+      "kategori": "Emas",
+      "titik": 1,
+      "pertama": "2026-12-27",
+      "terakhir": "2026-12-27",
+      "sumber_backfill": []
+    },
+    "emas.antam_jual": {
+      "kategori": "Emas",
+      "titik": 160,
+      "pertama": "2026-05-03",
+      "terakhir": "2026-12-27",
+      "sumber_backfill": [
+        "logam-mulia-api (fallback)"
+      ]
+    },
+    "emas.galeri24_buyback": {
+      "kategori": "Emas",
+      "titik": 238,
+      "pertama": "2026-05-03",
+      "terakhir": "2026-12-27",
+      "sumber_backfill": [
+        "logam-mulia-api"
+      ]
+    },
+    "emas.galeri24_jual": {
+      "kategori": "Emas",
+      "titik": 238,
+      "pertama": "2026-05-03",
+      "terakhir": "2026-12-27",
+      "sumber_backfill": [
+        "logam-mulia-api"
+      ]
+    },
+    "emas.ubs_buyback": {
+      "kategori": "Emas",
+      "titik": 238,
+      "pertama": "2026-05-03",
+      "terakhir": "2026-12-27",
+      "sumber_backfill": [
+        "logam-mulia-api"
+      ]
+    },
+    "emas.ubs_jual": {
+      "kategori": "Emas",
+      "titik": 238,
+      "pertama": "2026-05-03",
+      "terakhir": "2026-12-27",
+      "sumber_backfill": [
+        "logam-mulia-api"
+      ]
+    },
+    "harga.dexlite": {
+      "kategori": "BBM",
+      "titik": 11,
+      "pertama": "2026-01-01",
+      "terakhir": "2026-12-27",
+      "sumber_backfill": [
+        "Pertamina via hargabbmhariini.com (pemberitaan)",
+        "Pertamina via hargabbmhariini.com (situs resmi)"
+      ]
+    },
+    "harga.pertalite": {
+      "kategori": "BBM",
+      "titik": 11,
+      "pertama": "2026-01-01",
+      "terakhir": "2026-12-27",
+      "sumber_backfill": [
+        "Pertamina via hargabbmhariini.com (pemberitaan)",
+        "Pertamina via hargabbmhariini.com (situs resmi)"
+      ]
+    },
+    "harga.pertamax": {
+      "kategori": "BBM",
+      "titik": 11,
+      "pertama": "2026-01-01",
+      "terakhir": "2026-12-27",
+      "sumber_backfill": [
+        "Pertamina via hargabbmhariini.com (pemberitaan)",
+        "Pertamina via hargabbmhariini.com (situs resmi)"
+      ]
+    },
+    "harga.pertamax_turbo": {
+      "kategori": "BBM",
+      "titik": 11,
+      "pertama": "2026-01-01",
+      "terakhir": "2026-12-27",
+      "sumber_backfill": [
+        "Pertamina via hargabbmhariini.com (pemberitaan)",
+        "Pertamina via hargabbmhariini.com (situs resmi)"
+      ]
+    },
+    "harga.pertamina_dex": {
+      "kategori": "BBM",
+      "titik": 11,
+      "pertama": "2026-01-01",
+      "terakhir": "2026-12-27",
+      "sumber_backfill": [
+        "Pertamina via hargabbmhariini.com (pemberitaan)",
+        "Pertamina via hargabbmhariini.com (situs resmi)"
+      ]
+    },
+    "harga.solar": {
+      "kategori": "BBM",
+      "titik": 11,
+      "pertama": "2026-01-01",
+      "terakhir": "2026-12-27",
+      "sumber_backfill": [
+        "Pertamina via hargabbmhariini.com (pemberitaan)",
+        "Pertamina via hargabbmhariini.com (situs resmi)"
+      ]
+    },
+    "harga.usd": {
+      "kategori": "Kurs",
+      "titik": 240,
+      "pertama": "2025-12-29",
+      "terakhir": "2026-12-27",
+      "sumber_backfill": [
+        "Frankfurter (Bank Indonesia)"
+      ]
+    },
+    "listrik.r1_1300": {
+      "kategori": "Listrik",
+      "titik": 5,
+      "pertama": "2026-01-01",
+      "terakhir": "2026-12-27",
+      "sumber_backfill": [
+        "ESDM/PLN (penetapan triwulanan 2026)"
+      ]
+    },
+    "listrik.r1_2200": {
+      "kategori": "Listrik",
+      "titik": 5,
+      "pertama": "2026-01-01",
+      "terakhir": "2026-12-27",
+      "sumber_backfill": [
+        "ESDM/PLN (penetapan triwulanan 2026)"
+      ]
+    },
+    "listrik.r1_900_rtm": {
+      "kategori": "Listrik",
+      "titik": 5,
+      "pertama": "2026-01-01",
+      "terakhir": "2026-12-27",
+      "sumber_backfill": [
+        "ESDM/PLN (penetapan triwulanan 2026)"
+      ]
+    },
+    "listrik.r2_3500": {
+      "kategori": "Listrik",
+      "titik": 5,
+      "pertama": "2026-01-01",
+      "terakhir": "2026-12-27",
+      "sumber_backfill": [
+        "ESDM/PLN (penetapan triwulanan 2026)"
+      ]
+    },
+    "listrik.r3_6600": {
+      "kategori": "Listrik",
+      "titik": 5,
+      "pertama": "2026-01-01",
+      "terakhir": "2026-12-27",
+      "sumber_backfill": [
+        "ESDM/PLN (penetapan triwulanan 2026)"
+      ]
+    },
+    "lpg.lpg_12kg": {
+      "kategori": "LPG",
+      "titik": 1,
+      "pertama": "2026-12-27",
+      "terakhir": "2026-12-27",
+      "sumber_backfill": []
+    },
+    "lpg.lpg_3kg": {
+      "kategori": "LPG",
+      "titik": 1,
+      "pertama": "2026-12-27",
+      "terakhir": "2026-12-27",
+      "sumber_backfill": []
+    },
+    "lpg.lpg_5_5kg": {
+      "kategori": "LPG",
+      "titik": 1,
+      "pertama": "2026-12-27",
+      "terakhir": "2026-12-27",
+      "sumber_backfill": []
+    },
+    "sembako.bawang_merah": {
+      "kategori": "Sembako",
+      "titik": 261,
+      "pertama": "2025-12-29",
+      "terakhir": "2026-12-27",
+      "sumber_backfill": [
+        "PIHPS BI (nasional)"
+      ]
+    },
+    "sembako.bawang_putih": {
+      "kategori": "Sembako",
+      "titik": 261,
+      "pertama": "2025-12-29",
+      "terakhir": "2026-12-27",
+      "sumber_backfill": [
+        "PIHPS BI (nasional)"
+      ]
+    },
+    "sembako.beras_bawah": {
+      "kategori": "Sembako",
+      "titik": 261,
+      "pertama": "2025-12-29",
+      "terakhir": "2026-12-27",
+      "sumber_backfill": [
+        "PIHPS BI (nasional)"
+      ]
+    },
+    "sembako.beras_medium": {
+      "kategori": "Sembako",
+      "titik": 261,
+      "pertama": "2025-12-29",
+      "terakhir": "2026-12-27",
+      "sumber_backfill": [
+        "PIHPS BI (nasional)"
+      ]
+    },
+    "sembako.beras_premium": {
+      "kategori": "Sembako",
+      "titik": 261,
+      "pertama": "2025-12-29",
+      "terakhir": "2026-12-27",
+      "sumber_backfill": [
+        "PIHPS BI (nasional)"
+      ]
+    },
+    "sembako.cabai_merah_besar": {
+      "kategori": "Sembako",
+      "titik": 261,
+      "pertama": "2025-12-29",
+      "terakhir": "2026-12-27",
+      "sumber_backfill": [
+        "PIHPS BI (nasional)"
+      ]
+    },
+    "sembako.cabai_merah_keriting": {
+      "kategori": "Sembako",
+      "titik": 261,
+      "pertama": "2025-12-29",
+      "terakhir": "2026-12-27",
+      "sumber_backfill": [
+        "PIHPS BI (nasional)"
+      ]
+    },
+    "sembako.cabai_rawit_hijau": {
+      "kategori": "Sembako",
+      "titik": 261,
+      "pertama": "2025-12-29",
+      "terakhir": "2026-12-27",
+      "sumber_backfill": [
+        "PIHPS BI (nasional)"
+      ]
+    },
+    "sembako.cabai_rawit_merah": {
+      "kategori": "Sembako",
+      "titik": 261,
+      "pertama": "2025-12-29",
+      "terakhir": "2026-12-27",
+      "sumber_backfill": [
+        "PIHPS BI (nasional)"
+      ]
+    },
+    "sembako.daging_ayam": {
+      "kategori": "Sembako",
+      "titik": 261,
+      "pertama": "2025-12-29",
+      "terakhir": "2026-12-27",
+      "sumber_backfill": [
+        "PIHPS BI (nasional)"
+      ]
+    },
+    "sembako.daging_sapi": {
+      "kategori": "Sembako",
+      "titik": 261,
+      "pertama": "2025-12-29",
+      "terakhir": "2026-12-27",
+      "sumber_backfill": [
+        "PIHPS BI (nasional)"
+      ]
+    },
+    "sembako.gula_lokal": {
+      "kategori": "Sembako",
+      "titik": 261,
+      "pertama": "2025-12-29",
+      "terakhir": "2026-12-27",
+      "sumber_backfill": [
+        "PIHPS BI (nasional)"
+      ]
+    },
+    "sembako.gula_premium": {
+      "kategori": "Sembako",
+      "titik": 261,
+      "pertama": "2025-12-29",
+      "terakhir": "2026-12-27",
+      "sumber_backfill": [
+        "PIHPS BI (nasional)"
+      ]
+    },
+    "sembako.minyak_goreng_curah": {
+      "kategori": "Sembako",
+      "titik": 261,
+      "pertama": "2025-12-29",
+      "terakhir": "2026-12-27",
+      "sumber_backfill": [
+        "PIHPS BI (nasional)"
+      ]
+    },
+    "sembako.minyak_goreng_kemasan": {
+      "kategori": "Sembako",
+      "titik": 261,
+      "pertama": "2025-12-29",
+      "terakhir": "2026-12-27",
+      "sumber_backfill": [
+        "PIHPS BI (nasional)"
+      ]
+    },
+    "sembako.telur_ayam": {
+      "kategori": "Sembako",
+      "titik": 261,
+      "pertama": "2025-12-29",
+      "terakhir": "2026-12-27",
+      "sumber_backfill": [
+        "PIHPS BI (nasional)"
+      ]
+    },
+    "tol.bandung_jakarta": {
+      "kategori": "Tol",
+      "titik": 1,
+      "pertama": "2026-12-27",
+      "terakhir": "2026-12-27",
+      "sumber_backfill": []
+    },
+    "tol.bogor_jakarta": {
+      "kategori": "Tol",
+      "titik": 1,
+      "pertama": "2026-12-27",
+      "terakhir": "2026-12-27",
+      "sumber_backfill": []
+    },
+    "tol.cikampek_cirebon": {
+      "kategori": "Tol",
+      "titik": 2,
+      "pertama": "2025-12-28",
+      "terakhir": "2026-12-27",
+      "sumber_backfill": [
+        "BPJT via hargabbmhariini.com"
+      ]
+    },
+    "tol.cikampek_purwakarta": {
+      "kategori": "Tol",
+      "titik": 1,
+      "pertama": "2026-12-27",
+      "terakhir": "2026-12-27",
+      "sumber_backfill": []
+    },
+    "tol.jakarta_cikampek": {
+      "kategori": "Tol",
+      "titik": 2,
+      "pertama": "2025-12-28",
+      "terakhir": "2026-12-27",
+      "sumber_backfill": [
+        "BPJT via hargabbmhariini.com"
+      ]
+    },
+    "tol.semarang_solo": {
+      "kategori": "Tol",
+      "titik": 1,
+      "pertama": "2026-12-27",
+      "terakhir": "2026-12-27",
+      "sumber_backfill": []
+    }
+  },
+  "catatan": [
+    "Hanya observasi nyata yang ditulis; tanggal tanpa laporan dibiarkan kosong.",
+    "LPG dan sebagian rute tol (Bogor–Jakarta, Bandung–Jakarta, Semarang–Solo) belum ter-backfill dari sumber bertanggal; riwayatnya terisi dari snapshot berjalan mulai hari ini.",
+    "Antam: lihat sumber_backfill per item; buyback historis bisa kosong bila sumbernya tidak menyediakannya."
+  ]
+}

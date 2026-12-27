@@ -41,7 +41,8 @@
     "lpg_3kg": 19000,
     "lpg_12kg": 230000,
     "lpg_5_5kg": 107000,
-    "tol_jakarta_cikampek": 27000
+    "tol_jakarta_cikampek": 27000,
+    "solar": 6800
   },
   "tanggal_emas": "2026-12-26",
   "bbm_sumber": "Kompas",
