@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F6FA">
+<script>(function(){var t;try{t=localStorage.getItem("th-theme");}catch(e){}if(t!=="light"&&t!=="dark"){t="light";}document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js");})();</script>
+
+<title>PBB-P2 2026: NJOP, NJOPTKP &amp; Cara Hitung Pajak Bumi Bangunan | Tarifharga</title>
+<meta name="description" content="PBB-P2 dihitung dari NJOP dikurangi NJOPTKP lalu dikalikan NJKP dan tarif Perda maks. 0,3%. Penjelasan NJOP, NJOPTKP minimum Rp10 juta, dan kalkulator PBB.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="author" content="Tarifharga">
+<meta name="geo.region" content="ID">
+<link rel="canonical" href="https://tarifharga.com/pajak/pbb/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Tarifharga">
+<meta property="og:title" content="PBB-P2 2026: NJOP, NJOPTKP &amp; Cara Hitung Pajak Bumi Bangunan | Tarifharga">
+<meta property="og:description" content="PBB-P2 dihitung dari NJOP dikurangi NJOPTKP lalu dikalikan NJKP dan tarif Perda maks. 0,3%. Penjelasan NJOP, NJOPTKP minimum Rp10 juta, dan kalkulator PBB.">
+<meta property="og:url" content="https://tarifharga.com/pajak/pbb/">
+<meta property="og:image" content="https://tarifharga.com/img/og-tarifharga.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PBB-P2 2026: NJOP, NJOPTKP &amp; Cara Hitung Pajak Bumi Bangunan | Tarifharga">
+<meta name="twitter:description" content="PBB-P2 dihitung dari NJOP dikurangi NJOPTKP lalu dikalikan NJKP dan tarif Perda maks. 0,3%. Penjelasan NJOP, NJOPTKP minimum Rp10 juta, dan kalkulator PBB.">
+<meta name="twitter:image" content="https://tarifharga.com/img/og-tarifharga.png">
+
+<style>
+:root{--w:420px;--sh:0 1px 2px rgba(31,34,51,.06),0 4px 14px -8px rgba(31,34,51,.2);--ink:#1F2233;--leaf:#FF4D2E;--paper:#F5F6FA;--surf:#fff;--soft:#EEF0F6;--line:#E3E6EF;--mute:#585D76;--steel:#464B63;--up:#D23B2A;--down:#13875B;--on:#fff;color-scheme:light}
+:root[data-theme="dark"]{--sh:none;--ink:#EEF0F8;--paper:#12131C;--surf:#1B1D2A;--soft:#252838;--line:#2F3347;--mute:#A9AFCA;--steel:#C3C8DE;--up:#FF8F80;--down:#6FD6A0;--on:#12131C;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper);line-height:1.45;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-align:left}
+a{text-decoration:none;color:inherit}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid #FFB020;outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+.top{position:sticky;top:0;z-index:20;background:var(--paper);display:flex;align-items:center;gap:8px;max-width:var(--w);margin:0 auto;padding:calc(8px + env(safe-area-inset-top)) 16px 8px}
+.brand{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:800;letter-spacing:-.045em;flex:1}
+.logo{width:26px;height:26px}.logo rect{fill:var(--leaf);stroke:none}.logo .lb{fill:#fff}
+:root[data-theme="dark"] .logo .lb{fill:#12131C}
+.date{font-size:12px;font-weight:700;color:var(--mute);background:var(--soft);padding:5px 10px;border-radius:99px}
+.sq{width:34px;height:34px;border-radius:11px;background:var(--soft);display:grid;place-items:center}.sq svg{width:18px;height:18px}
+.i-sun{display:none}:root[data-theme="dark"] .i-sun{display:block}:root[data-theme="dark"] .i-moon{display:none}
+main{max-width:var(--w);margin:0 auto;padding:4px 16px calc(96px + env(safe-area-inset-bottom))}
+h1{font-size:22px;line-height:1.3;letter-spacing:-.02em;margin:8px 0 12px;text-wrap:balance}h1 span{color:var(--leaf)}
+h2{font-size:18px;letter-spacing:-.01em;margin-bottom:4px}
+.gh{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin:24px 4px 4px}
+.gh i{width:9px;height:9px;border-radius:3px;background:var(--c)}
+.gm{font-size:12.5px;color:var(--mute);margin:0 4px 12px}
+.grp{background:var(--surf);box-shadow:var(--sh);border-radius:16px;overflow:hidden}
+.it{scroll-margin-top:64px}.it:not([hidden])~.it:not([hidden]){border-top:1px solid var(--line)}
+.rw{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto 16px;align-items:center;gap:12px;padding:12px 14px;min-height:56px}
+.rw::-webkit-details-marker{display:none}
+.chev{width:16px;height:16px;color:var(--mute);transition:transform .2s}details[open]>summary .chev{transform:rotate(90deg)}
+.rw .n{min-width:0}.rw .n b{display:block;font-size:15px;font-weight:600;line-height:1.3}.rw .n small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
+.rw .p{text-align:right;font-size:17px;font-weight:800;white-space:nowrap}
+.dt{padding:0 14px 14px;font-size:13px}
+.dt dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0}.dt dt{color:var(--mute)}.dt dd{font-weight:700;text-align:right}
+.dt p{color:var(--steel);font-size:13px}.dt dd a{color:var(--leaf)}
+.note{font-size:12.5px;color:var(--mute);margin-top:8px}
+.crumb{font-size:12.5px;color:var(--mute);margin:8px 0 0}.crumb a{color:var(--leaf);font-weight:700}
+.lead{font-size:13.5px;line-height:1.6;color:var(--steel);margin:0 4px 8px}
+.answer{background:var(--soft);border-radius:14px;padding:14px;margin:0 0 16px;font-size:14px;line-height:1.55}
+.answer b{color:var(--ink)}
+.txt{margin-top:24px}
+.txt h2{font-size:16px;margin:0 4px 8px}
+.txt p{font-size:13.5px;line-height:1.6;color:var(--steel);margin:0 4px 10px}
+details.q{background:var(--surf);box-shadow:var(--sh);border-radius:12px;margin-bottom:6px}
+.q summary{list-style:none;cursor:pointer;padding:12px;font-size:14px;font-weight:700;display:flex;justify-content:space-between;gap:10px}
+.q summary::-webkit-details-marker{display:none}.q summary::after{content:"+";color:var(--leaf);font-size:18px;line-height:1}
+.q[open] summary::after{content:"\2212"}.q p{padding:0 12px 12px;font-size:13.5px;color:var(--steel)}
+.hub{margin-top:24px}.hub h3{font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin:0 4px 8px}
+.links{display:flex;flex-wrap:wrap;gap:6px}
+.links a{padding:7px 13px;border-radius:99px;background:var(--surf);box-shadow:var(--sh);font-size:13.5px;font-weight:700}
+.legal{font-size:12.5px;line-height:1.5;color:var(--mute);text-align:center;margin:14px 4px 0}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:max(10px,env(safe-area-inset-bottom));z-index:30;width:calc(100% - 28px);max-width:392px;background:var(--surf);border-radius:22px;box-shadow:0 10px 28px -10px rgba(31,34,51,.4);padding:6px}
+.nav ul{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:11px;color:var(--mute);font-size:11.5px;font-weight:700}
+.tab svg{width:22px;height:22px}.tab[aria-current=true]{color:var(--leaf);background:var(--soft)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<style>.input{width:100%;border:0;border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;background:var(--surf);color:var(--ink);outline:none;box-shadow:var(--sh)}.tbl{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 14px}.tbl th,.tbl td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.tbl th:last-child,.tbl td:last-child{text-align:right}.calc{background:var(--surf);box-shadow:var(--sh);border-radius:16px;padding:16px;margin:14px 0}.calc label{display:block;font-size:12.5px;font-weight:700;margin:0 0 5px}.calc .input{margin-bottom:11px}.calc .btn{display:inline-block;padding:10px 18px;border-radius:11px;background:var(--leaf);color:var(--on);font-size:14px;font-weight:700}.calc .out{border-radius:12px;padding:12px;background:var(--soft);font-size:13.5px;line-height:1.55;margin-top:12px}
+.contoh{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.6;margin:0 0 14px}.tbl td:first-child{font-weight:600}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "PBB-P2 Bumi &amp; Bangunan", "description": "PBB-P2 dihitung dari NJOP dikurangi NJOPTKP lalu dikalikan NJKP dan tarif Perda maks. 0,3%. Penjelasan NJOP, NJOPTKP minimum Rp10 juta, dan kalkulator PBB.", "url": "https://tarifharga.com/pajak/pbb/", "inLanguage": "id-ID", "dateModified": "2026-12-27", "isPartOf": {"@type": "WebSite", "name": "Tarifharga", "url": "https://tarifharga.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://tarifharga.com/"}, {"@type": "ListItem", "position": 2, "name": "Pajak", "item": "https://tarifharga.com/pajak/"}, {"@type": "ListItem", "position": 3, "name": "PBB-P2", "item": "https://tarifharga.com/pajak/pbb/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Apa itu PBB-P2?", "acceptedAnswer": {"@type": "Answer", "text": "PBB-P2 adalah Pajak Bumi dan Bangunan untuk perdesaan dan perkotaan, pajak daerah atas kepemilikan, penguasaan, atau pemanfaatan tanah dan/atau bangunan. Besarnya dihitung dari NJOP dikurangi NJOPTKP, lalu dikalikan persentase NJKP dan tarif yang ditetapkan Perda."}}, {"@type": "Question", "name": "Berapa tarif PBB-P2?", "acceptedAnswer": {"@type": "Answer", "text": "Tarif PBB-P2 ditetapkan dengan Perda dengan batas atas 0,3%. Banyak daerah menetapkan tarif lebih rendah, misalnya 0,1% untuk rumah tinggal. Karena itu tarifnya berbeda antar kabupaten/kota."}}, {"@type": "Question", "name": "Apa itu NJOPTKP?", "acceptedAnswer": {"@type": "Answer", "text": "Nilai Jual Objek Pajak Tidak Kena Pajak adalah pengurang sebelum pajak dihitung. Batas minimum nasionalnya Rp10.000.000 per wajib pajak, sedangkan daerah dapat menetapkan lebih tinggi, misalnya DKI Jakarta Rp60.000.000."}}, {"@type": "Question", "name": "Kapan SPPT PBB terbit dan harus dibayar?", "acceptedAnswer": {"@type": "Answer", "text": "SPPT diterbitkan setiap tahun oleh pemerintah daerah. Pembayaran umumnya paling lambat enam bulan sejak SPPT diterima, tetapi tanggal pastinya mengikuti ketentuan daerah Anda — periksa tanggal jatuh tempo yang tercantum pada SPPT."}}, {"@type": "Question", "name": "Siapa yang membayar PBB-P2?", "acceptedAnswer": {"@type": "Answer", "text": "Pemilik atau pihak yang memperoleh manfaat atas tanah dan/atau bangunan tersebut, yaitu wajib pajak yang namanya tercantum pada SPPT."}}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="ic-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol><symbol id="ic-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></symbol><symbol id="ic-tag" viewBox="0 0 24 24"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8zM7.5 7.5h.01"/></symbol><symbol id="ic-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol><symbol id="ic-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol><symbol id="ic-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 115 0c0 1.7-2.5 2-2.5 3.5M12 17h.01"/></symbol><symbol id="ic-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></symbol><symbol id="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol></defs></svg>
+
+<header class="top">
+  <a class="brand" href="/" aria-label="Tarifharga">
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16"/><rect class="lb" x="15" y="32" width="7" height="16"/><rect class="lb" x="28.5" y="24" width="7" height="24"/><rect class="lb" x="42" y="16" width="7" height="32"/></svg>
+    <span class="wm">tarifharga</span>
+  </a>
+  <time class="date num" datetime="2026-12-27">27 Desember 2026</time>
+  <button class="sq" id="theme" type="button" aria-label="Ganti tema">
+    <svg class="i-moon"><use href="#ic-moon"/></svg>
+    <svg class="i-sun"><use href="#ic-sun"/></svg>
+  </button>
+</header>
+
+<main>
+<section>
+  <p class="crumb"><a href="/">Beranda</a> › <a href="/pajak/">Pajak</a> › PBB-P2</p>
+
+  <h1>PBB-P2 <span>Bumi &amp; Bangunan</span></h1>
+
+  <div class="answer">
+    <b>Jawaban singkat:</b> PBB-P2 adalah pajak daerah atas tanah dan/atau bangunan. Hitungannya: <b>(NJOP &minus; NJOPTKP) × %NJKP × tarif Perda</b>. NJOPTKP minimum nasionalnya Rp10.000.000 per wajib pajak dan tarif Perda paling tinggi 0,3% — angka pastinya mengikuti daerah tempat objek berada.
+  </div>
+
+  <p class="lead">Setiap daerah menetapkan NJOPTKP dan tarifnya sendiri lewat Perda, jadi dua rumah dengan NJOP sama di kota berbeda bisa pajaknya berbeda. Halaman ini menjelaskan komponennya agar kamu bisa memeriksa SPPT PBB kamu sendiri.</p>
+
+  <div class="txt">
+    <h2>Komponen PBB-P2</h2>
+    <table class="tbl">
+      <tr><th>Komponen</th><th>Penjelasan</th></tr>
+      <tr><td>NJOP</td><td>Nilai Jual Objek Pajak: nilai tanah dan bangunan yang ditetapkan daerah (berdasarkan zona nilai tanah untuk bumi)</td></tr>
+      <tr><td>NJOPTKP</td><td>Nilai tidak kena pajak, minimum nasional Rp10.000.000 per wajib pajak; daerah boleh lebih tinggi</td></tr>
+      <tr><td>NJKP</td><td>Persentase pengenaan yang ditetapkan daerah, misalnya 20% untuk rumah tinggal pada umumnya</td></tr>
+      <tr><td>Tarif Perda</td><td>Persentase per daerah dengan batas atas 0,3%</td></tr>
+    </table>
+    <p>Contoh: NJOP rumah Rp600.000.000, NJOPTKP daerah Rp10.000.000, NJKP 20%, tarif 0,1%. Dasar kena pajaknya (Rp600.000.000 &minus; Rp10.000.000) × 20% = Rp118.000.000, lalu PBB-nya 0,1% × Rp118.000.000 = <b>Rp118.000 per tahun</b>. NJOP dan tarif pastinya selalu mengikuti Perda serta SPPT daerah Anda.</p>
+    <p class="note">Dicek 27 Desember 2026 · Sumber: UU Nomor 1 Tahun 2022 tentang HKPD dan Perda daerah Anda. Informasi bersifat umum, bukan nasihat pajak.</p>
+  </div>
+
+  <div class="calc">
+    <h2 style="font-size:16px;margin-bottom:10px">Kalkulator estimasi PBB-P2</h2>
+    <label for="njop">NJOP tanah + bangunan (Rp)</label>
+    <input class="input" id="njop" type="text" inputmode="numeric" placeholder="mis. 600000000">
+    <label for="njoptkp">NJOPTKP daerah Anda (Rp)</label>
+    <input class="input" id="njoptkp" type="text" inputmode="numeric" value="10000000">
+    <label for="njkp">NJKP (%)</label>
+    <input class="input" id="njkp" type="text" inputmode="decimal" value="20">
+    <label for="tarifpbb">Tarif Perda (%)</label>
+    <input class="input" id="tarifpbb" type="text" inputmode="decimal" value="0.1">
+    <button type="button" class="btn" id="hitungpbb">Hitung PBB</button>
+    <div class="out" id="hasilpbb" hidden></div>
+  </div>
+
+  <div class="txt">
+    <h2>Pertanyaan yang sering dicari</h2>
+    <details class="q">
+      <summary>Apa itu PBB-P2?</summary>
+      <p>PBB-P2 adalah Pajak Bumi dan Bangunan untuk perdesaan dan perkotaan, pajak daerah atas kepemilikan, penguasaan, atau pemanfaatan tanah dan/atau bangunan. Besarnya dihitung dari NJOP dikurangi NJOPTKP, lalu dikalikan persentase NJKP dan tarif yang ditetapkan Perda.</p>
+    </details>
+    <details class="q">
+      <summary>Berapa tarif PBB-P2?</summary>
+      <p>Tarif PBB-P2 ditetapkan dengan Perda dengan batas atas 0,3%. Banyak daerah menetapkan tarif lebih rendah, misalnya 0,1% untuk rumah tinggal. Karena itu tarifnya berbeda antar kabupaten/kota.</p>
+    </details>
+    <details class="q">
+      <summary>Apa itu NJOPTKP?</summary>
+      <p>Nilai Jual Objek Pajak Tidak Kena Pajak adalah pengurang sebelum pajak dihitung. Batas minimum nasionalnya Rp10.000.000 per wajib pajak, sedangkan daerah dapat menetapkan lebih tinggi, misalnya DKI Jakarta Rp60.000.000.</p>
+    </details>
+    <details class="q">
+      <summary>Kapan SPPT PBB terbit dan harus dibayar?</summary>
+      <p>SPPT diterbitkan setiap tahun oleh pemerintah daerah. Pembayaran umumnya paling lambat enam bulan sejak SPPT diterima, tetapi tanggal pastinya mengikuti ketentuan daerah Anda — periksa tanggal jatuh tempo yang tercantum pada SPPT.</p>
+    </details>
+    <details class="q">
+      <summary>Siapa yang membayar PBB-P2?</summary>
+      <p>Pemilik atau pihak yang memperoleh manfaat atas tanah dan/atau bangunan tersebut, yaitu wajib pajak yang namanya tercantum pada SPPT.</p>
+    </details>
+  </div>
+
+  <div class="hub">
+    <h3>Kategori lain</h3>
+    <div class="links">
+      <a href="/">Beranda</a>
+      <a href="/pajak/">Pajak</a>
+      <a href="/harga-bbm/">Harga BBM</a>
+      <a href="/harga-emas/">Harga Emas</a>
+      <a href="/tarif-listrik/">Tarif Listrik</a>
+      <a href="/harga-sembako/">Harga Sembako</a>
+      <a href="/kurs-dolar/">Kurs Dolar</a>
+    </div>
+    <p class="legal">Tarifharga.com adalah situs informasi independen. Informasi pajak di halaman ini bersifat umum dan bukan nasihat pajak. Selalu cek aturan dan tarif terkini di Direktorat Jenderal Pajak atau kantor pajak terdekat.</p>
+  </div>
+</section>
+</main>
+<script>
+(function(){var ids=['njop','njoptkp','njkp','tarifpbb','hitungpbb','hasilpbb'];var el={};for(var i=0;i<ids.length;i++)el[ids[i]]=document.getElementById(ids[i]);if(!el.hitungpbb||!el.hasilpbb)return;
+function num(id){return parseFloat(((el[id]||{}).value||'').replace(/[^\d.]/g,'').replace(',','.'))||0;}
+function rp(n){return 'Rp'+Math.round(n).toLocaleString('id-ID');}
+el.hitungpbb.addEventListener('click',function(){var njop=num('njop'),tkp=num('njoptkp'),njkp=num('njkp')/100,tar=num('tarifpbb')/100;
+var dasar=Math.max(0,njop-tkp);var kena=dasar*njkp;var tax=kena*tar;
+el.hasilpbb.hidden=false;el.hasilpbb.innerHTML='<b>Dasar setelah NJOPTKP:</b> '+rp(dasar)+'<br><b>NJKP:</b> '+rp(kena)+'<br><b>Estimasi PBB setahun:</b> '+rp(tax)+'<br><span class="note">Estimasi dengan angka yang Anda masukkan. NJOP, NJOPTKP, NJKP, dan tarif resmi mengikuti ketetapan daerah Anda pada SPPT.</span>';});})();
+</script>
+<nav class="nav" aria-label="Menu utama">
+  <ul>
+    <li><a class="tab" href="/" data-s="harga"><svg aria-hidden="true"><use href="#ic-list"/></svg>Harga</a></li>
+    <li><a class="tab" href="/#hitung" data-s="hitung"><svg aria-hidden="true"><use href="#ic-calc"/></svg>Hitung</a></li>
+    <li><a class="tab" href="/#promo" data-s="promo"><svg aria-hidden="true"><use href="#ic-tag"/></svg>Promo</a></li>
+    <li><a class="tab" href="/#faq" data-s="faq"><svg aria-hidden="true"><use href="#ic-help"/></svg>FAQ</a></li>
+    <li><a class="tab" href="/#info" data-s="info"><svg aria-hidden="true"><use href="#ic-info"/></svg>Info</a></li>
+  </ul>
+</nav>
+
+<script>
+(function(){
+  var b=document.getElementById('theme');
+  if(!b)return;
+  b.onclick=function(){
+    var t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('th-theme',t);}catch(e){}
+  };
+})();
+</script>
+</body>
+</html>

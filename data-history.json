@@ -2152,6 +2152,7 @@
   "2026-05-08": {
    "backfill_pada": "2026-12-27T12:33:49+07:00",
    "values": {
+    "emas.antam_buyback": 2654000,
     "emas.antam_jual": 2839000,
     "emas.galeri24_buyback": 2657000,
     "emas.galeri24_jual": 2833000,
@@ -2810,6 +2811,7 @@
   "2026-06-07": {
    "backfill_pada": "2026-12-27T12:33:49+07:00",
    "values": {
+    "emas.antam_buyback": 2551000,
     "emas.antam_jual": 2738000,
     "emas.galeri24_buyback": 2559000,
     "emas.galeri24_jual": 2729000,
@@ -4067,6 +4069,7 @@
   "2026-08-03": {
    "backfill_pada": "2026-12-27T12:33:49+07:00",
    "values": {
+    "emas.antam_buyback": 2406000,
     "emas.antam_jual": 2610000,
     "emas.galeri24_buyback": 2413000,
     "emas.galeri24_jual": 2573000,
@@ -4712,6 +4715,7 @@
   "2026-09-01": {
    "backfill_pada": "2026-12-27T12:33:49+07:00",
    "values": {
+    "emas.antam_buyback": 2438000,
     "emas.antam_jual": 2664000,
     "emas.galeri24_buyback": 2460000,
     "emas.galeri24_jual": 2606000,
@@ -5606,6 +5610,7 @@
   "2026-10-10": {
    "backfill_pada": "2026-12-27T12:33:49+07:00",
    "values": {
+    "emas.antam_buyback": 2360000,
     "emas.antam_jual": 2592000,
     "emas.galeri24_buyback": 2386000,
     "emas.galeri24_jual": 2532000,
@@ -5616,6 +5621,7 @@
   "2026-10-11": {
    "backfill_pada": "2026-12-27T12:33:49+07:00",
    "values": {
+    "emas.antam_buyback": 2360000,
     "emas.antam_jual": 2592000,
     "emas.galeri24_buyback": 2386000,
     "emas.galeri24_jual": 2532000,
@@ -6012,6 +6018,8 @@
   "2026-10-29": {
    "backfill_pada": "2026-12-27T12:33:49+07:00",
    "values": {
+    "emas.antam_buyback": 2329000,
+    "emas.antam_jual": 2598000,
     "emas.galeri24_buyback": 2355000,
     "emas.galeri24_jual": 2499000,
     "emas.ubs_buyback": 2329000,
@@ -6212,6 +6220,8 @@
   "2026-11-07": {
    "backfill_pada": "2026-12-27T12:33:49+07:00",
    "values": {
+    "emas.antam_buyback": 2334000,
+    "emas.antam_jual": 2584000,
     "emas.galeri24_buyback": 2360000,
     "emas.galeri24_jual": 2507000,
     "emas.ubs_buyback": 2334000,
@@ -7249,7 +7259,7 @@
    }
   },
   "2026-12-27": {
-   "diperbarui_pada": "2026-12-27T14:36:05+07:00",
+   "diperbarui_pada": "2026-12-27T15:58:52+07:00",
    "tanggal_sumber": {
     "bbm": "2026-12-27",
     "data": "2026-12-27",
@@ -7308,6 +7318,25 @@
   }
  },
  "sumber_item": {
+  "emas.antam_buyback": [
+   "logam-mulia-api galeri24 (ANTAM)"
+  ],
+  "emas.antam_jual": [
+   "logam-mulia-api (fallback)",
+   "logam-mulia-api galeri24 (ANTAM)"
+  ],
+  "emas.galeri24_buyback": [
+   "logam-mulia-api"
+  ],
+  "emas.galeri24_jual": [
+   "logam-mulia-api"
+  ],
+  "emas.ubs_buyback": [
+   "logam-mulia-api"
+  ],
+  "emas.ubs_jual": [
+   "logam-mulia-api"
+  ],
   "harga.dexlite": [
    "Pertamina via hargabbmhariini.com (pemberitaan)",
    "Pertamina via hargabbmhariini.com (situs resmi)"

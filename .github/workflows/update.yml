@@ -64,6 +64,9 @@ jobs:
       - name: Briefing pagi + history harian
         run: python briefing.py
 
+      - name: Berita pajak harian
+        run: python fetch_pajak_news.py
+
       - name: Commit & push
         run: |
           git config user.name "github-actions[bot]"

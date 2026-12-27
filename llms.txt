@@ -29,6 +29,18 @@
 - [Cara Cek Harga Kartu Pokemon](https://tarifharga.com/harga-kartu-pokemon/cek-harga/): Panduan 5 langkah cek harga: identifikasi set & nomor kartu, situs acuan (TCGplayer, PriceCharting, eBay, Tokopedia/Shopee), penyesuaian kondisi raw vs graded PSA 10, biaya grading lokal Rp200 ribu.
 - [Beli & Jual Kartu Pokemon](https://tarifharga.com/harga-kartu-pokemon/beli-jual/): Tempat beli-jual (ritel resmi, marketplace, komunitas TCG Indonesia), patokan harga jual 80-90% pasar, pelindung kartu (sleeve Rp5-15 ribu, toploader, binder), checklist transaksi aman.
 
+## Pajak
+
+- [Informasi Pajak Indonesia](https://tarifharga.com/pajak/): Panduan pajak pusat dan daerah — PPh 21, PPN, PKB, PBB, BPHTB, bea meterai, tenggat SPT, dan sumber resminya.
+- [PPh 21 Karyawan](https://tarifharga.com/pajak/pph21/): Tarif TER PP 58/2023, PTKP, tarif progresif 5–35%, dan kalkulator estimasi gaji bersih.
+- [PPN](https://tarifharga.com/pajak/ppn/): Tarif umum 11% dan barang mewah 12%, cara menghitung DPP dari harga termasuk pajak, kalkulator gross-net.
+- [PKB Kendaraan Bermotor](https://tarifharga.com/pajak/pkb/): Cara hitung PKB dari NJKB, bobot, dan tarif Perda, opsen 66%, BBNKB, dan kalkulator PKB.
+- [PBB-P2 Bumi dan Bangunan](https://tarifharga.com/pajak/pbb/): NJOP dikurangi NJOPTKP lalu dikalikan NJKP dan tarif Perda maks. 0,3%, kalkulator PBB.
+- [BPHTB](https://tarifharga.com/pajak/bphtb/): Tarif maksimal 5%, NPOPTKP minimum Rp80 juta (Rp300 juta waris), contoh hitung jual beli rumah dan kalkulator BPHTB.
+- [Bea Meterai](https://tarifharga.com/pajak/bea-meterai/): Tarif tunggal Rp10.000 per dokumen di atas Rp5 juta, e-meterai, dan cek cepat kebutuhan meterai.
+- [PBJT](https://tarifharga.com/pajak/pbjt/): Pajak atas hotel, makanan/minuman, hiburan, parkir, dan tenaga listrik, batas atas UU HKPD dan kalkulator per Perda.
+- [Arsip Berita Pajak Harian](https://tarifharga.com/pajak/berita/): Headline berita pajak Indonesia per hari (PPh 21, PPN, PKB, pajak daerah) tersimpan sebagai arsip harian.
+
 ## Halaman lain
 
 - [Beranda](https://tarifharga.com/): Ringkasan semua harga hari ini.

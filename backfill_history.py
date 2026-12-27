@@ -289,6 +289,21 @@ def backfill_antam(hist: History, start, end):
                 hist.upsert(d, "emas.antam_buyback", buy, "logam-mulia-api (fallback)")
         print(f"emas antam fallback: {fb} hari dari logam-mulia-api")
 
+    # Baris ANTAM pada sumber galeri24: hanya sedikit titik valid (sell>0,
+    # sisanya placeholder 0), tetapi memberi titik buyback historis dan
+    # memperpanjang seri jual melewati titik terakhir sumber logammulia.
+    rows = fetch_emas_history("galeri24", "ANTAM")
+    added_g = 0
+    for r in rows:
+        d = str(r.get("recordedDate", ""))[:10]
+        if not (start.isoformat() <= d <= end.isoformat()):
+            continue
+        if valid_gold(r.get("sellPrice"), r.get("buybackPrice")):
+            hist.upsert(d, "emas.antam_jual", r["sellPrice"], "logam-mulia-api galeri24 (ANTAM)")
+            hist.upsert(d, "emas.antam_buyback", r["buybackPrice"], "logam-mulia-api galeri24 (ANTAM)")
+            added_g += 1
+    print(f"emas antam galeri24 valid: {added_g} hari")
+
 
 BBM_PRODUCTS = {
     "pertalite": "harga.pertalite",
@@ -418,7 +433,7 @@ def write_coverage(hist: History, start, end, now):
         "catatan": [
             "Hanya observasi nyata yang ditulis; tanggal tanpa laporan dibiarkan kosong.",
             "LPG dan sebagian rute tol (Bogor–Jakarta, Bandung–Jakarta, Semarang–Solo) belum ter-backfill dari sumber bertanggal; riwayatnya terisi dari snapshot berjalan mulai hari ini.",
-            "Antam: lihat sumber_backfill per item; buyback historis bisa kosong bila sumbernya tidak menyediakannya.",
+            "Antam: jual dari logam-mulia-api (fallback) ditambah baris ANTAM galeri24 yang valid; sesudah titik valid terakhir tiap sumber, gap tidak diisi.",
         ],
     }
     COVERAGE_FILE.write_text(json.dumps(doc, indent=2, ensure_ascii=False), encoding="utf-8")

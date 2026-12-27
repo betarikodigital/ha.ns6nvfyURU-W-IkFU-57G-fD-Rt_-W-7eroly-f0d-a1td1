@@ -1,16 +1,16 @@
 {
-  "dibuat_pada": "2026-12-27T13:18:19+07:00",
+  "dibuat_pada": "2026-12-27T15:58:49+07:00",
   "rentang": {
     "dari": "2025-12-28",
     "sampai": "2026-12-27"
   },
-  "total_titik_baru": 0,
-  "total_titik": 5631,
-  "konflik_dilewati": 0,
+  "total_titik_baru": 10,
+  "total_titik": 5641,
+  "konflik_dilewati": 6,
   "kategori": {
     "Emas": {
       "item": 6,
-      "titik": 1113
+      "titik": 1123
     },
     "BBM": {
       "item": 6,
@@ -40,18 +40,21 @@
   "item": {
     "emas.antam_buyback": {
       "kategori": "Emas",
-      "titik": 1,
-      "pertama": "2026-12-27",
+      "titik": 9,
+      "pertama": "2026-05-08",
       "terakhir": "2026-12-27",
-      "sumber_backfill": []
+      "sumber_backfill": [
+        "logam-mulia-api galeri24 (ANTAM)"
+      ]
     },
     "emas.antam_jual": {
       "kategori": "Emas",
-      "titik": 160,
+      "titik": 162,
       "pertama": "2026-05-03",
       "terakhir": "2026-12-27",
       "sumber_backfill": [
-        "logam-mulia-api (fallback)"
+        "logam-mulia-api (fallback)",
+        "logam-mulia-api galeri24 (ANTAM)"
       ]
     },
     "emas.galeri24_buyback": {
@@ -419,6 +422,6 @@
   "catatan": [
     "Hanya observasi nyata yang ditulis; tanggal tanpa laporan dibiarkan kosong.",
     "LPG dan sebagian rute tol (Bogor–Jakarta, Bandung–Jakarta, Semarang–Solo) belum ter-backfill dari sumber bertanggal; riwayatnya terisi dari snapshot berjalan mulai hari ini.",
-    "Antam: lihat sumber_backfill per item; buyback historis bisa kosong bila sumbernya tidak menyediakannya."
+    "Antam: jual dari logam-mulia-api (fallback) ditambah baris ANTAM galeri24 yang valid; sesudah titik valid terakhir tiap sumber, gap tidak diisi."
   ]
 }

@@ -490,6 +490,18 @@ def patch_usd_delta(snapshots, values, prev_values) -> bool:
         text_html,
         count=1,
     )
+    if delta > 0:
+        sr_text = f"naik {rupiah(delta)} dari hari kerja sebelumnya"
+    elif delta < 0:
+        sr_text = f"turun {rupiah(abs(delta))} dari hari kerja sebelumnya"
+    else:
+        sr_text = "tetap dari hari kerja sebelumnya"
+    text_html, _n3 = re.subn(
+        r'(USD <span>Rp[\d.]+</span>, )(?:naik|turun) Rp[\d.]+ dari hari kerja sebelumnya',
+        lambda m: m.group(1) + sr_text,
+        text_html,
+        count=1,
+    )
 
     series = [
         float(snapshots[d]["values"]["harga.usd"])
