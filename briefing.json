@@ -3,7 +3,7 @@
   "snapshot_sebelumnya": "2026-12-26",
   "tanggal_sumber": {
     "data": "2026-12-27",
-    "emas": "2026-12-26",
+    "emas": "2026-12-27",
     "bbm": "2026-12-27",
     "kurs": "2026-12-27",
     "sembako": "2026-12-25",
@@ -17,8 +17,8 @@
     {
       "item": "harga.usd",
       "sebelumnya": 18439.14,
-      "sekarang": 18430.88,
-      "selisih": -8.26,
+      "sekarang": 18431.03,
+      "selisih": -8.11,
       "persen": -0.04,
       "arah": "turun",
       "snapshot_sebelumnya": "2026-12-23",
