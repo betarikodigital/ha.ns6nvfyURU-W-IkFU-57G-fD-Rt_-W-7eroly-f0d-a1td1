@@ -399,10 +399,10 @@ def render_umr_blocks(umr: dict) -> dict:
                 '"itemListElement":[' + ",".join(items) + "]}")
 
     # --- Kartu cepat beranda ---
+    # Dihapus dari beranda: UMP/UMK adalah upah tahunan, bukan harga harian,
+    # jadi tidak ditempatkan di area harga utama. Datanya tetap tampil di
+    # kelompok UMR pada daftar beranda dan di halaman /umr/.
     card = ""
-    if top_ump:
-        card = (f'<a class="kc" href="/umr/"><small>UMP {top_ump["nama"]} {tahun}</small>'
-                f'<b class="num">{rupiah(top_ump["harga"])}</b></a>')
 
     # --- Meta description ---
     desc_bits = []
