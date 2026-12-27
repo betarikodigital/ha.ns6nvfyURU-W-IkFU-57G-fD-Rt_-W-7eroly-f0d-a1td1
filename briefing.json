@@ -1,36 +1,19 @@
 {
-  "tanggal": "2026-12-27",
-  "snapshot_sebelumnya": "2026-12-26",
+  "tanggal": "2026-12-28",
+  "snapshot_sebelumnya": "2026-12-27",
   "tanggal_sumber": {
-    "data": "2026-12-27",
+    "data": "2026-12-28",
     "emas": "2026-12-27",
-    "bbm": "2026-12-27",
-    "kurs": "2026-12-27",
+    "bbm": "2026-12-28",
+    "kurs": "2026-12-28",
     "sembako": "2026-12-25",
-    "listrik": "2026-12-27",
-    "lpg": "2026-12-27",
-    "tol": "2026-12-27"
+    "listrik": "2026-12-28",
+    "lpg": "2026-12-28",
+    "tol": "2026-12-28"
   },
-  "ringkasan": "Tidak ada perubahan signifikan dibanding snapshot terakhir tiap item. Perubahan terbesar berikut tetap layak dipantau:",
-  "mode": "pantauan_kecil",
-  "perubahan": [
-    {
-      "item": "harga.usd",
-      "sebelumnya": 18439.14,
-      "sekarang": 18431.03,
-      "selisih": -8.11,
-      "persen": -0.04,
-      "arah": "turun",
-      "snapshot_sebelumnya": "2026-12-23",
-      "label": "Kurs USD terhadap rupiah",
-      "kategori": "Kurs",
-      "url": "/kurs-dolar/#usd",
-      "berita": "Kurs USD terhadap rupiah turun Rp8 (-0,04%) dibanding 23 Desember 2026. Ini perubahan harga teramati; belum ada berita penyebab terverifikasi yang tercatat.",
-      "berita_url": null,
-      "dampak": "Rupiah menguat terhadap dolar AS, sehingga kebutuhan berdenominasi USD menjadi relatif lebih murah.",
-      "aksi": "Kurs di sini adalah acuan, bukan kurs transaksi. Bandingkan kurs bank/money changer resmi bila perlu menukar uang."
-    }
-  ],
+  "ringkasan": "Harga utama tidak berubah dibanding snapshot terakhir tiap item.",
+  "mode": "stabil",
+  "perubahan": [],
   "total_item_terpantau": 43,
   "catatan": "Aksi pada briefing bersifat informasi umum berdasarkan perubahan harga, bukan nasihat keuangan atau rekomendasi transaksi. Selalu cek sumber resmi."
 }
