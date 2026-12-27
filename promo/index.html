@@ -30,15 +30,15 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:
 :focus-visible{outline:3px solid #FFB020;outline-offset:2px}
 .num{font-variant-numeric:tabular-nums}
 .top{position:sticky;top:0;z-index:20;background:var(--paper);display:flex;align-items:center;gap:8px;max-width:var(--w);margin:0 auto;padding:calc(8px + env(safe-area-inset-top)) 14px 8px}
-.brand{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:800;letter-spacing:-.045em}
+.brand{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:600;letter-spacing:-.045em}
 .logo{width:26px;height:26px}.logo rect{fill:var(--leaf);stroke:none}.logo .lb{fill:#fff}
 :root[data-theme="dark"] .logo .lb{fill:#12131C}
 .date{font-size:12px;font-weight:700;color:var(--mute);background:var(--soft);padding:5px 10px;border-radius:99px}
 .sq{width:34px;height:34px;border-radius:11px;background:var(--soft);display:grid;place-items:center}.sq svg{width:18px;height:18px}
 .i-sun{display:none}:root[data-theme="dark"] .i-sun{display:block}:root[data-theme="dark"] .i-moon{display:none}
 main{max-width:var(--w);margin:0 auto;padding:6px 14px calc(96px + env(safe-area-inset-bottom))}
-h1{font-size:19px;line-height:1.25;letter-spacing:-.02em;margin:4px 0 8px}h1 span{color:var(--leaf)}
-h2{font-size:19px;letter-spacing:-.01em;margin-bottom:4px}
+h1{font-size:19px;font-weight:600;line-height:1.25;margin:4px 0 8px}h1 span{color:var(--leaf)}
+h2{font-size:19px;font-weight:600;margin-bottom:4px}
 .sub{font-size:13.5px;color:var(--steel);margin-bottom:12px}
 html.js .v{display:none}html.js .v.on{display:block}
 section{margin-bottom:16px}
@@ -66,13 +66,13 @@ body.sc .wm,body.sc .date{display:none}
 .rc{font-size:13px;color:var(--mute);margin:4px 2px}
 .keys{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 4px}
 .keys[hidden]{display:none}
-.kc{display:flex;flex-direction:column;gap:1px;background:var(--soft);border-radius:14px;padding:10px 12px}
-.kc small{font-size:12.5px;font-weight:700;color:var(--mute)}.kc b{font-size:18px;letter-spacing:-.02em}.kc em{font-size:12px;margin-left:4px}
-.kc em{font-style:normal;font-weight:800}.dn{color:var(--down)}.up{color:var(--up)}
+.kc{display:flex;flex-direction:column;gap:1px;background:var(--soft);border-radius:14px;padding:12px}
+.kc small{font-size:12.5px;font-weight:600;color:var(--mute)}.kc b{font-size:18px;font-weight:600}.kc em{font-size:12px;margin-left:4px}
+.kc em{font-style:normal;font-weight:600}.dn{color:var(--down)}.up{color:var(--up)}
 .sum{font-size:13.5px;line-height:1.55;color:var(--steel);margin-bottom:6px}.sum span{font-weight:700;color:var(--ink)}
 .trust{font-size:12.5px;color:var(--mute);margin-bottom:6px}
 .gw{scroll-margin-top:64px}
-.gh{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin:24px 2px 2px}
+.gh{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;letter-spacing:.02em;text-transform:none;color:var(--mute);margin:24px 2px 2px}
 .gh i{width:9px;height:9px;border-radius:3px;background:var(--c)}
 .pg{margin-left:auto;font-size:12.5px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--leaf)}
 .gm{font-size:12.5px;color:var(--mute);margin:0 2px 8px}
@@ -83,8 +83,8 @@ body.sc .wm,body.sc .date{display:none}
 .rw::-webkit-details-marker{display:none}
 .chev{width:16px;height:16px;color:var(--mute);transition:transform .2s}details[open]>summary .chev{transform:rotate(90deg)}
 .rw .n{min-width:0}.rw .n b{display:block;font-size:15px;font-weight:600;line-height:1.3}.rw .n small{font-size:12.5px;color:var(--mute)}
-.rw .p{text-align:right;font-size:17px;font-weight:800;white-space:nowrap}
-.d{display:block;font-size:12px;font-weight:800}
+.rw .p{text-align:right;font-size:17px;font-weight:600;white-space:nowrap}
+.d{display:block;font-size:12px;font-weight:600}
 .dt{padding:0 12px 12px;font-size:13px}
 .dt dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0}.dt dt{color:var(--mute)}.dt dd{font-weight:700;text-align:right}
 .dt p{color:var(--steel);font-size:13px}.dt dd a{color:var(--leaf)}
@@ -96,11 +96,11 @@ body.sc .wm,body.sc .date{display:none}
 .card{background:var(--surf);box-shadow:var(--sh);border-radius:18px;padding:16px;margin-bottom:10px}
 .lbl{display:block;font-size:13px;font-weight:700;margin:0 0 5px}.field{margin-bottom:11px}
 .res{border-radius:12px;padding:12px;background:var(--soft);font-size:14px;margin-bottom:14px}
-.res dl{display:grid;grid-template-columns:1fr auto;gap:6px 12px}.res dd{font-weight:800;font-size:16px;text-align:right}
+.res dl{display:grid;grid-template-columns:1fr auto;gap:6px 12px}.res dd{font-weight:600;font-size:16px;text-align:right}
 .note{font-size:12.5px;color:var(--mute);margin-top:8px}
-.pl{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;background:var(--surf);box-shadow:var(--sh);border-radius:12px}
-.pl b{font-size:14px;display:block}.pl small{font-size:12.5px;color:var(--mute)}.pl span{font-size:12.5px;font-weight:800;color:var(--leaf);flex:none}
-.ph{font-size:14px;margin:14px 2px 6px}.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pl{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;background:var(--surf);border:1px solid var(--line);border-radius:12px}
+.pl b{font-size:14px;font-weight:600;display:block}.pl small{font-size:12.5px;color:var(--mute)}.pl span{font-size:12.5px;font-weight:600;color:var(--leaf);flex:none}
+.ph{font-size:14px;font-weight:600;margin:16px 2px 6px}.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #info .pl{margin-bottom:8px}
 details.q{background:var(--surf);box-shadow:var(--sh);border-radius:12px;margin-bottom:6px}
 .q[hidden]{display:none}
@@ -139,10 +139,10 @@ h1{font-size:22px;text-wrap:balance}
 h2{font-size:18px}
 .kc b{font-size:20px}
 .rw .p{display:flex;align-items:baseline;justify-content:flex-end;gap:6px}.rw .p .d{display:inline}
-.hub h3{font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.hub h3{font-size:12.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
 /* blok teks beranda */
 .txt{margin-top:24px}
-.txt h2{font-size:16px;margin:0 4px 8px}
+.txt h2{font-size:16px;font-weight:600;margin:0 4px 8px}
 .txt p{font-size:13.5px;line-height:1.6;color:var(--steel);margin:0 4px 10px}
 .txt ul{margin:0 4px 10px 22px;font-size:13.5px;line-height:1.6;color:var(--steel)}
 .txt li{margin-bottom:4px}
@@ -159,7 +159,7 @@ body.idle #harga h1{margin-top:15vh;margin-bottom:16px;font-size:26px}
 .lead{font-size:13.5px;line-height:1.6;color:var(--steel);margin:0 4px 8px}
 .pg2{margin-top:24px}
 .pg2{margin-top:24px}
-</style>
+/*unslop*/h2{font-weight:600}</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -187,13 +187,13 @@ body.idle #harga h1{margin-top:15vh;margin-bottom:16px;font-size:26px}
     {
       "@type": "FAQPage",
       "mainEntity": [
-        { "@type": "Question", "name": "Apa itu promo JSM Indomaret?", "acceptedAnswer": { "@type": "Answer", "text": "JSM adalah promo akhir pean Indomaret yang berlaku Jumat–Sabtu–Minggu, dan sering dimulai Kamis sehingga disebut KJSM. Item promo ditampilkan di meja kasir dan di Klik Indomaret. Periode bisa diperpanjang lebih dari 3 hari pada momen tertentu." } },
+        { "@type": "Question", "name": "Apa itu promo JSM Indomaret?", "acceptedAnswer": { "@type": "Answer", "text": "JSM adalah promo akhir pekan Indomaret yang berlaku Jumat–Sabtu–Minggu, dan sering dimulai Kamis sehingga disebut KJSM. Item promo ditampilkan di meja kasir dan di Klik Indomaret. Periode bisa diperpanjang lebih dari 3 hari pada momen tertentu." } },
 { "@type": "Question", "name": "Kapan promo JSM dimulai dan berakhir?", "acceptedAnswer": { "@type": "Answer", "text": "Umumnya Jumat hingga Minggu. Di Alfamart biasanya mulai sekitar pukul 09.00 hari Jumat, sementara Indomaret dan beberapa jaringan lain sering memulai Kamis. Berakhir umumnya tutup toko hari Minggu atau sesuai periode katalog resmi." } },
 { "@type": "Question", "name": "Apa itu PTW Indomaret?", "acceptedAnswer": { "@type": "Answer", "text": "PTW adalah Promo of the Week, katalog promo mingguan Indomaret yang berlaku sepekan. Isinya produk pilihan dengan harga khusus dan bisa dilihat di indomaret.co.id/promosi maupun Klik Indomaret." } },
 { "@type": "Question", "name": "Apa itu PSM Alfamart?", "acceptedAnswer": { "@type": "Answer", "text": "PSM adalah Produk Spesial Mingguan, program promo Alfamart yang menghadirkan produk pilihan dengan harga spesial selama sekitar satu minggu. Katalognya tersedia di alfamart.co.id dan aplikasi Alfagift." } },
 { "@type": "Question", "name": "Apa itu promo HAP dan RPM Alfamidi?", "acceptedAnswer": { "@type": "Answer", "text": "HAP (Hemat Awal Pekan) adalah promo weekday Alfamidi untuk kebutuhan harian di awal pekan, sedangkan RPM (Rekomendasi Produk Mingguan) adalah produk rekomendasi dengan harga khusus per minggu. Keduanya bisa dicek di alfamidi.alfamidiku.com." } },
-{ "@type": "Question", "name": "Apa itu promo Harga Heran Yogya?", "acceptedAnswer": { "@type": "Answer", "text": "Harga Heran adalah program promo mingguan jaringan Yogya (Toserba Yogya/Supermarket Yogya), termasuk edisi akhir pean Jumat–Minggu. Katalognya tersedia di promo.yogyagroup.com dan Yogya Online." } },
-{ "@type": "Question", "name": "Promo Superindo weekday itu apa?", "acceptedAnswer": { "@type": "Answer", "text": "Promo weekday Superindo berlaku Senin–Kamis dengan fokus produk segar dan kebutuhan harian, terpisah dari promo JSM akhir pean dan katalog Super Hemat mingguan. Harga bisa berbeda antar wilayah." } },
+{ "@type": "Question", "name": "Apa itu promo Harga Heran Yogya?", "acceptedAnswer": { "@type": "Answer", "text": "Harga Heran adalah program promo mingguan jaringan Yogya (Toserba Yogya/Supermarket Yogya), termasuk edisi akhir pekan Jumat–Minggu. Katalognya tersedia di promo.yogyagroup.com dan Yogya Online." } },
+{ "@type": "Question", "name": "Promo Superindo weekday itu apa?", "acceptedAnswer": { "@type": "Answer", "text": "Promo weekday Superindo berlaku Senin–Kamis dengan fokus produk segar dan kebutuhan harian, terpisah dari promo JSM akhir pekan dan katalog Super Hemat mingguan. Harga bisa berbeda antar wilayah." } },
 { "@type": "Question", "name": "Bagaimana cara mencari Alfamart terdekat?", "acceptedAnswer": { "@type": "Answer", "text": "Gunakan Google Maps dengan kata kunci \"alfamart terdekat\", atau buka menu lokasi toko di aplikasi Alfagift dan situs alfamart.co.id. Cara yang sama berlaku untuk jaringan lain seperti Indomaret, Superindo, dan Alfamidi." } },
 { "@type": "Question", "name": "Apakah promo minimarket berlaku di semua gerai?", "acceptedAnswer": { "@type": "Answer", "text": "Tidak selalu. Beberapa promo hanya berlaku di gerai tertentu atau wilayah tertentu (mis. katalog Superindo dan Hypermart per wilayah), dan sering ada batas pembelian per orang per hari. Selalu cek periode serta lokasi berlaku di katalog resmi." } },
 { "@type": "Question", "name": "Apakah Tarifharga berafiliasi dengan minimarket ini?", "acceptedAnswer": { "@type": "Answer", "text": "Tidak. Tarifharga adalah situs informasi independen yang merangkum jadwal promo dari kanal resmi untuk kemudahan pembaca. Harga, periode, dan syarat promo dapat berubah sewaktu-waktu; keputusan belanja tetap di kanal resmi masing-masing." } }
@@ -211,11 +211,11 @@ body.idle #harga h1{margin-top:15vh;margin-bottom:16px;font-size:26px}
 <p class="crumb"><a href="/">Beranda</a> &rsaquo; Promo</p>
 
 <h1>Promo Minimarket <span>Hari Ini</span></h1>
-<p class="lead">Jadwal promo minimarket dan supermarket Indonesia: JSM akhir pean, PTW, PSM, HAP, RPM, sampai katalog mingguan Indomaret, Alfamart, Superindo, Hypermart, Alfamidi, Lottemart, dan Yogya. Info per 27 Desember 2026; periode terbaru selalu di kanal resmi tiap jaringan.</p>
+<p class="lead">Jadwal promo minimarket dan supermarket Indonesia: JSM akhir pekan, PTW, PSM, HAP, RPM, sampai katalog mingguan Indomaret, Alfamart, Superindo, Hypermart, Alfamidi, Lottemart, dan Yogya. Info per 27 Desember 2026; periode terbaru selalu di kanal resmi tiap jaringan.</p>
 
 <!-- Jawaban cepat untuk AEO/GEO -->
 <div class="keys" aria-label="Istilah promo utama">
-  <div class="kc"><small>Jumat–Sabtu–Minggu</small><b>JSM</b><em>Promo akhir pean</em></div>
+  <div class="kc"><small>Jumat–Sabtu–Minggu</small><b>JSM</b><em>Promo akhir pekan</em></div>
   <div class="kc"><small>Promo of the Week</small><b>PTW</b><em>Katalog mingguan Indomaret</em></div>
   <div class="kc"><small>Produk Spesial Mingguan</small><b>PSM</b><em>Promo mingguan Alfamart</em></div>
   <div class="kc"><small>Hemat Awal Pekan</small><b>HAP</b><em>Promo weekday Alfamidi</em></div>
@@ -227,14 +227,14 @@ body.idle #harga h1{margin-top:15vh;margin-bottom:16px;font-size:26px}
 <div class="grp">
   <details class="it" id="indomaret-promo-jsm">
     <summary class="rw">
-      <span class="n"><b class="nm">Indomaret &ndash; Promo JSM</b><small>Promo akhir pean Indomaret</small></span>
+      <span class="n"><b class="nm">Indomaret &ndash; Promo JSM</b><small>Promo akhir pekan Indomaret</small></span>
       <span class="p num"><span class="pr">J–S–M</span></span>
       <svg class="chev" aria-hidden="true"><use href="#ic-chev"/></svg>
     </summary>
     <div class="dt">
       <dl>
         <dt>Jadwal</dt><dd>Jumat–Minggu; sering dimulai Kamis (KJSM) dan kadang diperpanjang</dd>
-        <dt>Jenis</dt><dd>Diskon item pilihan akhir pean</dd>
+        <dt>Jenis</dt><dd>Diskon item pilihan akhir pekan</dd>
         <dt>Kanal cek</dt><dd>indomaret.co.id/promosi dan aplikasi/web Klik Indomaret</dd>
         <dt>Detail</dt><dd><a href="https://www.indomaret.co.id/promosi" target="_blank" rel="noopener nofollow">Halaman promosi Indomaret</a></dd>
       </dl>
@@ -261,14 +261,14 @@ body.idle #harga h1{margin-top:15vh;margin-bottom:16px;font-size:26px}
   </details>
   <details class="it" id="alfamart-promo-jsm">
     <summary class="rw">
-      <span class="n"><b class="nm">Alfamart &ndash; Promo JSM</b><small>Promo akhir pean Alfamart</small></span>
+      <span class="n"><b class="nm">Alfamart &ndash; Promo JSM</b><small>Promo akhir pekan Alfamart</small></span>
       <span class="p num"><span class="pr">J–S–M</span></span>
       <svg class="chev" aria-hidden="true"><use href="#ic-chev"/></svg>
     </summary>
     <div class="dt">
       <dl>
         <dt>Jadwal</dt><dd>Jumat–Minggu, umumnya mulai sekitar pukul 09.00</dd>
-        <dt>Jenis</dt><dd>Diskon item pilihan akhir pean</dd>
+        <dt>Jenis</dt><dd>Diskon item pilihan akhir pekan</dd>
         <dt>Kanal cek</dt><dd>alfamart.co.id dan aplikasi Alfagift</dd>
         <dt>Detail</dt><dd><a href="https://alfagift.id/promo" target="_blank" rel="noopener nofollow">Promo resmi Alfagift</a></dd>
       </dl>
@@ -295,14 +295,14 @@ body.idle #harga h1{margin-top:15vh;margin-bottom:16px;font-size:26px}
   </details>
   <details class="it" id="superindo-promo-jsm">
     <summary class="rw">
-      <span class="n"><b class="nm">Superindo &ndash; Promo JSM</b><small>Promo akhir pean Superindo</small></span>
+      <span class="n"><b class="nm">Superindo &ndash; Promo JSM</b><small>Promo akhir pekan Superindo</small></span>
       <span class="p num"><span class="pr">J–S–M</span></span>
       <svg class="chev" aria-hidden="true"><use href="#ic-chev"/></svg>
     </summary>
     <div class="dt">
       <dl>
         <dt>Jadwal</dt><dd>Jumat–Minggu</dd>
-        <dt>Jenis</dt><dd>Diskon akhir pean</dd>
+        <dt>Jenis</dt><dd>Diskon akhir pekan</dd>
         <dt>Kanal cek</dt><dd>superindo.co.id/promosi (Promo Koran)</dd>
         <dt>Detail</dt><dd><a href="https://www.superindo.co.id/promosi/promo-koran" target="_blank" rel="noopener nofollow">Promo Koran Superindo</a></dd>
       </dl>
@@ -312,7 +312,7 @@ body.idle #harga h1{margin-top:15vh;margin-bottom:16px;font-size:26px}
   </details>
   <details class="it" id="superindo-promo-weekday">
     <summary class="rw">
-      <span class="n"><b class="nm">Superindo &ndash; Promo Weekday</b><small>Promo awal pean Superindo</small></span>
+      <span class="n"><b class="nm">Superindo &ndash; Promo Weekday</b><small>Promo awal pekan Superindo</small></span>
       <span class="p num"><span class="pr">Sen–Kam</span></span>
       <svg class="chev" aria-hidden="true"><use href="#ic-chev"/></svg>
     </summary>
@@ -403,8 +403,8 @@ body.idle #harga h1{margin-top:15vh;margin-bottom:16px;font-size:26px}
     </summary>
     <div class="dt">
       <dl>
-        <dt>Jadwal</dt><dd>Mingguan; edisi akhir pean Jumat–Minggu</dd>
-        <dt>Jenis</dt><dd>Katalog mingguan + promo akhir pean</dd>
+        <dt>Jadwal</dt><dd>Mingguan; edisi akhir pekan Jumat–Minggu</dd>
+        <dt>Jenis</dt><dd>Katalog mingguan + promo akhir pekan</dd>
         <dt>Kanal cek</dt><dd>promo.yogyagroup.com dan Yogya Online</dd>
         <dt>Detail</dt><dd><a href="https://promo.yogyagroup.com/promo" target="_blank" rel="noopener nofollow">Katalog promo Yogya</a></dd>
       </dl>
@@ -431,14 +431,14 @@ body.idle #harga h1{margin-top:15vh;margin-bottom:16px;font-size:26px}
   </details>
   <details class="it" id="tiptop-promo-jsm">
     <summary class="rw">
-      <span class="n"><b class="nm">Tiptop &ndash; Promo JSM</b><small>Promo akhir pean TIP TOP</small></span>
+      <span class="n"><b class="nm">Tiptop &ndash; Promo JSM</b><small>Promo akhir pekan TIP TOP</small></span>
       <span class="p num"><span class="pr">J–S–M</span></span>
       <svg class="chev" aria-hidden="true"><use href="#ic-chev"/></svg>
     </summary>
     <div class="dt">
       <dl>
         <dt>Jadwal</dt><dd>Jumat–Minggu</dd>
-        <dt>Jenis</dt><dd>Diskon akhir pean</dd>
+        <dt>Jenis</dt><dd>Diskon akhir pekan</dd>
         <dt>Kanal cek</dt><dd>tiptop.co.id/promo-products/katalog</dd>
         <dt>Detail</dt><dd><a href="https://www.tiptop.co.id/promo-products/katalog" target="_blank" rel="noopener nofollow">Katalog promo TIP TOP</a></dd>
       </dl>
@@ -455,7 +455,7 @@ body.idle #harga h1{margin-top:15vh;margin-bottom:16px;font-size:26px}
     <div class="dt">
       <dl>
         <dt>Jadwal</dt><dd>Kamis–Minggu (4 hari) per periode</dd>
-        <dt>Jenis</dt><dd>Diskon akhir pean</dd>
+        <dt>Jenis</dt><dd>Diskon akhir pekan</dd>
         <dt>Kanal cek</dt><dd>Kanal resmi Hari Hari Pasar Swalayan (IG/katalog gerai)</dd>
         <dt>Detail</dt><dd><a href="https://www.instagram.com/harihariswalayan/" target="_blank" rel="noopener nofollow">IG resmi Hari Hari</a></dd>
       </dl>
@@ -467,7 +467,7 @@ body.idle #harga h1{margin-top:15vh;margin-bottom:16px;font-size:26px}
 
 <div class="txt">
 <h2>Apa itu promo JSM?</h2>
-<p>JSM adalah singkatan dari <strong>Jumat–Sabtu–Minggu</strong>, pola promo akhir pean yang dipakai banyak jaringan minimarket dan supermarket Indonesia seperti Indomaret, Alfamart, Superindo, TIP TOP, dan Yogya. Saat JSM, item pilihan dijual dengan harga potong khusus selama akhir pean.</p>
+<p>JSM adalah singkatan dari <strong>Jumat–Sabtu–Minggu</strong>, pola promo akhir pekan yang dipakai banyak jaringan minimarket dan supermarket Indonesia seperti Indomaret, Alfamart, Superindo, TIP TOP, dan Yogya. Saat JSM, item pilihan dijual dengan harga potong khusus selama akhir pekan.</p>
 <p>Beberapa jaringan memulai lebih awal: Indomaret sering mulai <strong>Kamis</strong> (disebut KJSM alias Kamis–Jumat–Sabtu–Minggu), dan Hari Hari Pasar Swalayan rutin menjalankan KJSM 4 hari. Di Alfamart, promo JSM umumnya mulai sekitar pukul 09.00 hari Jumat.</p>
 <p>Di luar JSM, tiap jaringan punya program mingguan sendiri: <strong>PTW</strong> (Promo of the Week) di Indomaret, <strong>PSM</strong> (Produk Spesial Mingguan) di Alfamart, <strong>HAP</strong> (Hemat Awal Pekan) dan <strong>RPM</strong> (Rekomendasi Produk Mingguan) di Alfamidi, <strong>Super Hemat</strong> di Superindo, hingga <strong>Harga Heran</strong> di jaringan Yogya.</p>
 <h2>Cara mengecek promo yang valid</h2>
@@ -495,13 +495,13 @@ body.idle #harga h1{margin-top:15vh;margin-bottom:16px;font-size:26px}
 
 <div class="txt">
   <h2>Pertanyaan yang sering dicari</h2>
-<details class="q"><summary>Apa itu promo JSM Indomaret?</summary><p>JSM adalah promo akhir pean Indomaret yang berlaku Jumat–Sabtu–Minggu, dan sering dimulai Kamis sehingga disebut KJSM. Item promo ditampilkan di meja kasir dan di Klik Indomaret. Periode bisa diperpanjang lebih dari 3 hari pada momen tertentu.</p></details>
+<details class="q"><summary>Apa itu promo JSM Indomaret?</summary><p>JSM adalah promo akhir pekan Indomaret yang berlaku Jumat–Sabtu–Minggu, dan sering dimulai Kamis sehingga disebut KJSM. Item promo ditampilkan di meja kasir dan di Klik Indomaret. Periode bisa diperpanjang lebih dari 3 hari pada momen tertentu.</p></details>
 <details class="q"><summary>Kapan promo JSM dimulai dan berakhir?</summary><p>Umumnya Jumat hingga Minggu. Di Alfamart biasanya mulai sekitar pukul 09.00 hari Jumat, sementara Indomaret dan beberapa jaringan lain sering memulai Kamis. Berakhir umumnya tutup toko hari Minggu atau sesuai periode katalog resmi.</p></details>
 <details class="q"><summary>Apa itu PTW Indomaret?</summary><p>PTW adalah Promo of the Week, katalog promo mingguan Indomaret yang berlaku sepekan. Isinya produk pilihan dengan harga khusus dan bisa dilihat di indomaret.co.id/promosi maupun Klik Indomaret.</p></details>
 <details class="q"><summary>Apa itu PSM Alfamart?</summary><p>PSM adalah Produk Spesial Mingguan, program promo Alfamart yang menghadirkan produk pilihan dengan harga spesial selama sekitar satu minggu. Katalognya tersedia di alfamart.co.id dan aplikasi Alfagift.</p></details>
 <details class="q"><summary>Apa itu promo HAP dan RPM Alfamidi?</summary><p>HAP (Hemat Awal Pekan) adalah promo weekday Alfamidi untuk kebutuhan harian di awal pekan, sedangkan RPM (Rekomendasi Produk Mingguan) adalah produk rekomendasi dengan harga khusus per minggu. Keduanya bisa dicek di alfamidi.alfamidiku.com.</p></details>
-<details class="q"><summary>Apa itu promo Harga Heran Yogya?</summary><p>Harga Heran adalah program promo mingguan jaringan Yogya (Toserba Yogya/Supermarket Yogya), termasuk edisi akhir pean Jumat–Minggu. Katalognya tersedia di promo.yogyagroup.com dan Yogya Online.</p></details>
-<details class="q"><summary>Promo Superindo weekday itu apa?</summary><p>Promo weekday Superindo berlaku Senin–Kamis dengan fokus produk segar dan kebutuhan harian, terpisah dari promo JSM akhir pean dan katalog Super Hemat mingguan. Harga bisa berbeda antar wilayah.</p></details>
+<details class="q"><summary>Apa itu promo Harga Heran Yogya?</summary><p>Harga Heran adalah program promo mingguan jaringan Yogya (Toserba Yogya/Supermarket Yogya), termasuk edisi akhir pekan Jumat–Minggu. Katalognya tersedia di promo.yogyagroup.com dan Yogya Online.</p></details>
+<details class="q"><summary>Promo Superindo weekday itu apa?</summary><p>Promo weekday Superindo berlaku Senin–Kamis dengan fokus produk segar dan kebutuhan harian, terpisah dari promo JSM akhir pekan dan katalog Super Hemat mingguan. Harga bisa berbeda antar wilayah.</p></details>
 <details class="q"><summary>Bagaimana cara mencari Alfamart terdekat?</summary><p>Gunakan Google Maps dengan kata kunci "alfamart terdekat", atau buka menu lokasi toko di aplikasi Alfagift dan situs alfamart.co.id. Cara yang sama berlaku untuk jaringan lain seperti Indomaret, Superindo, dan Alfamidi.</p></details>
 <details class="q"><summary>Apakah promo minimarket berlaku di semua gerai?</summary><p>Tidak selalu. Beberapa promo hanya berlaku di gerai tertentu atau wilayah tertentu (mis. katalog Superindo dan Hypermart per wilayah), dan sering ada batas pembelian per orang per hari. Selalu cek periode serta lokasi berlaku di katalog resmi.</p></details>
 <details class="q"><summary>Apakah Tarifharga berafiliasi dengan minimarket ini?</summary><p>Tidak. Tarifharga adalah situs informasi independen yang merangkum jadwal promo dari kanal resmi untuk kemudahan pembaca. Harga, periode, dan syarat promo dapat berubah sewaktu-waktu; keputusan belanja tetap di kanal resmi masing-masing.</p></details>

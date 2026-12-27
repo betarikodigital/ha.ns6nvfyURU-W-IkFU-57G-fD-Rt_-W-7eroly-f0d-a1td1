@@ -42,16 +42,16 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:
 :focus-visible{outline:3px solid #FFB020;outline-offset:2px}
 .num{font-variant-numeric:tabular-nums}
 .top{position:sticky;top:0;z-index:20;background:var(--paper);display:flex;align-items:center;gap:8px;max-width:var(--w);margin:0 auto;padding:calc(8px + env(safe-area-inset-top)) 16px 8px}
-.brand{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:800;letter-spacing:-.045em;flex:1}
+.brand{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:600;letter-spacing:-.045em;flex:1}
 .logo{width:26px;height:26px}.logo rect{fill:var(--leaf);stroke:none}.logo .lb{fill:#fff}
 :root[data-theme="dark"] .logo .lb{fill:#12131C}
 .date{font-size:12px;font-weight:700;color:var(--mute);background:var(--soft);padding:5px 10px;border-radius:99px}
 .sq{width:34px;height:34px;border-radius:11px;background:var(--soft);display:grid;place-items:center}.sq svg{width:18px;height:18px}
 .i-sun{display:none}:root[data-theme="dark"] .i-sun{display:block}:root[data-theme="dark"] .i-moon{display:none}
 main{max-width:var(--w);margin:0 auto;padding:4px 16px calc(96px + env(safe-area-inset-bottom))}
-h1{font-size:22px;line-height:1.3;letter-spacing:-.02em;margin:8px 0 12px;text-wrap:balance}h1 span{color:var(--leaf)}
+h1{font-size:22px;line-height:1.3;letter-spacing:0;margin:8px 0 12px;text-wrap:balance}h1 span{color:var(--leaf)}
 h2{font-size:18px;letter-spacing:-.01em;margin-bottom:4px}
-.gh{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin:24px 4px 4px}
+.gh{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;letter-spacing:.02em;text-transform:none;color:var(--mute);margin:24px 4px 4px}
 .gh i{width:9px;height:9px;border-radius:3px;background:var(--c)}
 .gm{font-size:12.5px;color:var(--mute);margin:0 4px 12px}
 .grp{background:var(--surf);box-shadow:var(--sh);border-radius:16px;overflow:hidden}
@@ -60,7 +60,7 @@ h2{font-size:18px;letter-spacing:-.01em;margin-bottom:4px}
 .rw::-webkit-details-marker{display:none}
 .chev{width:16px;height:16px;color:var(--mute);transition:transform .2s}details[open]>summary .chev{transform:rotate(90deg)}
 .rw .n{min-width:0}.rw .n b{display:block;font-size:15px;font-weight:600;line-height:1.3}.rw .n small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
-.rw .p{text-align:right;font-size:17px;font-weight:800;white-space:nowrap}
+.rw .p{text-align:right;font-size:17px;font-weight:600;white-space:nowrap}
 .dt{padding:0 14px 14px;font-size:13px}
 .dt dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0}.dt dt{color:var(--mute)}.dt dd{font-weight:700;text-align:right}
 .dt p{color:var(--steel);font-size:13px}.dt dd a{color:var(--leaf)}
@@ -76,7 +76,7 @@ details.q{background:var(--surf);box-shadow:var(--sh);border-radius:12px;margin-
 .q summary{list-style:none;cursor:pointer;padding:12px;font-size:14px;font-weight:700;display:flex;justify-content:space-between;gap:10px}
 .q summary::-webkit-details-marker{display:none}.q summary::after{content:"+";color:var(--leaf);font-size:18px;line-height:1}
 .q[open] summary::after{content:"\2212"}.q p{padding:0 12px 12px;font-size:13.5px;color:var(--steel)}
-.hub{margin-top:24px}.hub h3{font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin:0 4px 8px}
+.hub{margin-top:24px}.hub h3{font-size:12.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin:0 4px 8px}
 .links{display:flex;flex-wrap:wrap;gap:6px}
 .links a{padding:7px 13px;border-radius:99px;background:var(--surf);box-shadow:var(--sh);font-size:13.5px;font-weight:700}
 .legal{font-size:12.5px;line-height:1.5;color:var(--mute);text-align:center;margin:14px 4px 0}
@@ -87,7 +87,7 @@ details.q{background:var(--surf);box-shadow:var(--sh);border-radius:12px;margin-
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <style>.input{width:100%;border:0;border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;background:var(--surf);color:var(--ink);outline:none;box-shadow:var(--sh)}.tbl{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 14px}.tbl th,.tbl td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.tbl th:last-child,.tbl td:last-child{text-align:right}.calc{background:var(--surf);box-shadow:var(--sh);border-radius:16px;padding:16px;margin:14px 0}.calc label{display:block;font-size:12.5px;font-weight:700;margin:0 0 5px}.calc .input{margin-bottom:11px}.calc .btn{display:inline-block;padding:10px 18px;border-radius:11px;background:var(--leaf);color:var(--on);font-size:14px;font-weight:700}.calc .out{border-radius:12px;padding:12px;background:var(--soft);font-size:13.5px;line-height:1.55;margin-top:12px}
-.contoh{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.6;margin:0 0 14px}.tbl td:first-child{font-weight:600}</style>
+.contoh{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.6;margin:0 0 14px}.tbl td:first-child{font-weight:600}/*unslop*/h2{font-weight:600}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "BPHTB Jual Beli Tanah &amp; Rumah", "description": "Tarif BPHTB paling tinggi 5% dari NPOP dikurangi NPOPTKP. NPOPTKP minimum Rp80 juta umum dan Rp300 juta waris, contoh hitung jual beli rumah dan kalkulator BPHTB.", "url": "https://tarifharga.com/pajak/bphtb/", "inLanguage": "id-ID", "dateModified": "2026-12-27", "isPartOf": {"@type": "WebSite", "name": "Tarifharga", "url": "https://tarifharga.com/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://tarifharga.com/"}, {"@type": "ListItem", "position": 2, "name": "Pajak", "item": "https://tarifharga.com/pajak/"}, {"@type": "ListItem", "position": 3, "name": "BPHTB", "item": "https://tarifharga.com/pajak/bphtb/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Berapa tarif BPHTB?", "acceptedAnswer": {"@type": "Answer", "text": "Tarif BPHTB paling tinggi 5% dan ditetapkan dengan Perda kabupaten/kota. Pada praktiknya hampir semua daerah menetapkan 5%, tetapi periksa Perda tempat objek berada karena angka pastinya mengikuti aturan daerah Anda."}}, {"@type": "Question", "name": "Berapa NPOPTKP BPHTB?", "acceptedAnswer": {"@type": "Answer", "text": "Minimum nasionalnya Rp80.000.000 untuk perolehan hak pertama wajib pajak, dan Rp300.000.000 untuk hibah wasiat atau waris dari keluarga sedarah satu derajat ke atas/bawah termasuk suami/istri. Perda dapat menetapkan lebih tinggi, misalnya Jakarta Rp250.000.000 dan Rp1.000.000.000 untuk waris."}}, {"@type": "Question", "name": "Kapan BPHTB harus dibayar?", "acceptedAnswer": {"@type": "Answer", "text": "Sebelum akta peralihan hak ditandatangani di hadapan PPAT/notaris (untuk jual beli, saat perjanjian pengikatan jual beli). Bukti bayar BPHTB menjadi lampiran wajib pembuatan akta dan balik nama sertifikat."}}, {"@type": "Question", "name": "Apa beda BPHTB dan PPh penjual?", "acceptedAnswer": {"@type": "Answer", "text": "BPHTB dibayar pihak yang memperoleh hak (umumnya pembeli) atas perolehan tanah/bangunan. PPh final penjual adalah pajak penghasilan penjual atas penghasilan dari pengalihan hak, umumnya 2,5% dari harga transaksi, yang dipotong/disetor penjual."}}, {"@type": "Question", "name": "Biaya apa saja di luar BPHTB saat beli rumah?", "acceptedAnswer": {"@type": "Answer", "text": "Di luar BPHTB biasanya ada biaya PPAT/notaris untuk akta jual beli, biaya balik nama sertifikat di BPN, dan pada pembelian dari pengembang bisa ada biaya lain. BPHTB hanya salah satu komponennya."}}]}</script>

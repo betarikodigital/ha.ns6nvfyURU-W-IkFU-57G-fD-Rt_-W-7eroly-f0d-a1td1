@@ -460,7 +460,7 @@ def sparkline_paths(series):
     return line, line + "L398 60L2 60Z"
 
 
-def patch_usd_delta(snapshots, values, prev_values) -> bool:
+def patch_usd_delta(snapshots, values, prev_values, prev_dates_by_item=None) -> bool:
     """Perbarui delta + sparkline USD di beranda dari history.
 
     Elemen lama bersifat teks statis di HTML (mis. "▼ Rp2") yang tidak
@@ -478,15 +478,17 @@ def patch_usd_delta(snapshots, values, prev_values) -> bool:
 
     text_html = INDEX_FILE.read_text(encoding="utf-8")
     orig = text_html
+    prev_usd_date = (prev_dates_by_item or {}).get("harga.usd")
+    delta_title = f' title="dibanding {long_date(prev_usd_date)}"' if prev_usd_date else ""
     text_html, _n1 = re.subn(
         r'(<small>Kurs USD · BI</small><b class="num">Rp[\d.]+</b><em class=")(?:dn|up)?(">)[^<]*(</em>)',
-        lambda m: f"{m.group(1)}{cls}{m.group(2)}{text}{m.group(3)}",
+        lambda m: f"{m.group(1)}{cls}{delta_title}{m.group(2)}{text}{m.group(3)}",
         text_html,
         count=1,
     )
     text_html, _n2 = re.subn(
         r'(<span class="p num"><span class="pr">Rp[\d.]+</span><span class="d num )(?:dn|up)?(">)[^<]*(</span>)',
-        lambda m: f"{m.group(1)}{cls}{m.group(2)}{text}{m.group(3)}",
+        lambda m: f"{m.group(1)}{cls}{delta_title}{m.group(2)}{text}{m.group(3)}",
         text_html,
         count=1,
     )
@@ -516,6 +518,37 @@ def patch_usd_delta(snapshots, values, prev_values) -> bool:
             ds = re.findall(r'<path class="[al]" d="([^"]+)"', hero_seg.group(0))
             if len(ds) == 2:
                 text_html = text_html.replace(ds[0], area_d).replace(ds[1], line_d)
+
+    # Sparkline emas di kartu hero agar konsisten dengan kurs.
+    emas_series = [
+        float(snapshots[d]["values"]["emas.antam_jual"])
+        for d in sorted(snapshots)
+        if "emas.antam_jual" in (snapshots[d].get("values") or {})
+    ][-14:]
+    emas_paths = sparkline_paths(emas_series)
+    if emas_paths:
+        e_line, e_area = emas_paths
+        hero_emas_re = re.compile(
+            r'(<small>Emas Antam 1 g</small><b class="num">Rp[\d.]+</b><em>Buyback Rp[\d.]+</em>)'
+            r'(<svg class="spark hs"[^>]*>.*?</svg>)?(</a>)',
+            re.S,
+        )
+
+        def _emas_repl(m):
+            if m.group(2):
+                ds = re.findall(r'<path class="[al]" d="([^"]+)"', m.group(2))
+                svg = m.group(2)
+                if len(ds) == 2:
+                    svg = svg.replace(ds[0], e_area).replace(ds[1], e_line)
+                return m.group(1) + svg + m.group(3)
+            svg = (
+                f'<svg class="spark hs" viewBox="0 0 400 60" preserveAspectRatio="none" '
+                f'style="color:#E8A100" aria-hidden="true"><path class="a" d="{e_area}"/>'
+                f'<path class="l" d="{e_line}"/></svg>'
+            )
+            return m.group(1) + svg + m.group(3)
+
+        text_html, _ne = hero_emas_re.subn(_emas_repl, text_html, count=1)
 
     if text_html != orig:
         INDEX_FILE.write_text(text_html, encoding="utf-8")
@@ -722,7 +755,11 @@ def patch_item_deltas(snapshots, values, today) -> int:
 
 
 def patch_citations() -> int:
-    """Sisipkan tombol 'Salin sitasi' di detail tiap item beranda."""
+    """Tempatkan tombol 'Salin sitasi' di akhir detail tiap item beranda.
+
+    Tombol diletakkan sesudah catatan 'Dicek ...' (bukan di bawah grafik),
+    supaya tidak menumpuk dengan sparkline dan elemen detail lain.
+    """
     text = INDEX_FILE.read_text(encoding="utf-8")
     orig = text
     patched = 0
@@ -731,27 +768,24 @@ def patch_citations() -> int:
             f'<!-- CITE:{eid} --><p><button type="button" class="cite-btn" '
             f'data-eid="{eid}">Salin sitasi</button></p><!-- /CITE:{eid} -->'
         )
+        # Hapus blok sitasi lama di mana pun posisinya di dalam item ini.
+        text, n = re.subn(
+            rf"<!-- CITE:{re.escape(eid)} -->.*?<!-- /CITE:{re.escape(eid)} -->",
+            "",
+            text,
+            count=1,
+            flags=re.S,
+        )
         m = re.search(rf'<details class="it" id="{re.escape(eid)}"', text)
         if not m:
             continue
-        dt = re.search(r'<div class="dt">', text[m.end():])
-        if not dt:
+        seg_close = text.find("</details>", m.start())
+        if seg_close == -1:
             continue
-        dt_end = m.end() + dt.end()
-        start_marker = f"<!-- CITE:{eid} -->"
-        end_marker = f"<!-- /CITE:{eid} -->"
-        sidx = text.find(start_marker, dt_end)
-        if sidx != -1:
-            eidx = text.find(end_marker, sidx)
-            if eidx != -1:
-                eidx += len(end_marker)
-                if text[sidx:eidx] != block:
-                    text = text[:sidx] + block + text[eidx:]
-                    patched += 1
-                continue
-        spark_end = text.find(f"<!-- /SPARK:{eid} -->", dt_end)
-        insert_at = spark_end + len(f"<!-- /SPARK:{eid} -->") if spark_end != -1 else dt_end
-        text = text[:insert_at] + block + text[insert_at:]
+        dt_close = text.rfind("</div>", m.end(), seg_close)
+        if dt_close == -1:
+            continue
+        text = text[:dt_close] + block + text[dt_close:]
         patched += 1
     if text != orig:
         INDEX_FILE.write_text(text, encoding="utf-8")
@@ -815,7 +849,7 @@ def main():
     brief = build_briefing(today, prev_date, prev_values, values, labels, load_events(), source_dates(data), prev_dates_by_item)
     BRIEFING_FILE.write_text(json.dumps(brief, indent=2, ensure_ascii=False), encoding="utf-8")
     patched = remove_index_block()
-    patched_usd = patch_usd_delta(snapshots, values, prev_values)
+    patched_usd = patch_usd_delta(snapshots, values, prev_values, prev_dates_by_item)
     patched_sparks = patch_sparklines(snapshots, labels)
     patched_deltas = patch_item_deltas(snapshots, values, today)
     patched_cites = patch_citations()

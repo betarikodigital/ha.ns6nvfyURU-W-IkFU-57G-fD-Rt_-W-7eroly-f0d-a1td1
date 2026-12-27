@@ -64,6 +64,9 @@ jobs:
       - name: Briefing pagi + history harian
         run: python briefing.py
 
+      - name: Link afiliasi Shopee
+        run: python affiliate_links.py
+
       - name: Berita pajak harian
         run: python fetch_pajak_news.py
 
