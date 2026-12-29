@@ -11,9 +11,26 @@
     "lpg": "2026-12-29",
     "tol": "2026-12-29"
   },
-  "ringkasan": "Harga utama tidak berubah dibanding snapshot terakhir tiap item.",
-  "mode": "stabil",
-  "perubahan": [],
+  "ringkasan": "Tidak ada perubahan signifikan dibanding snapshot terakhir tiap item. Perubahan terbesar berikut tetap layak dipantau:",
+  "mode": "pantauan_kecil",
+  "perubahan": [
+    {
+      "item": "harga.usd",
+      "sebelumnya": 18438.86,
+      "sekarang": 18461.91,
+      "selisih": 23.05,
+      "persen": 0.13,
+      "arah": "naik",
+      "snapshot_sebelumnya": "2026-12-28",
+      "label": "Kurs USD terhadap rupiah",
+      "kategori": "Kurs",
+      "url": "/kurs-dolar/#usd",
+      "berita": "Kurs USD terhadap rupiah naik Rp23 (0,13%) dibanding 28 Desember 2026. Ini perubahan harga teramati; belum ada berita penyebab terverifikasi yang tercatat.",
+      "berita_url": null,
+      "dampak": "Rupiah melemah terhadap dolar AS, sehingga barang/jasa berdenominasi USD menjadi lebih mahal dalam rupiah.",
+      "aksi": "Kurs di sini adalah acuan, bukan kurs transaksi. Bila perlu menukar uang, bandingkan kurs di bank/money changer resmi."
+    }
+  ],
   "total_item_terpantau": 43,
   "catatan": "Aksi pada briefing bersifat informasi umum berdasarkan perubahan harga, bukan nasihat keuangan atau rekomendasi transaksi. Selalu cek sumber resmi."
 }

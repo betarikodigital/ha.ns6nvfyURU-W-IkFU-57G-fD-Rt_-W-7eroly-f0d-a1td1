@@ -427,7 +427,7 @@
   "sumber_url": "https://www.indexmundi.com/commodities/?commodity=urea&months=12",
   "data_per": "2026-03",
   "satuan": "USD per metrik ton",
-  "kurs_usd": 18438.86,
+  "kurs_usd": 18461.91,
   "items": [
    {
     "id": "gb-urea",
@@ -435,7 +435,7 @@
     "usd": 725.63,
     "per": "2026-03",
     "per_bulan": "+53,7%",
-    "idr_kg": 13380
+    "idr_kg": 13397
    },
    {
     "id": "gb-kcl",
@@ -443,7 +443,7 @@
     "usd": 380.63,
     "per": "2026-03",
     "per_bulan": "+2,2%",
-    "idr_kg": 7018
+    "idr_kg": 7027
    },
    {
     "id": "gb-dap",
@@ -451,7 +451,7 @@
     "usd": 658.25,
     "per": "2026-03",
     "per_bulan": "+5,1%",
-    "idr_kg": 12137
+    "idr_kg": 12153
    },
    {
     "id": "gb-tsp",
@@ -459,7 +459,7 @@
     "usd": 558.13,
     "per": "2026-03",
     "per_bulan": "+4,1%",
-    "idr_kg": 10291
+    "idr_kg": 10304
    },
    {
     "id": "gb-rp",
@@ -467,7 +467,7 @@
     "usd": 152.5,
     "per": "2026-03",
     "per_bulan": "+0,0%",
-    "idr_kg": 2812
+    "idr_kg": 2815
    }
   ]
  },

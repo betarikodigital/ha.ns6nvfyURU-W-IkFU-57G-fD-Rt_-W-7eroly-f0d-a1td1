@@ -18,7 +18,7 @@
     "pertamax_turbo": 19600,
     "dexlite": 23700,
     "pertamina_dex": 25200,
-    "usd": 18438.86,
+    "usd": 18461.91,
     "beras_bawah": 15194,
     "beras_medium": 16876,
     "beras_premium": 18276,
@@ -51,12 +51,12 @@
   "bbm_validated": true,
   "kurs": {
     "usd": {
-      "tengah": 18438.86
+      "tengah": 18461.91
     },
     "sumber": "ExchangeRate-API",
     "sumber_url": "https://open.er-api.com/v6/latest/USD",
     "jenis_kurs": "Mid-market rate",
-    "tanggal_kurs": "Mon, 28 De",
+    "tanggal_kurs": "Tue, 29 De",
     "diperbarui": "2026-12-29",
     "validated": true,
     "sumber_lain": []
@@ -1804,7 +1804,7 @@
     "tanggal": "2026-12-29",
     "diperbarui": "2026-12-29",
     "global_per": "2026-03",
-    "kurs_usd": 18438.86,
+    "kurs_usd": 18461.91,
     "usd_ton": {
       "gb-urea": 725.63,
       "gb-kcl": 380.63,
