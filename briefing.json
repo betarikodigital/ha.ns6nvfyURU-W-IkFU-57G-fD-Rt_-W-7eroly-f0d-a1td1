@@ -1,52 +1,19 @@
 {
-  "tanggal": "2026-12-29",
-  "snapshot_sebelumnya": "2026-12-28",
+  "tanggal": "2026-12-30",
+  "snapshot_sebelumnya": "2026-12-29",
   "tanggal_sumber": {
-    "data": "2026-12-29",
+    "data": "2026-12-30",
     "emas": "2026-12-29",
-    "bbm": "2026-12-29",
-    "kurs": "2026-12-29",
+    "bbm": "2026-12-30",
+    "kurs": "2026-12-30",
     "sembako": "2026-12-29",
-    "listrik": "2026-12-29",
-    "lpg": "2026-12-29",
-    "tol": "2026-12-29"
+    "listrik": "2026-12-30",
+    "lpg": "2026-12-30",
+    "tol": "2026-12-30"
   },
-  "ringkasan": "2 perubahan signifikan terdeteksi dibanding snapshot terakhir tiap item. Ini yang perlu Anda tahu pagi ini:",
-  "mode": "perubahan_signifikan",
-  "perubahan": [
-    {
-      "item": "sembako.cabai_merah_besar",
-      "sebelumnya": 84440,
-      "sekarang": 82396,
-      "selisih": -2044,
-      "persen": -2.42,
-      "arah": "turun",
-      "snapshot_sebelumnya": "2026-12-28",
-      "label": "Cabai merah besar",
-      "kategori": "Sembako",
-      "url": "/harga-sembako/#cabai_merah_besar",
-      "berita": "Cabai merah besar turun Rp2.044 (-2,42%) dibanding 28 Desember 2026. Ini perubahan harga teramati; belum ada berita penyebab terverifikasi yang tercatat.",
-      "berita_url": null,
-      "dampak": "Tekanan biaya belanja untuk komoditas ini sedikit mereda dibanding snapshot sebelumnya.",
-      "aksi": "Manfaatkan harga yang lebih rendah untuk belanja kebutuhan sesuai daya simpan; hindari stok berlebihan untuk produk segar."
-    },
-    {
-      "item": "emas.antam_jual",
-      "sebelumnya": 2479000,
-      "sekarang": 2461000,
-      "selisih": -18000,
-      "persen": -0.73,
-      "arah": "turun",
-      "snapshot_sebelumnya": "2026-12-28",
-      "label": "Emas Antam 1 gram (jual)",
-      "kategori": "Emas",
-      "url": "/harga-emas/#antam",
-      "berita": "Emas Antam 1 gram (jual) turun Rp18.000 (-0,73%) dibanding 28 Desember 2026. Ini perubahan harga teramati; belum ada berita penyebab terverifikasi yang tercatat.",
-      "berita_url": null,
-      "dampak": "Nilai jual keping emas cenderung turun; buyback perlu dicek ulang karena spread bisa ikut berubah.",
-      "aksi": "Bila berencana menjual, cek buyback terbaru dan perhitungkan spread sebelum memutuskan. Ini informasi harga, bukan ajakan investasi."
-    }
-  ],
+  "ringkasan": "Harga utama tidak berubah dibanding snapshot terakhir tiap item.",
+  "mode": "stabil",
+  "perubahan": [],
   "total_item_terpantau": 43,
   "catatan": "Aksi pada briefing bersifat informasi umum berdasarkan perubahan harga, bukan nasihat keuangan atau rekomendasi transaksi. Selalu cek sumber resmi."
 }
