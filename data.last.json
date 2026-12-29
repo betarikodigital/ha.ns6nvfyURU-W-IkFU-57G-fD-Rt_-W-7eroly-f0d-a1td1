@@ -2,16 +2,16 @@
   "tanggal": "2026-12-29",
   "harga": {
     "antam": {
-      "jual": 2479000,
-      "buyback": 2170000
+      "jual": 2461000,
+      "buyback": 2160000
     },
     "ubs": {
-      "jual": 2351000,
-      "buyback": 2170000
+      "jual": 2341000,
+      "buyback": 2160000
     },
     "galeri24": {
-      "jual": 2329000,
-      "buyback": 2194000
+      "jual": 2318000,
+      "buyback": 2184000
     },
     "pertalite": 10000,
     "pertamax": 15950,
@@ -19,22 +19,22 @@
     "dexlite": 23700,
     "pertamina_dex": 25200,
     "usd": 18461.91,
-    "beras_bawah": 15194,
-    "beras_medium": 16876,
-    "beras_premium": 18276,
-    "daging_ayam": 41209,
-    "daging_sapi": 152518,
-    "telur_ayam": 30447,
-    "bawang_merah": 43542,
-    "bawang_putih": 38323,
-    "cabai_merah_besar": 84440,
-    "cabai_merah_keriting": 94826,
-    "cabai_rawit_hijau": 76166,
-    "cabai_rawit_merah": 108506,
-    "minyak_goreng_curah": 20266,
-    "minyak_goreng_kemasan": 24182,
-    "gula_premium": 20847,
-    "gula_lokal": 20032,
+    "beras_bawah": 15242,
+    "beras_medium": 16947,
+    "beras_premium": 18290,
+    "daging_ayam": 41268,
+    "daging_sapi": 152505,
+    "telur_ayam": 30597,
+    "bawang_merah": 44005,
+    "bawang_putih": 38481,
+    "cabai_merah_besar": 82396,
+    "cabai_merah_keriting": 92969,
+    "cabai_rawit_hijau": 76445,
+    "cabai_rawit_merah": 108716,
+    "minyak_goreng_curah": 20316,
+    "minyak_goreng_kemasan": 24448,
+    "gula_premium": 20937,
+    "gula_lokal": 20145,
     "listrik_900": 1352,
     "listrik_1300": 1445,
     "listrik_2200": 1445,
@@ -63,131 +63,131 @@
   },
   "sembako": {
     "harga": {
-      "bawang_merah": 43542,
-      "bawang_putih": 38323,
-      "beras_bawah": 15194,
-      "beras_medium": 16876,
-      "beras_premium": 18276,
-      "cabai_merah_besar": 84440,
-      "cabai_merah_keriting": 94826,
-      "cabai_rawit_hijau": 76166,
-      "cabai_rawit_merah": 108506,
-      "daging_ayam": 41209,
-      "daging_sapi": 152518,
-      "gula_lokal": 20032,
-      "gula_premium": 20847,
-      "minyak_goreng_curah": 20266,
-      "minyak_goreng_kemasan": 24182,
-      "telur_ayam": 30447
+      "bawang_merah": 44005,
+      "bawang_putih": 38481,
+      "beras_bawah": 15242,
+      "beras_medium": 16947,
+      "beras_premium": 18290,
+      "cabai_merah_besar": 82396,
+      "cabai_merah_keriting": 92969,
+      "cabai_rawit_hijau": 76445,
+      "cabai_rawit_merah": 108716,
+      "daging_ayam": 41268,
+      "daging_sapi": 152505,
+      "gula_lokal": 20145,
+      "gula_premium": 20937,
+      "minyak_goreng_curah": 20316,
+      "minyak_goreng_kemasan": 24448,
+      "telur_ayam": 30597
     },
     "detail": {
       "beras_bawah": {
-        "harga": 15194,
+        "harga": 15242,
         "label": "Beras kualitas bawah",
         "satuan": "kg",
         "sumber_id": "com_1",
         "nama_sumber": "Beras Kualitas Bawah I"
       },
       "beras_medium": {
-        "harga": 16876,
+        "harga": 16947,
         "label": "Beras medium",
         "satuan": "kg",
         "sumber_id": "com_3",
         "nama_sumber": "Beras Kualitas Medium I"
       },
       "beras_premium": {
-        "harga": 18276,
+        "harga": 18290,
         "label": "Beras premium",
         "satuan": "kg",
         "sumber_id": "com_5",
         "nama_sumber": "Beras Kualitas Super I"
       },
       "daging_ayam": {
-        "harga": 41209,
+        "harga": 41268,
         "label": "Daging ayam ras",
         "satuan": "kg",
         "sumber_id": "com_7",
         "nama_sumber": "Daging Ayam Ras Segar"
       },
       "daging_sapi": {
-        "harga": 152518,
+        "harga": 152505,
         "label": "Daging sapi kualitas 1",
         "satuan": "kg",
         "sumber_id": "com_8",
         "nama_sumber": "Daging Sapi Kualitas 1"
       },
       "telur_ayam": {
-        "harga": 30447,
+        "harga": 30597,
         "label": "Telur ayam ras",
         "satuan": "kg",
         "sumber_id": "com_10",
         "nama_sumber": "Telur Ayam Ras Segar"
       },
       "bawang_merah": {
-        "harga": 43542,
+        "harga": 44005,
         "label": "Bawang merah",
         "satuan": "kg",
         "sumber_id": "com_11",
         "nama_sumber": "Bawang Merah Ukuran Sedang"
       },
       "bawang_putih": {
-        "harga": 38323,
+        "harga": 38481,
         "label": "Bawang putih",
         "satuan": "kg",
         "sumber_id": "com_12",
         "nama_sumber": "Bawang Putih Ukuran Sedang"
       },
       "cabai_merah_besar": {
-        "harga": 84440,
+        "harga": 82396,
         "label": "Cabai merah besar",
         "satuan": "kg",
         "sumber_id": "com_13",
         "nama_sumber": "Cabai Merah Besar"
       },
       "cabai_merah_keriting": {
-        "harga": 94826,
+        "harga": 92969,
         "label": "Cabai merah keriting",
         "satuan": "kg",
         "sumber_id": "com_14",
         "nama_sumber": "Cabai Merah Keriting"
       },
       "cabai_rawit_hijau": {
-        "harga": 76166,
+        "harga": 76445,
         "label": "Cabai rawit hijau",
         "satuan": "kg",
         "sumber_id": "com_15",
         "nama_sumber": "Cabai Rawit Hijau"
       },
       "cabai_rawit_merah": {
-        "harga": 108506,
+        "harga": 108716,
         "label": "Cabai rawit merah",
         "satuan": "kg",
         "sumber_id": "com_16",
         "nama_sumber": "Cabai Rawit Merah"
       },
       "minyak_goreng_curah": {
-        "harga": 20266,
+        "harga": 20316,
         "label": "Minyak goreng curah",
         "satuan": "liter",
         "sumber_id": "com_17",
         "nama_sumber": "Minyak Goreng Curah"
       },
       "minyak_goreng_kemasan": {
-        "harga": 24182,
+        "harga": 24448,
         "label": "Minyak goreng kemasan",
         "satuan": "liter",
         "sumber_id": "com_18",
         "nama_sumber": "Minyak Goreng Kemasan Bermerk 1"
       },
       "gula_premium": {
-        "harga": 20847,
+        "harga": 20937,
         "label": "Gula pasir premium",
         "satuan": "kg",
         "sumber_id": "com_20",
         "nama_sumber": "Gula Pasir Kualitas Premium"
       },
       "gula_lokal": {
-        "harga": 20032,
+        "harga": 20145,
         "label": "Gula pasir lokal",
         "satuan": "kg",
         "sumber_id": "com_21",
@@ -195,11 +195,11 @@
       }
     },
     "highlight": {
-      "beras_premium": 18276,
-      "cabai_rawit_merah": 108506,
-      "bawang_merah": 43542
+      "beras_premium": 18290,
+      "cabai_rawit_merah": 108716,
+      "bawang_merah": 44005
     },
-    "tanggal": "2026-12-28",
+    "tanggal": "2026-12-29",
     "diperbarui": "2026-12-29",
     "sumber": "PIHPS Bank Indonesia (via harga-pangan.fly.dev)",
     "sumber_url": "https://www.bi.go.id/hargapangan",
@@ -207,7 +207,7 @@
     "peringatan": [],
     "jumlah_komoditas": 16
   },
-  "tanggal_sembako": "2026-12-28",
+  "tanggal_sembako": "2026-12-29",
   "iphone": {
     "tanggal": "2026-12-16",
     "sumber": "Manual / pricelist toko + pantauan pasar",
