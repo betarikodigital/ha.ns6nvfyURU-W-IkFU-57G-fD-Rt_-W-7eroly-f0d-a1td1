@@ -2,39 +2,39 @@
   "tanggal": "2026-12-30",
   "harga": {
     "antam": {
-      "jual": 2461000,
-      "buyback": 2160000
+      "jual": 2451000,
+      "buyback": 2149000
     },
     "ubs": {
-      "jual": 2341000,
-      "buyback": 2160000
+      "jual": 2329000,
+      "buyback": 2149000
     },
     "galeri24": {
-      "jual": 2318000,
-      "buyback": 2184000
+      "jual": 2307000,
+      "buyback": 2173000
     },
     "pertalite": 10000,
     "pertamax": 15950,
     "pertamax_turbo": 19600,
     "dexlite": 23700,
     "pertamina_dex": 25200,
-    "usd": 18461.91,
-    "beras_bawah": 15242,
-    "beras_medium": 16947,
-    "beras_premium": 18290,
-    "daging_ayam": 41268,
-    "daging_sapi": 152505,
-    "telur_ayam": 30597,
-    "bawang_merah": 44005,
-    "bawang_putih": 38481,
-    "cabai_merah_besar": 82396,
-    "cabai_merah_keriting": 92969,
-    "cabai_rawit_hijau": 76445,
-    "cabai_rawit_merah": 108716,
-    "minyak_goreng_curah": 20316,
-    "minyak_goreng_kemasan": 24448,
-    "gula_premium": 20937,
-    "gula_lokal": 20145,
+    "usd": 18470.51,
+    "beras_bawah": 15247,
+    "beras_medium": 16923,
+    "beras_premium": 18712,
+    "daging_ayam": 41094,
+    "daging_sapi": 152597,
+    "telur_ayam": 30459,
+    "bawang_merah": 43955,
+    "bawang_putih": 38294,
+    "cabai_merah_besar": 81538,
+    "cabai_merah_keriting": 90756,
+    "cabai_rawit_hijau": 75841,
+    "cabai_rawit_merah": 107319,
+    "minyak_goreng_curah": 20274,
+    "minyak_goreng_kemasan": 24209,
+    "gula_premium": 20921,
+    "gula_lokal": 20221,
     "listrik_900": 1352,
     "listrik_1300": 1445,
     "listrik_2200": 1445,
@@ -44,150 +44,150 @@
     "tol_jakarta_cikampek": 27000,
     "solar": 6800
   },
-  "tanggal_emas": "2026-12-29",
-  "bbm_sumber": "CNBC Indonesia",
-  "bbm_sumber_url": "https://www.cnbcindonesia.com/news/20261214082218-4-793808/resmi-daftar-harga-bbm-di-seluruh-spbu-ri-berlaku-14-desember-2026",
+  "tanggal_emas": "2026-12-30",
+  "bbm_sumber": "Kompas",
+  "bbm_sumber_url": "https://otomotif.kompas.com/read/2026/12/16/071200015/daftar-harga-bbm-pertamina-16-desember-2026",
   "bbm_update": "2026-12-30",
   "bbm_validated": true,
   "kurs": {
     "usd": {
-      "tengah": 18461.91
+      "tengah": 18470.51
     },
     "sumber": "ExchangeRate-API",
     "sumber_url": "https://open.er-api.com/v6/latest/USD",
     "jenis_kurs": "Mid-market rate",
-    "tanggal_kurs": "Tue, 29 De",
+    "tanggal_kurs": "Wed, 30 De",
     "diperbarui": "2026-12-30",
     "validated": true,
     "sumber_lain": []
   },
   "sembako": {
     "harga": {
-      "bawang_merah": 44005,
-      "bawang_putih": 38481,
-      "beras_bawah": 15242,
-      "beras_medium": 16947,
-      "beras_premium": 18290,
-      "cabai_merah_besar": 82396,
-      "cabai_merah_keriting": 92969,
-      "cabai_rawit_hijau": 76445,
-      "cabai_rawit_merah": 108716,
-      "daging_ayam": 41268,
-      "daging_sapi": 152505,
-      "gula_lokal": 20145,
-      "gula_premium": 20937,
-      "minyak_goreng_curah": 20316,
-      "minyak_goreng_kemasan": 24448,
-      "telur_ayam": 30597
+      "bawang_merah": 43955,
+      "bawang_putih": 38294,
+      "beras_bawah": 15247,
+      "beras_medium": 16923,
+      "beras_premium": 18712,
+      "cabai_merah_besar": 81538,
+      "cabai_merah_keriting": 90756,
+      "cabai_rawit_hijau": 75841,
+      "cabai_rawit_merah": 107319,
+      "daging_ayam": 41094,
+      "daging_sapi": 152597,
+      "gula_lokal": 20221,
+      "gula_premium": 20921,
+      "minyak_goreng_curah": 20274,
+      "minyak_goreng_kemasan": 24209,
+      "telur_ayam": 30459
     },
     "detail": {
       "beras_bawah": {
-        "harga": 15242,
+        "harga": 15247,
         "label": "Beras kualitas bawah",
         "satuan": "kg",
         "sumber_id": "com_1",
         "nama_sumber": "Beras Kualitas Bawah I"
       },
       "beras_medium": {
-        "harga": 16947,
+        "harga": 16923,
         "label": "Beras medium",
         "satuan": "kg",
         "sumber_id": "com_3",
         "nama_sumber": "Beras Kualitas Medium I"
       },
       "beras_premium": {
-        "harga": 18290,
+        "harga": 18712,
         "label": "Beras premium",
         "satuan": "kg",
         "sumber_id": "com_5",
         "nama_sumber": "Beras Kualitas Super I"
       },
       "daging_ayam": {
-        "harga": 41268,
+        "harga": 41094,
         "label": "Daging ayam ras",
         "satuan": "kg",
         "sumber_id": "com_7",
         "nama_sumber": "Daging Ayam Ras Segar"
       },
       "daging_sapi": {
-        "harga": 152505,
+        "harga": 152597,
         "label": "Daging sapi kualitas 1",
         "satuan": "kg",
         "sumber_id": "com_8",
         "nama_sumber": "Daging Sapi Kualitas 1"
       },
       "telur_ayam": {
-        "harga": 30597,
+        "harga": 30459,
         "label": "Telur ayam ras",
         "satuan": "kg",
         "sumber_id": "com_10",
         "nama_sumber": "Telur Ayam Ras Segar"
       },
       "bawang_merah": {
-        "harga": 44005,
+        "harga": 43955,
         "label": "Bawang merah",
         "satuan": "kg",
         "sumber_id": "com_11",
         "nama_sumber": "Bawang Merah Ukuran Sedang"
       },
       "bawang_putih": {
-        "harga": 38481,
+        "harga": 38294,
         "label": "Bawang putih",
         "satuan": "kg",
         "sumber_id": "com_12",
         "nama_sumber": "Bawang Putih Ukuran Sedang"
       },
       "cabai_merah_besar": {
-        "harga": 82396,
+        "harga": 81538,
         "label": "Cabai merah besar",
         "satuan": "kg",
         "sumber_id": "com_13",
         "nama_sumber": "Cabai Merah Besar"
       },
       "cabai_merah_keriting": {
-        "harga": 92969,
+        "harga": 90756,
         "label": "Cabai merah keriting",
         "satuan": "kg",
         "sumber_id": "com_14",
         "nama_sumber": "Cabai Merah Keriting"
       },
       "cabai_rawit_hijau": {
-        "harga": 76445,
+        "harga": 75841,
         "label": "Cabai rawit hijau",
         "satuan": "kg",
         "sumber_id": "com_15",
         "nama_sumber": "Cabai Rawit Hijau"
       },
       "cabai_rawit_merah": {
-        "harga": 108716,
+        "harga": 107319,
         "label": "Cabai rawit merah",
         "satuan": "kg",
         "sumber_id": "com_16",
         "nama_sumber": "Cabai Rawit Merah"
       },
       "minyak_goreng_curah": {
-        "harga": 20316,
+        "harga": 20274,
         "label": "Minyak goreng curah",
         "satuan": "liter",
         "sumber_id": "com_17",
         "nama_sumber": "Minyak Goreng Curah"
       },
       "minyak_goreng_kemasan": {
-        "harga": 24448,
+        "harga": 24209,
         "label": "Minyak goreng kemasan",
         "satuan": "liter",
         "sumber_id": "com_18",
         "nama_sumber": "Minyak Goreng Kemasan Bermerk 1"
       },
       "gula_premium": {
-        "harga": 20937,
+        "harga": 20921,
         "label": "Gula pasir premium",
         "satuan": "kg",
         "sumber_id": "com_20",
         "nama_sumber": "Gula Pasir Kualitas Premium"
       },
       "gula_lokal": {
-        "harga": 20145,
+        "harga": 20221,
         "label": "Gula pasir lokal",
         "satuan": "kg",
         "sumber_id": "com_21",
@@ -195,11 +195,11 @@
       }
     },
     "highlight": {
-      "beras_premium": 18290,
-      "cabai_rawit_merah": 108716,
-      "bawang_merah": 44005
+      "beras_premium": 18712,
+      "cabai_rawit_merah": 107319,
+      "bawang_merah": 43955
     },
-    "tanggal": "2026-12-29",
+    "tanggal": "2026-12-30",
     "diperbarui": "2026-12-30",
     "sumber": "PIHPS Bank Indonesia (via harga-pangan.fly.dev)",
     "sumber_url": "https://www.bi.go.id/hargapangan",
@@ -207,7 +207,7 @@
     "peringatan": [],
     "jumlah_komoditas": 16
   },
-  "tanggal_sembako": "2026-12-29",
+  "tanggal_sembako": "2026-12-30",
   "iphone": {
     "tanggal": "2026-12-16",
     "sumber": "Manual / pricelist toko + pantauan pasar",
@@ -1804,7 +1804,7 @@
     "tanggal": "2026-12-30",
     "diperbarui": "2026-12-30",
     "global_per": "2026-03",
-    "kurs_usd": 18461.91,
+    "kurs_usd": 18470.51,
     "usd_ton": {
       "gb-urea": 725.63,
       "gb-kcl": 380.63,
