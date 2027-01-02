@@ -3,7 +3,7 @@
   "snapshot_sebelumnya": "2027-01-01",
   "tanggal_sumber": {
     "data": "2027-01-02",
-    "emas": "2027-01-01",
+    "emas": "2027-01-02",
     "bbm": "2027-01-02",
     "kurs": "2027-01-02",
     "sembako": "2027-01-01",
@@ -11,9 +11,26 @@
     "lpg": "2027-01-02",
     "tol": "2027-01-02"
   },
-  "ringkasan": "Harga utama tidak berubah dibanding snapshot terakhir tiap item.",
-  "mode": "stabil",
-  "perubahan": [],
+  "ringkasan": "1 perubahan signifikan terdeteksi dibanding snapshot terakhir tiap item. Ini yang perlu Anda tahu pagi ini:",
+  "mode": "perubahan_signifikan",
+  "perubahan": [
+    {
+      "item": "sembako.cabai_merah_besar",
+      "sebelumnya": 79360,
+      "sekarang": 75964,
+      "selisih": -3396,
+      "persen": -4.28,
+      "arah": "turun",
+      "snapshot_sebelumnya": "2027-01-01",
+      "label": "Cabai merah besar",
+      "kategori": "Sembako",
+      "url": "/harga-sembako/#cabai_merah_besar",
+      "berita": "Cabai merah besar turun Rp3.396 (-4,28%) dibanding 1 Januari 2027. Ini perubahan harga teramati; belum ada berita penyebab terverifikasi yang tercatat.",
+      "berita_url": null,
+      "dampak": "Tekanan biaya belanja untuk komoditas ini sedikit mereda dibanding snapshot sebelumnya.",
+      "aksi": "Manfaatkan harga yang lebih rendah untuk belanja kebutuhan sesuai daya simpan; hindari stok berlebihan untuk produk segar."
+    }
+  ],
   "total_item_terpantau": 43,
   "catatan": "Aksi pada briefing bersifat informasi umum berdasarkan perubahan harga, bukan nasihat keuangan atau rekomendasi transaksi. Selalu cek sumber resmi."
 }
